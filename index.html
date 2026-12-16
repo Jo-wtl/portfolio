@@ -185,7 +185,7 @@ html.js body.enhanced:not(.ready) .ht .l{opacity:0;transform:translateY(40px);fi
 .ready .ht .l2{transition-delay:.12s}.ready .ht .l3{transition-delay:.24s}
 .ht .l2{padding-left:clamp(0px,7vw,130px)}
 .ht .l3{text-align:right;margin-top:.1em}
-.pw{display:inline-block}
+.ht .rot{font-weight:400}
 .rot{display:inline-block;font-size:.82em;line-height:1;padding:0 .04em .06em 0;background:linear-gradient(var(--aqua),var(--aqua)) no-repeat 0 86%/100% .1em}
 .hlow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;transition:opacity 1s var(--ease) .45s,transform 1s var(--ease) .45s}
 html.js body.enhanced:not(.ready) .hlow{opacity:0;transform:translateY(20px)}
@@ -207,9 +207,9 @@ html.js body.enhanced:not(.ready) .hlow{opacity:0;transform:translateY(20px)}
 <div class="c3d"><div class="cw" id="cw"><div class="orbit" id="orbit" aria-hidden="true"><svg viewBox="0 0 1000 1000"><defs><path id="orbp" d="M500,500 m-470,0 a470,470 0 1,1 940,0 a470,470 0 1,1 -940,0"/></defs><text><textPath href="#orbp" textLength="2950" lengthAdjust="spacing">CLOSYZ — SOLANTE — EGOTRIP — ALTAÏR — CLOSYZ — SOLANTE — EGOTRIP — ALTAÏR — CLOSYZ — SOLANTE — EGOTRIP — ALTAÏR —</textPath></text></svg></div></div></div>
 <div class="hx" id="hx">
 <h1 class="ht" aria-label="Des produits qui ont du sens, et du style.">
-<span class="l l1" aria-hidden="true"><span class="pw" data-w="250">Des</span> <span class="pw" data-w="250">produits</span></span>
-<span class="l l2" aria-hidden="true"><span class="pw" data-w="800">qui</span> <span class="pw" data-w="800">ont</span> <span class="pw" data-w="800">du</span> <span class="pw" data-w="800">sens,</span></span>
-<span class="l l3" aria-hidden="true"><span class="pw" data-w="250">et</span> <span class="pw" data-w="250">du</span> <span class="rot serif" id="rot">style.</span></span>
+<span class="l l1" aria-hidden="true">Des produits</span>
+<span class="l l2" aria-hidden="true">qui ont du sens,</span>
+<span class="l l3" aria-hidden="true">et du <span class="rot serif" id="rot">style.</span></span>
 </h1>
 <div class="hlow">
 <p class="intro">Je suis José Wattelle, product designer UX/UI. Je conçois des interfaces pour l'industrie, de la recherche aux tests, et je garde toujours un œil sur la mode.</p>
@@ -771,7 +771,7 @@ html.js body.enhanced:not(.ready) .hlow{opacity:0;transform:translateY(20px)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="pv" aria-hidden="true"><img id="pvA" alt="" width="271" height="213" decoding="async"><img id="pvB" alt="" style="opacity:0" width="271" height="213" decoding="async"></div>
 <p class="wip">Version de travail · certains textes sont provisoires</p>
-<button class="pill sm motion-control" id="motion-control" type="button" aria-pressed="false" aria-label="Pause des animations">Pause des animations</button>
+<button class="pill sm motion-control" id="motion-control" type="button" aria-pressed="false" aria-label="Pause des animations"><span class="motion-label">Pause des animations</span><svg class="motion-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path class="motion-pause" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="motion-play" d="M9 5l11 7-11 7z"/></svg></button>
 <div class="cur" id="cur" aria-hidden="true"><span id="curl"></span></div>
 
 <style>
@@ -807,7 +807,19 @@ html:not(.js) .mail-copy,body:not(.enhanced) .mail-copy{display:none}
 .mail-line{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-top:46px}
 .mail-line .mailb{margin-top:0;text-decoration:none;overflow-wrap:anywhere;max-width:100%}
 .mail-line .mail-copy{flex-shrink:0;height:38px;padding:0 16px;margin-bottom:8px}
-@media(max-width:720px){.motion-control{bottom:12px}.mail-line{gap:8px}}
+.motion-icon{display:none;flex:none}
+.motion-icon .motion-play{display:none}
+.motion-control[aria-pressed="true"] .motion-play{display:block}
+.motion-control[aria-pressed="true"] .motion-pause{display:none}
+@media(max-width:720px){
+  .motion-control{left:auto;right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:44px;height:44px;padding:0;gap:0;justify-content:center;border-radius:50%;border:1px solid rgba(255,255,255,.35)}
+  .motion-control .motion-label{display:none}
+  .motion-control .motion-icon{display:block}
+  /* Keep the sticky hero actions clear of the fixed pause target. */
+  .enhanced .scene .hx{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  .enhanced .scene .rb{bottom:calc(68px + env(safe-area-inset-bottom))}
+  .mail-line{gap:8px}
+}
 /* V1.2: stable mobile viewport; keep the original scene and scroll ratio. */
 @supports (height:100svh){
   @media(max-width:720px) and (prefers-reduced-motion:no-preference){
@@ -843,7 +855,7 @@ const motionButton=$('#motion-control');
 function setPaused(value){
   paused=value;document.documentElement.classList.toggle('motion-paused',paused);
   motionButton.setAttribute('aria-pressed',String(paused));
-  motionButton.textContent=paused?'Relancer':'Pause des animations';
+  motionButton.querySelector('.motion-label').textContent=paused?'Relancer':'Pause des animations';
   rotAnimations.forEach(a=>{try{paused?a.pause():a.play()}catch(_){}});
   try{sessionStorage.setItem('jw-motion-paused',paused?'1':'0')}catch(_){}
   invalidate();
@@ -852,7 +864,7 @@ function setPaused(value){
 motionButton.addEventListener('click',()=>setPaused(!paused));
 const names={closyz:'Closyz',solante:'Solante',egotrip:'Egotrip',altair:'Altaïr'};
 
-$$('.pill').forEach(el=>{
+$$('.pill:not(.motion-control)').forEach(el=>{
   const t=el.textContent.trim(),o=el.classList.contains('o');
   el.innerHTML=`<span class="rl"><span>${t}</span><span aria-hidden="true">${t}</span></span>`+(o?'':'<span class="ic" aria-hidden="true">→</span>');
 });
@@ -1046,7 +1058,7 @@ function syncStageImages(){
   images.forEach(img=>{if(!img.hasAttribute('src'))img.src=img.dataset.src});
   return images;
 }
-const cds=$$('.cd'),scene=$('#scene'),hx=$('#hx'),rt=$('#rt'),rb=$('#rb'),orbit=$('#orbit'),pws=$$('.pw');
+const cds=$$('.cd'),scene=$('#scene'),hx=$('#hx'),rt=$('#rt'),rb=$('#rb'),orbit=$('#orbit');
 
 let introT=-1e9;
 function ready(){document.body.classList.add('ready');introT=motionTime-(paused?1500:0)}
@@ -1112,15 +1124,6 @@ function drawStage(p,t){
   hx.style.filter=heroOut>.01?`blur(${(heroOut*12).toFixed(1)}px)`:'none';hx.style.visibility=heroOut>.995?'hidden':'visible';
   rt.style.opacity=ringIn.toFixed(3);rt.style.transform=`translateY(${((1-ringIn)*30).toFixed(1)}px)`;
   rb.style.opacity=ringIn.toFixed(3);rb.classList.toggle('live',ringIn>.5);
-  if(FINE&&!RM&&!paused&&heroOut<.5){
-    const bounds=pws.map(w=>w.getBoundingClientRect());
-    pws.forEach((w,i)=>{
-      const r=bounds[i],d=Math.hypot(r.left+r.width/2-cx,r.top+r.height/2-cy);
-      const base=+w.dataset.w,k=Math.max(0,1-d/340),tw=base+(base<500?620:-430)*k;
-      w._w=(w._w===undefined?base:w._w)+(tw-(w._w===undefined?base:w._w))*.14;
-      w.style.fontWeight=Math.round(w._w);
-    });
-  }
 }
 
 const pv=$('#pv'),pvA=$('#pvA'),pvB=$('#pvB');let pvOn=false,pvX=mx,pvY=my,pvS=.6,pvFlip=false,pvCur='';
