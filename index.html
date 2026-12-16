@@ -1,6 +1,35 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<script>
+// Only enable visual enhancements after successful initialization.
+(() => {
+  const root = document.documentElement;
+  root.classList.add('js');
+  try {
+    if (!sessionStorage.getItem('jw-intro-seen') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.classList.add('intro-first');
+      sessionStorage.setItem('jw-intro-seen', '1');
+    }
+  } catch (_) { /* Storage unavailable: skip the intro. */ }
+  const fallback = () => {
+    root.classList.remove('js', 'intro-first', 'motion-paused');
+    const body = document.body;
+    if (!body) return;
+    body.classList.remove('enhanced');
+    const home = document.getElementById('home');
+    if (home) home.style.removeProperty('display');
+    document.querySelectorAll('.case').forEach(el => {el.classList.remove('on');el.removeAttribute('role');});
+    document.querySelectorAll('.hx,.stk,.rv,.ht .l,.hlow,.w>span').forEach(el => ['opacity','transform','filter','visibility'].forEach(prop => el.style.removeProperty(prop)));
+    document.querySelectorAll('.odo').forEach(el => {el.textContent = (el.dataset.v || '') + (el.dataset.s || '');});
+    const nav = document.getElementById('nav'); if (nav) nav.classList.remove('hide');
+    document.dispatchEvent(new Event('jw-fallback'));
+  };
+  window.addEventListener('error', e => { if (e instanceof ErrorEvent) fallback(); });
+  window.addEventListener('unhandledrejection', fallback);
+  setTimeout(() => {root.classList.remove('intro-first'); if (!document.body?.classList.contains('enhanced')) fallback(); else document.dispatchEvent(new Event('jw-intro-deadline'));}, 2000);
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>José Wattelle — Product designer UX/UI | Portfolio</title>
@@ -56,7 +85,7 @@ html{scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-img{max-width:100%}
+img{max-width:100%;height:auto}
 :focus-visible{outline:2.5px solid var(--ink);outline-offset:3px;border-radius:6px}
 .serif{font-family:"Syne","Inter Tight",system-ui,sans-serif;font-style:normal;font-weight:600;letter-spacing:-.045em;font-size:.86em}
 .lab{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:14px;font-weight:500;color:var(--mute)}
@@ -64,9 +93,11 @@ img{max-width:100%}
 .wrap{max-width:1360px;margin:0 auto;padding:0 max(3vw,16px)}
 .grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.32;mix-blend-mode:overlay}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em .1em 0;margin:0 -.06em -.1em 0}
-.w>span{display:inline-block;transform:translateY(110%);transition:transform 1.05s var(--ease);transition-delay:calc(var(--i,0)*45ms)}
+.w>span{display:inline-block;transition:transform 1.05s var(--ease);transition-delay:calc(var(--i,0)*45ms)}
+html.js body.enhanced .split:not(.in):not(:focus) .w>span{transform:translateY(110%)}
 .in .w>span{transform:none}
-.rv{opacity:0;transform:translateY(30px);filter:blur(10px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
+.rv{transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
+html.js body.enhanced .rv:not(.in):not(:focus-within){opacity:0;transform:translateY(30px);filter:blur(10px)}
 .rv.in{opacity:1;transform:none;filter:none}
 .pill{position:relative;display:inline-flex;align-items:center;gap:12px;height:50px;padding:0 8px 0 22px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:transform .25s var(--ease)}
 .pill:active{transform:scale(.95)}
@@ -90,7 +121,12 @@ img{max-width:100%}
 </svg>
 
 <style>
-.ld{position:fixed;inset:0;z-index:400;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;padding:22px max(3vw,16px);clip-path:inset(0 0 0 0);transition:clip-path 1.1s cubic-bezier(.76,0,.24,1)}
+.ld{position:fixed;inset:0;z-index:400;background:var(--bg);display:none;flex-direction:column;justify-content:space-between;padding:22px max(3vw,16px);clip-path:inset(0 0 0 0);transition:clip-path .4s cubic-bezier(.76,0,.24,1)}
+html.js.intro-first .ld{display:flex;animation:loader-limit 2s linear forwards;pointer-events:none}
+@keyframes loader-limit{0%,79%{visibility:visible;clip-path:inset(0 0 0 0)}100%{visibility:hidden;clip-path:inset(0 0 100% 0)}}
+html.js.intro-first .ld.out{animation:loader-exit .4s cubic-bezier(.76,0,.24,1) forwards}
+@keyframes loader-exit{from{clip-path:inset(0 0 0 0);visibility:visible}to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+@media(prefers-reduced-motion:reduce){html.js.intro-first .ld{display:none}}
 .ld.out{clip-path:inset(0 0 100% 0)}
 .ld .top{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--mute);margin:0}
 .ld img{width:clamp(120px,13vw,180px);height:auto;align-self:center;animation:bob 2.6s ease-in-out infinite}
@@ -100,7 +136,7 @@ img{max-width:100%}
 </style>
 <div class="ld" id="ld" aria-hidden="true">
 <p class="top"><span>JW. — Portfolio N°001</span><span>Chargement</span></p>
-<img src="logo-black.webp" alt="" fetchpriority="high">
+<img src="logo-black.webp" alt="" fetchpriority="high" width="900" height="318" decoding="async">
 <p class="n" id="ldn">0</p>
 <span class="bar" id="ldb"></span>
 </div>
@@ -121,7 +157,7 @@ img{max-width:100%}
 @media(max-width:720px){.links{display:none}.brand span{display:none}}
 </style>
 <header class="nav" id="nav">
-<a class="brand" href="#" data-home="top" aria-label="José Wattelle, retour en haut"><img class="lb" src="logo-black.webp" alt=""><img class="lc" src="logo-chrome.webp" alt=""><span>José Wattelle</span></a>
+<a class="brand" href="#" data-home="top" aria-label="José Wattelle, retour en haut"><img class="lb" src="logo-black.webp" alt="" width="900" height="318" decoding="async"><img class="lc" src="logo-chrome.webp" alt="" width="900" height="318" decoding="async"><span>José Wattelle</span></a>
 <nav class="links" aria-label="Navigation principale"><a href="#projets" data-go="projets">Projets</a><a href="#methode" data-go="methode">Méthode</a><a href="#profil" data-go="profil">Profil</a></nav>
 <a class="pill sm" href="#contact" data-go="contact">Écris-moi</a>
 </header>
@@ -133,7 +169,8 @@ img{max-width:100%}
 .scene .st{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden}
 .c3d{position:absolute;inset:0;z-index:1;perspective:1400px;perspective-origin:50% 50%}
 .cw{position:absolute;left:50%;top:53%;width:0;height:0;transform-style:preserve-3d}
-.cd{position:absolute;left:0;top:0;display:block;width:var(--cw,180px);height:calc(var(--cw,180px)*1.3);margin:calc(var(--cw,180px)*-.65) 0 0 calc(var(--cw,180px)*-.5);border-radius:12px;overflow:hidden;background:#dcdad4;box-shadow:0 22px 50px rgba(0,0,0,.16);will-change:transform,filter,opacity;opacity:0}
+.cd{position:absolute;left:0;top:0;display:block;width:var(--cw,180px);height:calc(var(--cw,180px)*1.3);margin:calc(var(--cw,180px)*-.65) 0 0 calc(var(--cw,180px)*-.5);border-radius:12px;overflow:hidden;background:#dcdad4;box-shadow:0 22px 50px rgba(0,0,0,.16);will-change:transform,filter,opacity}
+html.js body.enhanced .cd{opacity:0}
 .cd img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;pointer-events:none;-webkit-user-drag:none}
 .cd.ctr img{object-position:center}
 .cd.lg img{object-fit:contain;object-position:center;background:#fff;padding:14%}
@@ -142,14 +179,16 @@ img{max-width:100%}
 .orbit text{font:600 30px "Inter Tight",sans-serif;letter-spacing:.1em;fill:var(--ink)}
 .hx{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:space-between;padding:108px max(3vw,16px) 30px;pointer-events:none;will-change:transform,opacity,filter}
 .ht{margin:0;font-size:clamp(50px,8.4vw,150px);line-height:.92;letter-spacing:-.048em;font-weight:400;text-shadow:0 0 34px rgba(238,237,233,.95),0 0 10px rgba(238,237,233,.8)}
-.ht .l{display:block;opacity:0;transform:translateY(40px);filter:blur(14px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease),filter 1.2s var(--ease)}
+.ht .l{display:block;transition:opacity 1.2s var(--ease),transform 1.2s var(--ease),filter 1.2s var(--ease)}
+html.js body.enhanced:not(.ready) .ht .l{opacity:0;transform:translateY(40px);filter:blur(14px)}
 .ready .ht .l{opacity:1;transform:none;filter:none}
 .ready .ht .l2{transition-delay:.12s}.ready .ht .l3{transition-delay:.24s}
 .ht .l2{padding-left:clamp(0px,7vw,130px)}
 .ht .l3{text-align:right;margin-top:.1em}
 .pw{display:inline-block}
 .rot{display:inline-block;font-size:.82em;line-height:1;padding:0 .04em .06em 0;background:linear-gradient(var(--aqua),var(--aqua)) no-repeat 0 86%/100% .1em}
-.hlow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;opacity:0;transform:translateY(20px);transition:opacity 1s var(--ease) .45s,transform 1s var(--ease) .45s}
+.hlow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;transition:opacity 1s var(--ease) .45s,transform 1s var(--ease) .45s}
+html.js body.enhanced:not(.ready) .hlow{opacity:0;transform:translateY(20px)}
 .ready .hlow{opacity:1;transform:none}
 .intro{max-width:430px;margin:0;font-size:17px;line-height:1.5;pointer-events:auto;text-shadow:0 0 18px rgba(238,237,233,.95)}
 .cta{display:flex;flex-wrap:wrap;gap:10px;pointer-events:auto}
@@ -210,8 +249,8 @@ img{max-width:100%}
 <div class="idh"><div><p class="lab">Index</p><h2 class="sh split" id="idt">Les projets, <span class="serif">un par un.</span></h2></div><p class="rv">Une app mobile, un site vitrine, des visuels pour l'événementiel et un logiciel industriel : quatre terrains, la même envie de bien faire.</p></div>
 <div class="rows">
 <a class="row" href="#closyz" data-open="closyz" data-img="closyz-cover.jpg" data-ctr="1" data-cur="Ouvrir"><span class="nm">Closyz</span><span class="mt"><b>App mobile anti-regret</b><span>Projet de diplôme · 6 mois</span></span></a>
-<a class="row" href="#solante" data-open="solante" data-img="solante-bordeaux.jpg" data-cur="Ouvrir"><span class="nm">Solante</span><span class="mt"><b>Site vitrine · colorimétrie</b><span>Projet client · 4 mois</span></span></a>
-<a class="row" href="#egotrip" data-open="egotrip" data-img="egotrip-logo.jpg" data-lg="1" data-cur="Ouvrir"><span class="nm">Egotrip</span><span class="mt"><b>Stories Instagram</b><span>Événementiel · Lille</span></span></a>
+<a class="row" href="#solante" data-open="solante" data-img="solante-bordeaux.webp" data-cur="Ouvrir"><span class="nm">Solante</span><span class="mt"><b>Site vitrine · colorimétrie</b><span>Projet client · 4 mois</span></span></a>
+<a class="row" href="#egotrip" data-open="egotrip" data-img="egotrip-logo.webp" data-lg="1" data-cur="Ouvrir"><span class="nm">Egotrip</span><span class="mt"><b>Stories Instagram</b><span>Événementiel · Lille</span></span></a>
 <a class="row" href="#altair" data-open="altair" data-img="altair-logo.png" data-lg="1" data-cur="Ouvrir"><span class="nm">Altaïr</span><span class="mt"><b>GMAO · web &amp; mobile</b><span>Product design B2B · depuis 2024</span></span></a>
 </div>
 </div>
@@ -250,7 +289,7 @@ img{max-width:100%}
 <div class="stks">
 <div class="stk" style="--i:0"><div><p class="sn">Étape 1 sur 4</p><h3>Comprendre</h3><p class="d">Avant de dessiner, j'écoute. Entretiens, questionnaires, observation : je cherche la vraie douleur, pas celle qu'on imagine.</p><div class="tags"><span>Entretiens</span><span>Questionnaires</span><span>Recherche secondaire</span></div></div><div class="vis" aria-hidden="true"><span class="bb b1">« Raconte-moi la dernière fois que… »</span><span class="bb b2">« Qu'est-ce qui t'a fait hésiter ? »</span><span class="bb b3">« Si tu pouvais changer une seule chose ? »</span></div></div>
 <div class="stk c2" style="--i:1"><div><p class="sn">Étape 2 sur 4</p><h3>Structurer</h3><p class="d">Je transforme ce que j'ai appris en décisions : persona, parcours, arborescence, et un MVP qui prouve une chose à la fois.</p><div class="tags"><span>Parcours</span><span>Arborescence</span><span>MVP</span></div></div><div class="vis" aria-hidden="true"><div class="tree"><span class="nd rt0">Accueil</span><div class="brs"><span class="nd">Dressing</span><span class="nd">Création</span><span class="nd">Décision</span></div><div class="brs lo"><span class="nd">Pièce</span><span class="nd">Look</span><span class="nd">Verdict</span></div></div></div></div>
-<div class="stk c3" style="--i:2"><div><p class="sn">Étape 3 sur 4</p><h3>Dessiner</h3><p class="d">Une interface claire, une direction artistique qui a du caractère, et un design system pour que tout tienne ensemble.</p><div class="tags"><span>UI mobile &amp; desktop</span><span>Direction artistique</span><span>Design system</span></div></div><div class="vis" aria-hidden="true"><img class="ph1" src="closyz-look-1.jpg" alt="" loading="lazy"><img class="ph2" src="closyz-verdict.jpg" alt="" loading="lazy"></div></div>
+<div class="stk c3" style="--i:2"><div><p class="sn">Étape 3 sur 4</p><h3>Dessiner</h3><p class="d">Une interface claire, une direction artistique qui a du caractère, et un design system pour que tout tienne ensemble.</p><div class="tags"><span>UI mobile &amp; desktop</span><span>Direction artistique</span><span>Design system</span></div></div><div class="vis" aria-hidden="true"><img class="ph1" src="closyz-look-1.jpg" alt="" loading="lazy" width="610" height="1380" decoding="async"><img class="ph2" src="closyz-verdict.jpg" alt="" loading="lazy" width="612" height="1328" decoding="async"></div></div>
 <div class="stk c4" style="--i:3"><div><p class="sn">Étape 4 sur 4</p><h3>Tester</h3><p class="d">Je mets le prototype entre de vraies mains. Ce qui bloque devient la version suivante.</p><div class="tags"><span>Tests utilisateurs</span><span>Ateliers</span><span>Itération</span></div></div><div class="vis v4"><p class="big"><span class="odo" data-v="89"></span><small>/100</small></p><p>Score SUS moyen de Closyz, mesuré avec 5 testeuses sur 20 parcours.</p></div></div>
 </div>
 </div>
@@ -301,7 +340,7 @@ img{max-width:100%}
 <div>
 <p class="lab">Profil</p>
 <h2 class="split" id="pft">L'œil de la <span class="serif">mode,</span> la rigueur du <span class="serif">produit.</span></h2>
-<div class="badge" aria-hidden="true"><svg id="badge" viewBox="0 0 200 200"><defs><path id="bdp" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#bdp" textLength="500" lengthAdjust="spacing">PRODUCT DESIGNER · UX/UI · MODE · MUSIQUE ·</textPath></text></svg><img src="logo-black.webp" alt=""></div>
+<div class="badge" aria-hidden="true"><svg id="badge" viewBox="0 0 200 200"><defs><path id="bdp" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#bdp" textLength="500" lengthAdjust="spacing">PRODUCT DESIGNER · UX/UI · MODE · MUSIQUE ·</textPath></text></svg><img src="logo-black.webp" alt="" width="900" height="318" decoding="async"></div>
 </div>
 <div class="bio rv">
 <p>Je conçois des interfaces exigeantes pour l'industrie au quotidien, et je nourris mon regard avec des projets plus créatifs à côté. Les deux font de moi un meilleur designer.</p>
@@ -342,10 +381,10 @@ img{max-width:100%}
 <div class="wrap" style="position:relative">
 <p class="lab">Contact</p>
 <h2 class="split" id="ctt">Un projet, <span class="serif">une idée,</span> on en parle ?</h2>
-<button class="mailb" id="mail" aria-label="Copier l'adresse josewattelle@hotmail.fr"><span class="rl"><span>josewattelle@hotmail.fr</span><span aria-hidden="true">Copier l'adresse</span></span></button>
+<div class="mail-line"><a class="mailb" href="mailto:josewattelle@hotmail.fr">josewattelle@hotmail.fr</a><button type="button" class="pill o sm mail-copy" id="mail" aria-label="Copier l’adresse e-mail">Copier</button></div>
 <div class="cta2"><a class="pill" href="https://www.linkedin.com/in/jos%C3%A9-wattelle-501363164" target="_blank" rel="noopener">LinkedIn</a><button class="pill o" data-toast="Le CV arrive bientôt ici.">Télécharger mon CV</button></div>
 </div>
-<div class="fbig" aria-hidden="true"><img src="logo-chrome.webp" alt="" decoding="async" loading="lazy"></div>
+<div class="fbig" aria-hidden="true"><img src="logo-chrome.webp" alt="" decoding="async" loading="lazy" width="900" height="318"></div>
 <div class="fnote"><span>© 2026 José Wattelle</span><span>Product designer UX/UI</span><span>Photo de fond : Unsplash</span></div>
 </section>
 </main>
@@ -450,9 +489,9 @@ img{max-width:100%}
 <div><dt>Méthodes</dt><dd>Questionnaire, persona, flows, design system, tests + SUS</dd></div>
 </dl>
 <div class="cover cz">
-<img class="px f1" data-sp=".1" src="closyz-look-1.jpg" alt="Écran Closyz : créer une tenue par catégorie">
-<img class="px f2" data-sp="-.06" src="closyz-scan.jpg" alt="Écran Closyz : entrée de la décision d'achat">
-<img class="px f3" data-sp=".16" src="closyz-verdict.jpg" alt="Écran Closyz : verdict de compatibilité">
+<img class="px f1" data-sp=".1" src="closyz-look-1.jpg" alt="Écran Closyz : créer une tenue par catégorie" width="610" height="1380" decoding="async" loading="lazy">
+<img class="px f2" data-sp="-.06" src="closyz-scan.jpg" alt="Écran Closyz : entrée de la décision d'achat" width="612" height="1358" decoding="async" loading="lazy">
+<img class="px f3" data-sp=".16" src="closyz-verdict.jpg" alt="Écran Closyz : verdict de compatibilité" width="612" height="1328" decoding="async" loading="lazy">
 </div>
 
 <section class="sec"><p class="sl">Le problème</p><div class="rv">
@@ -488,9 +527,9 @@ img{max-width:100%}
 <h3>Le verdict conseille, <span class="serif">il ne décide pas.</span></h3>
 <p>Une règle a guidé tout le parcours de décision d'achat : l'app explique son score (style, doublons, looks possibles) et laisse toujours le dernier mot à l'utilisatrice.</p>
 <div class="shots">
-<figure><img src="closyz-look-2.jpg" alt="Écran : résultat d'une tenue composée" loading="lazy"><figcaption><b>Créer une tenue</b>Composer par catégorie</figcaption></figure>
-<figure><img src="closyz-scan.jpg" alt="Écran : photo ou scan d'étiquette" loading="lazy"><figcaption><b>Scanner</b>Vérifier une pièce avant de l'acheter</figcaption></figure>
-<figure><img src="closyz-verdict.jpg" alt="Écran : verdict compatible avec le dressing" loading="lazy"><figcaption><b>Le verdict</b>Expliqué et actionnable</figcaption></figure>
+<figure><img src="closyz-look-2.jpg" alt="Écran : résultat d'une tenue composée" loading="lazy" width="610" height="1380" decoding="async"><figcaption><b>Créer une tenue</b>Composer par catégorie</figcaption></figure>
+<figure><img src="closyz-scan.jpg" alt="Écran : photo ou scan d'étiquette" loading="lazy" width="612" height="1358" decoding="async"><figcaption><b>Scanner</b>Vérifier une pièce avant de l'acheter</figcaption></figure>
+<figure><img src="closyz-verdict.jpg" alt="Écran : verdict compatible avec le dressing" loading="lazy" width="612" height="1328" decoding="async"><figcaption><b>Le verdict</b>Expliqué et actionnable</figcaption></figure>
 </div>
 </div></section>
 
@@ -510,7 +549,7 @@ img{max-width:100%}
 <p>Une testeuse l'a dit simplement : annoncer « 0 % compatible » paraît punitif. En V2, le verdict nuance, propose une piste et rend la décision à l'utilisatrice.</p>
 <div class="sw" role="group" aria-label="Comparer la V1 et la V2"><button aria-pressed="true" data-ba="0">V1</button><button aria-pressed="false" data-ba="1">V2</button></div>
 <div class="ba" id="ba">
-<div class="scr"><img class="before" src="closyz-score-avant.jpg" alt="V1 : compatibilité du dressing 0 %, aucune pièce compatible"><img class="after" src="closyz-score-apres.jpg" alt="V2 : compatibilité très faible 3 %, avec un conseil nuancé"></div>
+<div class="scr"><img class="before" src="closyz-score-avant.jpg" alt="V1 : compatibilité du dressing 0 %, aucune pièce compatible" width="610" height="940" decoding="async" loading="lazy"><img class="after" src="closyz-score-apres.jpg" alt="V2 : compatibilité très faible 3 %, avec un conseil nuancé" width="614" height="940" decoding="async" loading="lazy"></div>
 <p id="bat"><b>V1.</b> Un chiffre sec, sans explication : l'utilisatrice se sent jugée.</p>
 </div>
 </div></section>
@@ -539,9 +578,9 @@ img{max-width:100%}
 <div><dt>Outils</dt><dd>Figma ; IA pour le wording et l'accessibilité</dd></div>
 </dl>
 <div class="cover cs">
-<img class="px f1" data-sp=".08" src="solante-bleu.jpg" alt="Logo Solante sur fond bleu" loading="lazy" decoding="async">
-<img class="px f2" data-sp="-.05" src="solante-bordeaux.jpg" alt="Logo Solante sur fond bordeaux" loading="lazy" decoding="async">
-<img class="px f3" data-sp=".14" src="solante-olive.jpg" alt="Logo Solante sur fond olive" loading="lazy" decoding="async">
+<img class="px f1" data-sp=".08" src="solante-bleu.webp" alt="Logo Solante sur fond bleu" loading="lazy" decoding="async" width="1200" height="968">
+<img class="px f2" data-sp="-.05" src="solante-bordeaux.webp" alt="Logo Solante sur fond bordeaux" loading="lazy" decoding="async" width="1200" height="968">
+<img class="px f3" data-sp=".14" src="solante-olive.webp" alt="Logo Solante sur fond olive" loading="lazy" decoding="async" width="1200" height="968">
 </div>
 
 <section class="sec"><p class="sl">Le contexte</p><div class="rv">
@@ -560,9 +599,9 @@ img{max-width:100%}
 <h3>Un nom, <span class="serif">trois ambiances.</span></h3>
 <p>Le logo « solante. » se décline sur trois couleurs franches : un bleu, un bordeaux et un vert olive. Les supports peuvent varier sans perdre la signature.</p>
 <div class="shots sol">
-<figure><img src="solante-bleu.jpg" alt="Logo Solante bordeaux sur fond bleu" loading="lazy" decoding="async"><figcaption><b>Bleu</b></figcaption></figure>
-<figure><img src="solante-bordeaux.jpg" alt="Logo Solante rose pâle sur fond bordeaux" loading="lazy" decoding="async"><figcaption><b>Bordeaux</b></figcaption></figure>
-<figure><img src="solante-olive.jpg" alt="Logo Solante rose pâle sur fond olive" loading="lazy" decoding="async"><figcaption><b>Olive</b></figcaption></figure>
+<figure><img src="solante-bleu.webp" alt="Logo Solante bordeaux sur fond bleu" loading="lazy" decoding="async" width="1200" height="968"><figcaption><b>Bleu</b></figcaption></figure>
+<figure><img src="solante-bordeaux.webp" alt="Logo Solante rose pâle sur fond bordeaux" loading="lazy" decoding="async" width="1200" height="968"><figcaption><b>Bordeaux</b></figcaption></figure>
+<figure><img src="solante-olive.webp" alt="Logo Solante rose pâle sur fond olive" loading="lazy" decoding="async" width="1200" height="968"><figcaption><b>Olive</b></figcaption></figure>
 </div>
 </div></section>
 
@@ -608,10 +647,10 @@ img{max-width:100%}
 <div><dt>Livrable</dt><dd>Trois propositions</dd></div>
 </dl>
 <div class="cover ce">
-<img class="px lgx" data-sp=".04" src="egotrip-logo.jpg" alt="Logo Egotrip Studio" loading="lazy" decoding="async">
-<img class="px f1" data-sp=".12" src="egotrip-1.jpg" alt="Story 1 : effet écran et glitch" loading="lazy" decoding="async">
-<img class="px f2" data-sp="-.04" src="egotrip-2.jpg" alt="Story 2 : flou de mouvement" loading="lazy" decoding="async">
-<img class="px f3" data-sp=".18" src="egotrip-3.jpg" alt="Story 3 : pixel et jaune" loading="lazy" decoding="async">
+<img class="px lgx" data-sp=".04" src="egotrip-logo.webp" alt="Logo Egotrip Studio" loading="lazy" decoding="async" width="1280" height="400">
+<img class="px f1" data-sp=".12" src="egotrip-1.webp" alt="Story 1 : effet écran et glitch" loading="lazy" decoding="async" width="720" height="1280">
+<img class="px f2" data-sp="-.04" src="egotrip-2.webp" alt="Story 2 : flou de mouvement" loading="lazy" decoding="async" width="720" height="1280">
+<img class="px f3" data-sp=".18" src="egotrip-3.webp" alt="Story 3 : pixel et jaune" loading="lazy" decoding="async" width="720" height="1280">
 </div>
 
 <section class="sec"><p class="sl">Le collectif</p><div class="rv">
@@ -633,9 +672,9 @@ img{max-width:100%}
 <h3>Même message, <span class="serif">trois ambiances.</span></h3>
 <p>Le contenu reste identique d'une proposition à l'autre : seule l'atmosphère change.</p>
 <div class="shots story">
-<figure><img src="egotrip-1.jpg" alt="Proposition 1 : effet écran et glitch couleur" loading="lazy" decoding="async"><figcaption><b>Glitch écran</b>L'énergie d'un écran saturé, comme une vieille VHS.</figcaption></figure>
-<figure><img src="egotrip-2.jpg" alt="Proposition 2 : flou de mouvement en noir et blanc" loading="lazy" decoding="async"><figcaption><b>Flou de mouvement</b>La vitesse de la rue, une silhouette qui passe.</figcaption></figure>
-<figure><img src="egotrip-3.jpg" alt="Proposition 3 : silhouette pixelisée et titres jaunes" loading="lazy" decoding="async"><figcaption><b>Pixel et jaune</b>Un mystère à révéler, comme la projection.</figcaption></figure>
+<figure><img src="egotrip-1.webp" alt="Proposition 1 : effet écran et glitch couleur" loading="lazy" decoding="async" width="720" height="1280"><figcaption><b>Glitch écran</b>L'énergie d'un écran saturé, comme une vieille VHS.</figcaption></figure>
+<figure><img src="egotrip-2.webp" alt="Proposition 2 : flou de mouvement en noir et blanc" loading="lazy" decoding="async" width="720" height="1280"><figcaption><b>Flou de mouvement</b>La vitesse de la rue, une silhouette qui passe.</figcaption></figure>
+<figure><img src="egotrip-3.webp" alt="Proposition 3 : silhouette pixelisée et titres jaunes" loading="lazy" decoding="async" width="720" height="1280"><figcaption><b>Pixel et jaune</b>Un mystère à révéler, comme la projection.</figcaption></figure>
 </div>
 </div></section>
 
@@ -668,7 +707,7 @@ img{max-width:100%}
 <div><dt>Terrains</dt><dd>Web, mobile, site marketing</dd></div>
 </dl>
 <div class="cover ca">
-<img class="px lgx" data-sp=".03" src="altair-logo.png" alt="Logo Altaïr" loading="lazy" decoding="async">
+<img class="px lgx" data-sp=".03" src="altair-logo.png" alt="Logo Altaïr" loading="lazy" decoding="async" width="564" height="272">
 <div class="skw px" data-sp=".14" style="left:6%;top:12%;width:24%;height:40%;rotate:-5deg" aria-hidden="true"><i class="a"></i><i></i><i class="s"></i><i class="t"></i><i></i><i class="s"></i><em>Écran à venir</em></div>
 <div class="skw px" data-sp="-.06" style="left:70%;top:10%;width:23%;height:46%;rotate:6deg" aria-hidden="true"><i class="t"></i><i></i><i class="s"></i><i class="a"></i><i></i><em>Écran à venir</em></div>
 <div class="skw px" data-sp=".2" style="left:40%;top:68%;width:22%;height:40%;rotate:2deg" aria-hidden="true"><i class="a"></i><i class="s"></i><i></i><i class="t"></i><em>Écran à venir</em></div>
@@ -728,10 +767,11 @@ img{max-width:100%}
 .cur.on span{opacity:1}
 @media(pointer:fine){.cur{display:flex}}
 </style>
-<div class="wipe" id="wipe" aria-hidden="true"><img src="logo-chrome.webp" alt=""></div>
+<div class="wipe" id="wipe" aria-hidden="true"><img src="logo-chrome.webp" alt="" width="900" height="318" decoding="async"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div id="pv" aria-hidden="true"><img id="pvA" alt=""><img id="pvB" alt="" style="opacity:0"></div>
+<div id="pv" aria-hidden="true"><img id="pvA" alt="" width="271" height="213" decoding="async"><img id="pvB" alt="" style="opacity:0" width="271" height="213" decoding="async"></div>
 <p class="wip">Version de travail · certains textes sont provisoires</p>
+<button class="pill sm motion-control" id="motion-control" type="button" aria-pressed="false" aria-label="Pause des animations">Pause des animations</button>
 <div class="cur" id="cur" aria-hidden="true"><span id="curl"></span></div>
 
 <style>
@@ -740,8 +780,11 @@ img{max-width:100%}
 .skip-link:focus{transform:none}
 .skip-link:focus-visible{outline:2px solid #fff;box-shadow:0 0 0 4px var(--ink)}
 .split:focus .w>span{transform:none}
-body:not(.enhanced) .ld,body:not(.enhanced) .cur,body:not(.enhanced) .hint,body:not(.enhanced) .rb,body:not(.enhanced) .prog{display:none}
+body:not(.enhanced) .cur,body:not(.enhanced) .hint,body:not(.enhanced) .rb,body:not(.enhanced) .prog,body:not(.enhanced) .c3d,body:not(.enhanced) .rt,body:not(.enhanced) #pv{display:none}
 body:not(.enhanced) .case{display:block}
+html:not(.js) #home{display:block!important}
+html:not(.js) .case{display:block!important}
+html:not(.js) .rv,html:not(.js) .ht .l,html:not(.js) .hlow,html:not(.js) .w>span,html:not(.js) .hx{opacity:1!important;transform:none!important;filter:none!important;visibility:visible!important;transition:none!important}
 body:not(.enhanced) .rv,body:not(.enhanced) .ht .l,body:not(.enhanced) .hlow{opacity:1;transform:none;filter:none}
 body:not(.enhanced) .w>span{transform:none}
 body:not(.enhanced) .scene{height:auto}
@@ -756,6 +799,15 @@ body:not(.enhanced) .odo:empty::before{content:attr(data-v) attr(data-s)}
 .rv:focus-within{opacity:1;transform:none;filter:none}
 .cd:focus-visible{opacity:1!important;filter:none!important;outline:3px solid var(--ink);outline-offset:4px}
 .rb:not(.live){visibility:hidden}
+/* Motion control: pause only repeating animations, not the scroll assembly. */
+.motion-control{display:none;position:fixed;left:max(2vw,10px);bottom:12px;z-index:61;box-shadow:0 6px 18px #0002;height:38px;padding:0 14px;font-size:12px}
+html.js body.enhanced .motion-control{display:inline-flex}
+html.motion-paused .bb,html.motion-paused .hint i,html.motion-paused .ld img{animation-play-state:paused!important}
+html:not(.js) .mail-copy,body:not(.enhanced) .mail-copy{display:none}
+.mail-line{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-top:46px}
+.mail-line .mailb{margin-top:0;text-decoration:none;overflow-wrap:anywhere;max-width:100%}
+.mail-line .mail-copy{flex-shrink:0;height:38px;padding:0 16px;margin-bottom:8px}
+@media(max-width:720px){.motion-control{bottom:12px}.mail-line{gap:8px}}
 /* V1.2: stable mobile viewport; keep the original scene and scroll ratio. */
 @supports (height:100svh){
   @media(max-width:720px) and (prefers-reduced-motion:no-preference){
@@ -769,19 +821,35 @@ body:not(.enhanced) .odo:empty::before{content:attr(data-v) attr(data-s)}
   .scene .c3d,.scene .rt,.scene .rb,.scene .hint,.cur,#pv{display:none!important}
   .scene .hx{position:relative;padding:16px;gap:40px;opacity:1!important;transform:none!important;filter:none!important;visibility:visible!important}
   .stk{position:relative;top:auto;transform:none!important;filter:none!important}
-  .rv,.ht .l,.hlow{opacity:1;transform:none;filter:none}.w>span{transform:none}
+  .rv,.ht .l,.hlow{opacity:1!important;transform:none!important;filter:none!important}.w>span{transform:none!important}
   .nav.hide{transform:none}
 }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script>
 {
+if(document.documentElement.classList.contains('js')){
 // Motion preference is read at startup; CSS also follows live OS changes.
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE=matchMedia('(pointer:fine)').matches;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const home=$('#home');
 const cases={closyz:$('#case-closyz'),solante:$('#case-solante'),egotrip:$('#case-egotrip'),altair:$('#case-altair')};
+let paused=false;
+try{paused=sessionStorage.getItem('jw-motion-paused')==='1'}catch(_){}
+let motionTime=performance.now(), motionLast=motionTime;
+let rotAnimations=[];
+const motionButton=$('#motion-control');
+function setPaused(value){
+  paused=value;document.documentElement.classList.toggle('motion-paused',paused);
+  motionButton.setAttribute('aria-pressed',String(paused));
+  motionButton.textContent=paused?'Relancer':'Pause des animations';
+  rotAnimations.forEach(a=>{try{paused?a.pause():a.play()}catch(_){}});
+  try{sessionStorage.setItem('jw-motion-paused',paused?'1':'0')}catch(_){}
+  invalidate();
+}
+// Initial state is applied after setup, once the animation variables exist.
+motionButton.addEventListener('click',()=>setPaused(!paused));
 const names={closyz:'Closyz',solante:'Solante',egotrip:'Egotrip',altair:'Altaïr'};
 
 $$('.pill').forEach(el=>{
@@ -831,6 +899,7 @@ function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);t
 
 let lenis=null;
 try{if(!RM&&window.Lenis)lenis=new Lenis({duration:1.1,smoothWheel:true})}catch(err){lenis=null}
+document.addEventListener('jw-fallback',()=>{if(lenis){lenis.destroy();lenis=null}},{once:true});
 
 function toTop(){if(lenis)lenis.scrollTo(0,{immediate:true});else window.scrollTo(0,0)}
 function scrollToId(id,instant){const el=$('#'+id);if(!el)return;if(lenis)lenis.scrollTo(el,{immediate:!!instant});else el.scrollIntoView({behavior:(RM||instant)?'auto':'smooth'})}
@@ -846,13 +915,26 @@ function transition(fn){
 const sectionIds=new Set(['scene','projets','methode','chiffres','profil','contact']);
 const isCase=id=>Object.hasOwn(cases,id);
 let activeCase=null;
+const homeTitle=document.title;
+let homeScroll=null;
+try{const saved=sessionStorage.getItem('jw-home-scroll');if(saved!==null&&Number.isFinite(+saved))homeScroll=+saved}catch(_){}
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+let lastRoute=location.href;
+function rememberHome(){
+  homeScroll=scrollY;
+  try{sessionStorage.setItem('jw-home-scroll',String(homeScroll))}catch(_){}
+  history.replaceState({...history.state,homeScroll},'',location.href);
+}
 function focusTarget(el){
-  if(!el)return;
-  el.setAttribute('tabindex','-1');el.focus({preventScroll:true});
+  if(!el)return;el.setAttribute('tabindex','-1');el.focus({preventScroll:true});
+}
+function scrollToY(y){
+  if(lenis){lenis.resize();lenis.scrollTo(y,{immediate:true,force:true})}else window.scrollTo(0,y);
 }
 function show(id){
   const c=isCase(id)?cases[id]:null;
   activeCase=c?id:null;
+  document.title=c?`${names[id]} — José Wattelle`:homeTitle;
   home.style.display=c?'none':'';
   Object.values(cases).forEach(x=>{
     x.classList.toggle('on',x===c);
@@ -860,38 +942,46 @@ function show(id){
   });
   prog.style.display=c?'':'none';
   $('#nav').classList.remove('hide');
-  toTop();observe();if(lenis)lenis.resize();
+  observe();if(lenis)lenis.resize();
 }
-function route(moveFocus=false,instant=true){
-  const h=location.hash.slice(1);
-  const previous=activeCase;
+function route(moveFocus=false,instant=true,restore=false){
+  lastRoute=location.href;
+  const h=location.hash.slice(1),previous=activeCase;
   if(isCase(h)){
-    show(h);
+    if(!previous&&document.body.classList.contains('enhanced')&&homeScroll===null)rememberHome();
+    show(h);scrollToY(0);
     if(moveFocus)focusTarget(cases[h].querySelector('h1'));
     return;
   }
   if(previous||!document.body.classList.contains('enhanced'))show(null);
-  if(sectionIds.has(h)){
+  const saved=history.state?.homeScroll;
+  const y=Number.isFinite(saved)?saved:homeScroll;
+  if(previous&&restore&&Number.isFinite(y)){
+    scrollToY(y);
+    if(moveFocus)focusTarget(document.getElementById('projets').querySelector('h2'));
+  }else if(sectionIds.has(h)){
     scrollToId(h,instant);
     if(moveFocus)focusTarget(document.getElementById(h).querySelector('h1,h2')||document.getElementById(h));
   }else if(!h){
-    if(instant||RM)toTop();
-    else if(lenis)lenis.scrollTo(0);
-    else window.scrollTo({top:0,behavior:'smooth'});
+    if(instant||RM)scrollToY(0);else if(lenis)lenis.scrollTo(0);else window.scrollTo({top:0,behavior:'smooth'});
     if(moveFocus)focusTarget(home.querySelector('h1'));
   }
 }
 function navigate(id){
+  const returning=!!activeCase&&!isCase(id)&&(id==='projets'||id==='top');
+  if(!activeCase&&isCase(id))rememberHome();
   const hash=id&&id!=='top'?'#'+id:'';
-  if(location.hash!==hash)history.pushState(null,'',hash||location.href.split('#')[0]);
-  route(true,!!activeCase);
+  if(location.hash!==hash)history.pushState(returning?{homeScroll}:null,'',hash||location.href.split('#')[0]);
+  route(true,!!activeCase,returning);
 }
 function openCase(id){if(isCase(id))transition(()=>navigate(id))}
 function goHome(target){if(activeCase)transition(()=>navigate(target));else navigate(target)}
-addEventListener('hashchange',()=>{clearTimeout(transitionTimer);route(true)});
+function historyRoute(){if(!document.documentElement.classList.contains('js')||location.href===lastRoute)return;clearTimeout(transitionTimer);route(true,true,!!activeCase)}
+addEventListener('popstate',historyRoute);
+addEventListener('hashchange',historyRoute);
 // Do not intercept modified clicks: opening case links in new tabs still works.
 document.addEventListener('click',e=>{
-  if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  if(!document.documentElement.classList.contains('js')||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
   if(e.target.closest('[data-skip]')){
     e.preventDefault();
     const heading=(activeCase?cases[activeCase]:home).querySelector('h1');
@@ -936,16 +1026,18 @@ function observe(){
 
 const rot=$('#rot'),rwords=['style.','caractère.','panache.','rythme.'];let ri=0;
 if(!RM)setInterval(()=>{
-  if(document.hidden||activeCase||!rot.isConnected||!vis(scene)||!rot.animate)return;
+  if(!document.documentElement.classList.contains('js')||paused||document.hidden||activeCase||!rot.isConnected||!vis(scene)||!rot.animate)return;
   ri=(ri+1)%rwords.length;
   const a=rot.animate([{transform:'translateY(0)',filter:'blur(0)',opacity:1},{transform:'translateY(-55%)',filter:'blur(8px)',opacity:0}],{duration:360,easing:'cubic-bezier(.5,0,1,1)',fill:'forwards'});
-  a.onfinish=()=>{rot.textContent=rwords[ri];rot.animate([{transform:'translateY(55%)',filter:'blur(8px)',opacity:0},{transform:'translateY(0)',filter:'blur(0)',opacity:1}],{duration:560,easing:'cubic-bezier(0,0,.2,1)'});a.cancel()};
+  rotAnimations=[a];
+  a.onfinish=()=>{rot.textContent=rwords[ri];const b=rot.animate([{transform:'translateY(55%)',filter:'blur(8px)',opacity:0},{transform:'translateY(0)',filter:'blur(0)',opacity:1}],{duration:560,easing:'cubic-bezier(0,0,.2,1)'});rotAnimations=[b];a.cancel()};
 },2600);
 
-const items=[['closyz-look-2.jpg','closyz'],['solante-bleu.jpg','solante'],['egotrip-1.jpg','egotrip'],['closyz-scan.jpg','closyz'],['altair-logo.png','altair','lg'],['egotrip-2.jpg','egotrip'],['solante-bordeaux.jpg','solante'],['closyz-verdict.jpg','closyz'],['egotrip-logo.jpg','egotrip','lg'],['closyz-look-1.jpg','closyz'],['solante-olive.jpg','solante'],['egotrip-3.jpg','egotrip'],['closyz-score-apres.jpg','closyz'],['closyz-cover.jpg','closyz','ctr']];
+const imageSizes={"closyz-look-2.jpg":[610,1380],"solante-bordeaux.webp":[1200,968],"closyz-score-apres.jpg":[614,940],"solante-olive.webp":[1200,968],"closyz-score-avant.jpg":[610,940],"logo-black.webp":[900,318],"egotrip-logo.webp":[1280,400],"egotrip-2.webp":[720,1280],"altair-logo.png":[564,272],"egotrip-3.webp":[720,1280],"solante-bleu.webp":[1200,968],"egotrip-1.webp":[720,1280],"closyz-verdict.jpg":[612,1328],"closyz-cover.jpg":[271,213],"hero-street.webp":[2000,1125],"closyz-scan.jpg":[612,1358],"logo-black.png":[900,318],"logo-chrome.png":[900,318],"logo-chrome.webp":[900,318],"favicon.png":[96,96],"closyz-look-1.jpg":[610,1380]};
+const items=[['closyz-look-2.jpg','closyz'],['solante-bleu.webp','solante'],['egotrip-1.webp','egotrip'],['closyz-scan.jpg','closyz'],['altair-logo.png','altair','lg'],['egotrip-2.webp','egotrip'],['solante-bordeaux.webp','solante'],['closyz-verdict.jpg','closyz'],['egotrip-logo.webp','egotrip','lg'],['closyz-look-1.jpg','closyz'],['solante-olive.webp','solante'],['egotrip-3.webp','egotrip'],['closyz-score-apres.jpg','closyz'],['closyz-cover.jpg','closyz','ctr']];
 const SC=[[.37,-.2,160,8,-18,5],[-.06,-.44,-650,-8,22,-6],[-.44,-.06,-850,12,28,3],[.12,.02,-520,-4,-12,-8],[.42,.32,220,-10,-26,7],[.02,.28,-760,6,18,-3],[.26,-.08,-260,4,-8,9],[-.2,-.32,-420,-6,14,-5],[.06,.4,100,10,-10,4],[.46,-.02,-900,-12,-30,-6],[-.46,.14,40,6,24,8],[.3,.46,-480,-6,-14,-4],[-.02,-.16,-1000,4,6,2],[-.34,-.42,-560,-8,20,-7]];
 const cw=$('#cw');
-cw.insertAdjacentHTML('beforeend',items.map(([src,id,cl])=>`<a class="cd ${cl||''}" href="#${id}" data-open="${id}" data-cur="Ouvrir" aria-label="Ouvrir le dossier ${names[id]}"><img data-src="${src}" alt="" draggable="false" decoding="async"></a>`).join(''));
+cw.insertAdjacentHTML('beforeend',items.map(([src,id,cl])=>`<a class="cd ${cl||''}" href="#${id}" data-open="${id}" tabindex="-1" data-cur="Ouvrir" aria-label="Ouvrir le dossier ${names[id]}"><img data-src="${src}" width="${imageSizes[src][0]}" height="${imageSizes[src][1]}" alt="" draggable="false" decoding="async"></a>`).join(''));
 // Load the ten mobile cards or all fourteen desktop cards, not both sets.
 function syncStageImages(){
   if(RM)return [];
@@ -957,10 +1049,11 @@ function syncStageImages(){
 const cds=$$('.cd'),scene=$('#scene'),hx=$('#hx'),rt=$('#rt'),rb=$('#rb'),orbit=$('#orbit'),pws=$$('.pw');
 
 let introT=-1e9;
-function ready(){document.body.classList.add('ready');introT=performance.now()}
+function ready(){document.body.classList.add('ready');introT=motionTime-(paused?1500:0)}
 const ld=$('#ld'),ldn=$('#ldn'),ldb=$('#ldb');
-if(RM){ld.remove();ready()}else{
-  const images=[ld.querySelector('img'),...syncStageImages()];
+const stageImages=syncStageImages();
+if(RM||!document.documentElement.classList.contains('intro-first')){ld.remove();ready()}else{
+  const images=[ld.querySelector('img'),...stageImages];
   let done=0,shown=0,closed=false;const t0=performance.now();
   // Observe the actual gallery images rather than issuing duplicate preload requests.
   images.forEach(img=>{
@@ -968,7 +1061,7 @@ if(RM){ld.remove();ready()}else{
     const finished=()=>{img.removeEventListener('load',finished);img.removeEventListener('error',finished);done++};
     img.addEventListener('load',finished);img.addEventListener('error',finished);
   });
-  const close=()=>{if(closed)return;closed=true;ld.classList.add('out');ready();setTimeout(()=>ld.remove(),1200)};
+  const close=()=>{if(closed)return;closed=true;ld.classList.add('out');ready();setTimeout(()=>ld.remove(),400)};
   const tick=()=>{
     if(closed)return;
     const el=performance.now()-t0;
@@ -978,7 +1071,8 @@ if(RM){ld.remove();ready()}else{
     if(shown>=100&&el>1100)setTimeout(close,250);else requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
-  setTimeout(close,7000);
+  document.addEventListener('jw-intro-deadline',close,{once:true});
+  setTimeout(close,1600);
 }
 
 const smooth=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
@@ -991,9 +1085,9 @@ function drawStage(p,t){
   const heroOut=smooth(.04,.26,p),e=RM?0:smooth(.08,.5,p),ringIn=RM?0:smooth(.42,.58,p);
   const ie=RM?1:1-Math.pow(1-Math.min(1,Math.max(0,(t-introT)/1500)),3);
   const rotd=p*400+(RM?0:t*.006);
-  const mxn=cx/W-.5,myn=cy/H-.5;
+  const mxn=stagePointerX/W-.5,myn=stagePointerY/H-.5;
   cw.style.transform=`rotateX(${(-9*e).toFixed(2)}deg)`;
-  const vb=RM?0:Math.min(6,Math.abs(vel)*.06);
+  const vb=RM||paused?0:Math.min(6,Math.abs(vel)*.06);
   for(let i=0;i<cds.length;i++){
     const el=cds[i];
     if(i>=N){el.style.display='none';continue}
@@ -1018,7 +1112,7 @@ function drawStage(p,t){
   hx.style.filter=heroOut>.01?`blur(${(heroOut*12).toFixed(1)}px)`:'none';hx.style.visibility=heroOut>.995?'hidden':'visible';
   rt.style.opacity=ringIn.toFixed(3);rt.style.transform=`translateY(${((1-ringIn)*30).toFixed(1)}px)`;
   rb.style.opacity=ringIn.toFixed(3);rb.classList.toggle('live',ringIn>.5);
-  if(FINE&&!RM&&heroOut<.5){
+  if(FINE&&!RM&&!paused&&heroOut<.5){
     const bounds=pws.map(w=>w.getBoundingClientRect());
     pws.forEach((w,i)=>{
       const r=bounds[i],d=Math.hypot(r.left+r.width/2-cx,r.top+r.height/2-cy);
@@ -1034,7 +1128,7 @@ $$('.row').forEach(r=>{
   r.addEventListener('pointerenter',()=>{
     if(!FINE||RM)return;
     const src=r.dataset.img;
-    if(src!==pvCur){const nx=pvFlip?pvA:pvB,cu=pvFlip?pvB:pvA;nx.src=src;nx.className=r.dataset.lg?'lg':(r.dataset.ctr?'ctr':'');nx.style.opacity=1;cu.style.opacity=0;pvFlip=!pvFlip;pvCur=src}
+    if(src!==pvCur){const nx=pvFlip?pvA:pvB,cu=pvFlip?pvB:pvA;[nx.width,nx.height]=imageSizes[src];nx.src=src;nx.className=r.dataset.lg?'lg':(r.dataset.ctr?'ctr':'');nx.style.opacity=1;cu.style.opacity=0;pvFlip=!pvFlip;pvCur=src}
     pvOn=true;previewSettling=true;pv.style.opacity=1;
   });
   r.addEventListener('pointerleave',()=>{pvOn=false;previewSettling=true;pv.style.opacity=0});
@@ -1057,6 +1151,7 @@ const vis=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<inner
 const stage=$('.st',scene);
 let dirty=true,previousY=NaN,previousHome=null,previousCase=null,sceneVisible=false;
 let previewSettling=false;
+let stagePointerX=cx,stagePointerY=cy;
 function invalidate(){dirty=true}
 addEventListener('scroll',invalidate,{passive:true});
 addEventListener('resize',()=>{syncStageImages();invalidate()},{passive:true});
@@ -1068,8 +1163,11 @@ if('ResizeObserver' in window){
 }
 function frame(){
   requestAnimationFrame(frame);
-  if(document.hidden)return;
+  if(document.hidden||!document.documentElement.classList.contains('js'))return;
   const t=performance.now();
+  if(!paused)motionTime+=Math.min(50,t-motionLast);
+  motionLast=t;
+  if(!paused){stagePointerX=cx;stagePointerY=cy;}
   if(lenis)lenis.raf(t);
   const y=scrollY,onHome=!activeCase;
   const layoutChanged=dirty||y!==previousY||onHome!==previousHome||activeCase!==previousCase;
@@ -1084,7 +1182,7 @@ function frame(){
   if(layoutChanged&&Math.abs(y-navY)>6){nav.classList.toggle('hide',y>navY&&y>260);navY=y}
   if(onHome){
     if(layoutChanged)sceneVisible=!RM&&vis(scene);
-    if(sceneVisible){const r=scene.getBoundingClientRect();drawStage(Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-stage.clientHeight))),t)}
+    if(sceneVisible){const r=scene.getBoundingClientRect();drawStage(Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-stage.clientHeight))),motionTime)}
     if(layoutChanged){
       if(vis(mth)&&!RM){
         const tops=stks.map(s=>s.getBoundingClientRect().top);
@@ -1092,7 +1190,7 @@ function frame(){
           const k=Math.min(1,Math.max(0,1-(tops[i+1]-tops[i])/(innerHeight*.75)));
           s.style.transform=`scale(${(1-k*.06).toFixed(4)})`;s.style.filter=k>0.01?`brightness(${(1-k*.2).toFixed(3)})`:''});
       }
-      if(!RM)badge.style.transform=`rotate(${(y*.12).toFixed(1)}deg)`;
+      if(!RM&&!paused)badge.style.transform=`rotate(${(y*.12).toFixed(1)}deg)`;
       const cr=ct.getBoundingClientRect();
       if(cr.bottom>0&&cr.top<innerHeight&&!RM)bgph.style.transform=`translateY(${(cr.top*-.12).toFixed(1)}px) scale(1.05)`;
       nav.classList.toggle('dk',cr.top<40&&cr.bottom>40);
@@ -1114,10 +1212,12 @@ function frame(){
 }
 // Only hide the fallback content after the entire setup has succeeded.
 route();
-document.body.classList.add('enhanced');
+if(document.documentElement.classList.contains('js'))document.body.classList.add('enhanced');
+setPaused(paused);
 // Reapply an initial section fragment after the enhanced layout takes effect.
 if(sectionIds.has(location.hash.slice(1)))scrollToId(location.hash.slice(1),true);
 requestAnimationFrame(frame);
+}
 }
 </script>
 </body>
