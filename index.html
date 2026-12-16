@@ -48,6 +48,7 @@ img{max-width:100%}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#home" data-skip>Aller au contenu</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
@@ -76,17 +77,17 @@ img{max-width:100%}
 .brand img{height:22px;width:auto;display:block}
 .brand .lc{display:none}
 .links{display:flex;gap:2px}
-.links button{padding:10px 16px;border-radius:999px;font-weight:500;font-size:15px;transition:background .3s}
-.links button:hover{background:rgba(0,0,0,.06)}
+.links a{text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:500;font-size:15px;transition:background .3s}
+.links a:hover{background:rgba(0,0,0,.06)}
 .nav.dk{background:rgba(25,25,25,.45);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .nav.dk .lb{display:none}.nav.dk .lc{display:block}
-.nav.dk .links button:hover{background:rgba(255,255,255,.1)}
+.nav.dk .links a:hover{background:rgba(255,255,255,.1)}
 .nav.dk .pill{background:#fff;color:var(--ink)}.nav.dk .pill .ic{background:var(--ink);color:#fff}
 @media(max-width:720px){.links{display:none}.brand span{display:none}}
 </style>
 <header class="nav" id="nav">
 <a class="brand" href="#" data-home="top" aria-label="José Wattelle, retour en haut"><img class="lb" src="logo-black.png" alt=""><img class="lc" src="logo-chrome.png" alt=""><span>José Wattelle</span></a>
-<nav class="links" aria-label="Navigation principale"><button data-go="projets">Projets</button><button data-go="methode">Méthode</button><button data-go="profil">Profil</button></nav>
+<nav class="links" aria-label="Navigation principale"><a href="#projets" data-go="projets">Projets</a><a href="#methode" data-go="methode">Méthode</a><a href="#profil" data-go="profil">Profil</a></nav>
 <a class="pill sm" href="#contact" data-go="contact">Écris-moi</a>
 </header>
 
@@ -400,6 +401,7 @@ img{max-width:100%}
 </style>
 <div class="prog" id="prog" aria-hidden="true"></div>
 
+<span class="fallback-anchor" id="closyz" aria-hidden="true"></span>
 <article class="case" id="case-closyz" aria-labelledby="c1t">
 <div class="cx">
 <a class="pill o sm" href="#" data-home="projets">← Index</a>
@@ -487,6 +489,7 @@ img{max-width:100%}
 </div>
 </article>
 
+<span class="fallback-anchor" id="solante" aria-hidden="true"></span>
 <article class="case" id="case-solante" aria-labelledby="c2t">
 <div class="cx">
 <a class="pill o sm" href="#" data-home="projets">← Index</a>
@@ -555,6 +558,7 @@ img{max-width:100%}
 </div>
 </article>
 
+<span class="fallback-anchor" id="egotrip" aria-hidden="true"></span>
 <article class="case" id="case-egotrip" aria-labelledby="c3t">
 <div class="cx">
 <a class="pill o sm" href="#" data-home="projets">← Index</a>
@@ -614,6 +618,7 @@ img{max-width:100%}
 </div>
 </article>
 
+<span class="fallback-anchor" id="altair" aria-hidden="true"></span>
 <article class="case" id="case-altair" aria-labelledby="c4t">
 <div class="cx">
 <a class="pill o sm" href="#" data-home="projets">← Index</a>
@@ -694,9 +699,41 @@ img{max-width:100%}
 <p class="wip">Version de travail · certains textes sont provisoires</p>
 <div class="cur" id="cur" aria-hidden="true"><span id="curl"></span></div>
 
+<style>
+/* Technical polish: progressive enhancement, keyboard navigation and reduced motion. */
+.skip-link{position:fixed;top:12px;left:16px;z-index:410;padding:12px 20px;border-radius:999px;background:var(--ink);color:#fff;transform:translateY(-200%)}
+.skip-link:focus{transform:none}
+.skip-link:focus-visible{outline:2px solid #fff;box-shadow:0 0 0 4px var(--ink)}
+.split:focus .w>span{transform:none}
+body:not(.enhanced) .ld,body:not(.enhanced) .cur,body:not(.enhanced) .hint,body:not(.enhanced) .rb,body:not(.enhanced) .prog{display:none}
+body:not(.enhanced) .case{display:block}
+body:not(.enhanced) .rv,body:not(.enhanced) .ht .l,body:not(.enhanced) .hlow{opacity:1;transform:none;filter:none}
+body:not(.enhanced) .w>span{transform:none}
+body:not(.enhanced) .scene{height:auto}
+body:not(.enhanced) .scene .st{position:relative;height:auto;min-height:0;padding:100px 0 24px}
+body:not(.enhanced) .hx{position:relative;padding:16px;gap:40px}
+body:not(.enhanced) .stk{position:relative;top:auto}
+body:not(.enhanced) .odo:empty::before{content:attr(data-v) attr(data-s)}
+.enhanced .fallback-anchor{display:none}
+.fallback-anchor{display:block;scroll-margin-top:90px}
+.nav.hide:focus-within{transform:none}
+.nav.dk :focus-visible{outline-color:#fff}
+.rv:focus-within{opacity:1;transform:none;filter:none}
+.cd:focus-visible{opacity:1!important;filter:none!important;outline:3px solid var(--ink);outline-offset:4px}
+.rb:not(.live){visibility:hidden}
+@media (prefers-reduced-motion:reduce){
+  .scene{height:auto}.scene .st{position:relative;height:auto;min-height:0;padding:100px 0 24px}
+  .scene .c3d,.scene .rt,.scene .rb,.scene .hint,.cur,#pv{display:none!important}
+  .scene .hx{position:relative;padding:16px;gap:40px;opacity:1!important;transform:none!important;filter:none!important;visibility:visible!important}
+  .stk{position:relative;top:auto;transform:none!important;filter:none!important}
+  .rv,.ht .l,.hlow{opacity:1;transform:none;filter:none}.w>span{transform:none}
+  .nav.hide{transform:none}
+}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script>
 {
+// Motion preference is read at startup; CSS also follows live OS changes.
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE=matchMedia('(pointer:fine)').matches;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -750,31 +787,79 @@ const toast=$('#toast');let tt;
 function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200)}
 
 let lenis=null;
-try{if(!RM&&window.Lenis){lenis=new Lenis({duration:1.1,smoothWheel:true});const lr=t=>{lenis.raf(t);requestAnimationFrame(lr)};requestAnimationFrame(lr)}}catch(err){lenis=null}
+try{if(!RM&&window.Lenis)lenis=new Lenis({duration:1.1,smoothWheel:true})}catch(err){lenis=null}
 
 function toTop(){if(lenis)lenis.scrollTo(0,{immediate:true});else window.scrollTo(0,0)}
 function scrollToId(id,instant){const el=$('#'+id);if(!el)return;if(lenis)lenis.scrollTo(el,{immediate:!!instant});else el.scrollIntoView({behavior:(RM||instant)?'auto':'smooth'})}
 const wipe=$('#wipe'),prog=$('#prog');
-function transition(fn){if(RM){fn();return}wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go');setTimeout(fn,470)}
+// Navigation: handle both case fragments and ordinary section fragments.
+let transitionTimer;
+function transition(fn){
+  clearTimeout(transitionTimer);
+  if(RM){fn();return}
+  wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go');
+  transitionTimer=setTimeout(fn,470);
+}
+const sectionIds=new Set(['scene','projets','methode','chiffres','profil','contact']);
+const isCase=id=>Object.hasOwn(cases,id);
+let activeCase=null;
+function focusTarget(el){
+  if(!el)return;
+  el.setAttribute('tabindex','-1');el.focus({preventScroll:true});
+}
 function show(id){
-  const c=cases[id];
+  const c=isCase(id)?cases[id]:null;
+  activeCase=c?id:null;
   home.style.display=c?'none':'';
-  Object.values(cases).forEach(x=>x.classList.toggle('on',x===c));
+  Object.values(cases).forEach(x=>{
+    x.classList.toggle('on',x===c);
+    if(x===c)x.setAttribute('role','main');else x.removeAttribute('role');
+  });
   prog.style.display=c?'':'none';
+  $('#nav').classList.remove('hide');
   toTop();observe();if(lenis)lenis.resize();
 }
-function route(){const h=location.hash.slice(1);show(cases[h]?h:null)}
-function openCase(id){transition(()=>{if(location.hash==='#'+id)route();else location.hash=id})}
-function goHome(target){transition(()=>{if(location.hash)history.pushState('',document.title,location.pathname+location.search);show(null);if(target&&target!=='top')setTimeout(()=>scrollToId(target,true),40)})}
-addEventListener('hashchange',route);
-
+function route(moveFocus=false,instant=true){
+  const h=location.hash.slice(1);
+  const previous=activeCase;
+  if(isCase(h)){
+    show(h);
+    if(moveFocus)focusTarget(cases[h].querySelector('h1'));
+    return;
+  }
+  if(previous||!document.body.classList.contains('enhanced'))show(null);
+  if(sectionIds.has(h)){
+    scrollToId(h,instant);
+    if(moveFocus)focusTarget(document.getElementById(h).querySelector('h1,h2')||document.getElementById(h));
+  }else if(!h){
+    if(instant||RM)toTop();
+    else if(lenis)lenis.scrollTo(0);
+    else window.scrollTo({top:0,behavior:'smooth'});
+    if(moveFocus)focusTarget(home.querySelector('h1'));
+  }
+}
+function navigate(id){
+  const hash=id&&id!=='top'?'#'+id:'';
+  if(location.hash!==hash)history.pushState(null,'',hash||location.href.split('#')[0]);
+  route(true,!!activeCase);
+}
+function openCase(id){if(isCase(id))transition(()=>navigate(id))}
+function goHome(target){if(activeCase)transition(()=>navigate(target));else navigate(target)}
+addEventListener('hashchange',()=>{clearTimeout(transitionTimer);route(true)});
+// Do not intercept modified clicks: opening case links in new tabs still works.
 document.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  if(e.target.closest('[data-skip]')){
+    e.preventDefault();
+    const heading=(activeCase?cases[activeCase]:home).querySelector('h1');
+    toTop();focusTarget(heading);return;
+  }
   const o=e.target.closest('[data-open]');
   if(o){e.preventDefault();openCase(o.dataset.open);return}
   const h=e.target.closest('[data-home]');
-  if(h){e.preventDefault();if(location.hash)goHome(h.dataset.home);else if(h.dataset.home==='top'){if(lenis)lenis.scrollTo(0);else window.scrollTo({top:0,behavior:RM?'auto':'smooth'})}else scrollToId(h.dataset.home);return}
+  if(h){e.preventDefault();goHome(h.dataset.home);return}
   const g=e.target.closest('[data-go]');
-  if(g){e.preventDefault();if(location.hash)goHome(g.dataset.go);else scrollToId(g.dataset.go);return}
+  if(g){e.preventDefault();goHome(g.dataset.go);return}
   const tb=e.target.closest('[data-toast]');
   if(tb)say(tb.dataset.toast);
 });
@@ -796,7 +881,7 @@ $$('.bas input').forEach(inp=>{const f=()=>inp.closest('.bas').style.setProperty
 let io;
 function observe(){
   if(io)io.disconnect();
-  if(RM){$$('.rv,.split').forEach(el=>el.classList.add('in'));$$('.odo').forEach(runOdo);return}
+  if(RM||!('IntersectionObserver' in window)){$$('.rv,.split').forEach(el=>el.classList.add('in'));$$('.odo').forEach(runOdo);return}
   io=new IntersectionObserver(es=>es.forEach(en=>{
     if(!en.isIntersecting)return;
     const t=en.target;t.classList.add('in');
@@ -808,7 +893,7 @@ function observe(){
 
 const rot=$('#rot'),rwords=['style.','caractère.','panache.','rythme.'];let ri=0;
 if(!RM)setInterval(()=>{
-  if(document.hidden||!rot.isConnected)return;
+  if(document.hidden||activeCase||!rot.isConnected||!vis(scene)||!rot.animate)return;
   ri=(ri+1)%rwords.length;
   const a=rot.animate([{transform:'translateY(0)',filter:'blur(0)',opacity:1},{transform:'translateY(-55%)',filter:'blur(8px)',opacity:0}],{duration:360,easing:'cubic-bezier(.5,0,1,1)',fill:'forwards'});
   a.onfinish=()=>{rot.textContent=rwords[ri];rot.animate([{transform:'translateY(55%)',filter:'blur(8px)',opacity:0},{transform:'translateY(0)',filter:'blur(0)',opacity:1}],{duration:560,easing:'cubic-bezier(0,0,.2,1)'});a.cancel()};
@@ -890,7 +975,7 @@ function drawStage(p,t){
 const pv=$('#pv'),pvA=$('#pvA'),pvB=$('#pvB');let pvOn=false,pvX=mx,pvY=my,pvS=.6,pvFlip=false,pvCur='';
 $$('.row').forEach(r=>{
   r.addEventListener('pointerenter',()=>{
-    if(!FINE)return;
+    if(!FINE||RM)return;
     const src=r.dataset.img;
     if(src!==pvCur){const nx=pvFlip?pvA:pvB,cu=pvFlip?pvB:pvA;nx.src=src;nx.className=r.dataset.lg?'lg':(r.dataset.ctr?'ctr':'');nx.style.opacity=1;cu.style.opacity=0;pvFlip=!pvFlip;pvCur=src}
     pvOn=true;pv.style.opacity=1;
@@ -911,14 +996,16 @@ const stks=$$('.stk'),mth=$('#methode'),badge=$('#badge'),nav=$('#nav'),ct=$('#c
 const vis=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
 
 function frame(){
-  const t=performance.now(),y=scrollY;
+  const t=performance.now();
+  if(lenis)lenis.raf(t);
+  const y=scrollY;
   vel+=((y-lastY)-vel)*.15;lastY=y;
   cx+=(mx-cx)*.2;cy+=(my-cy)*.2;
   cur.style.transform=`translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px)`;
   if(Math.abs(y-navY)>6){nav.classList.toggle('hide',y>navY&&y>260);navY=y}
   const onHome=home.style.display!=='none';
   if(onHome){
-    if(vis(scene)){const r=scene.getBoundingClientRect();drawStage(Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),t)}
+    if(!RM&&vis(scene)){const r=scene.getBoundingClientRect();drawStage(Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight))),t)}
     if(vis(mth)&&!RM){
       stks.forEach((s,i)=>{const n=stks[i+1];if(!n){s.style.transform='';s.style.filter='';return}
         const k=Math.min(1,Math.max(0,1-(n.getBoundingClientRect().top-s.getBoundingClientRect().top)/(innerHeight*.75)));
@@ -939,7 +1026,11 @@ function frame(){
   }
   requestAnimationFrame(frame);
 }
+// Only hide the fallback content after the entire setup has succeeded.
 route();
+document.body.classList.add('enhanced');
+// Reapply an initial section fragment after the enhanced layout takes effect.
+if(sectionIds.has(location.hash.slice(1)))scrollToId(location.hash.slice(1),true);
 requestAnimationFrame(frame);
 }
 </script>
