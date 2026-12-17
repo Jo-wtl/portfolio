@@ -349,3 +349,8 @@ html.motion-paused .list li::before{transition:none}
 @media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr) 92px;grid-template-areas:"label star" "title title" "mail mail" "acts acts" "footer footer";column-gap:12px}.contact>.eyebrow{align-self:center}.contact .deco{width:88px;margin-bottom:12px}}
 /* Limiter également la largeur de la signature textuelle sur ordinateur. */
 @media(min-width:901px){.home-page .hero>.eyebrow{justify-self:start;max-width:calc(100% - min(22vw,320px) - 24px)}}
+
+/* Mention éditoriale temporaire — accueil uniquement. */
+.hero-intro{min-width:0;max-width:460px}
+.hero .row .edition-note{display:block;position:relative;margin-top:14px;padding-left:13px;border-left:3px solid var(--ink);font-size:13px;line-height:1.5;color:var(--mute);max-width:42ch}
+.edition-note strong{color:var(--ink);font-weight:700}
