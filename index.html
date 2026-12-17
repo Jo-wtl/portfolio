@@ -2,34 +2,16 @@
 <html lang="fr">
 <head>
 <script>
-// Only enable visual enhancements after successful initialization.
-(() => {
-  const root = document.documentElement;
-  root.classList.add('js');
-  try {
-    if (!sessionStorage.getItem('jw-intro-seen') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      root.classList.add('intro-first');
-      sessionStorage.setItem('jw-intro-seen', '1');
-    }
-  } catch (_) { /* Storage unavailable: skip the intro. */ }
-  const fallback = () => {
-    root.classList.remove('js', 'intro-first', 'motion-paused');
-    const body = document.body;
-    if (!body) return;
-    body.classList.remove('enhanced');
-    const home = document.getElementById('home');
-    if (home) home.style.removeProperty('display');
-    document.querySelectorAll('.case').forEach(el => {el.classList.remove('on');el.removeAttribute('role');});
-    document.querySelectorAll('.hx,.stk,.rv,.ht .l,.hlow,.w>span').forEach(el => ['opacity','transform','filter','visibility'].forEach(prop => el.style.removeProperty(prop)));
-    document.querySelectorAll('.odo').forEach(el => {el.textContent = (el.dataset.v || '') + (el.dataset.s || '');});
-    const nav = document.getElementById('nav'); if (nav) nav.classList.remove('hide');
-    document.dispatchEvent(new Event('jw-fallback'));
-  };
-  window.addEventListener('error', e => { if (e instanceof ErrorEvent) fallback(); });
-  window.addEventListener('unhandledrejection', fallback);
-  setTimeout(() => {root.classList.remove('intro-first'); if (!document.body?.classList.contains('enhanced')) fallback(); else document.dispatchEvent(new Event('jw-intro-deadline'));}, 2000);
+// Progressive enhancement: content and links remain native HTML until setup succeeds.
+(()=>{
+ const root=document.documentElement;root.classList.add('js');
+ const fallback=()=>{root.classList.remove('js','enhanced','motion-paused');document.dispatchEvent(new Event('jw-fallback'));};
+ addEventListener('error',e=>{if(e instanceof ErrorEvent)fallback()});
+ addEventListener('unhandledrejection',fallback);
+ setTimeout(()=>{if(!root.classList.contains('enhanced'))fallback()},2000);
 })();
 </script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>José Wattelle — Product designer UX/UI | Portfolio</title>
@@ -71,1157 +53,531 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Inter+Tight:wght@300..800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: un studio de mode qui parle produit — clair, assuré, tutoiement
-   IDEA: le portfolio comme une table lumineuse où les projets flottent puis se rangent en anneau
-   PICTURE: tes visuels en 3D, flous de profondeur, qui s'assemblent au défilement
-   COLOUR and TYPE: papier #eeede9, encre #0d0d0d, aqua #2ad2c9 en touches ; Inter Tight variable + Syne variable
-   LAYOUT: scène plein écran, index typographique, cartes empilées, études de cas en colonnes */
-:root{color-scheme:light;--bg:#eeede9;--ink:#0d0d0d;--mute:#64625c;--line:#d3d1cb;--aqua:#2ad2c9;--ease:cubic-bezier(.2,.8,.2,1)}
-:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+:root{--bg:#eeede9;--ink:#0d0d0d;--mute:#64625c;--line:#d3d1cb;--aqua:#2ad2c9;
+  --W:250px;--H:326px;--T:12px;--R:380px;--syne:Syne,"Arial Black",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Inter Tight",system-ui,sans-serif;overflow-x:hidden;line-height:1.5}
+img{display:block;max-width:100%}
 a{color:inherit}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-img{max-width:100%;height:auto}
-:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px;border-radius:6px}
-.serif{font-family:"Syne","Inter Tight",system-ui,sans-serif;font-style:normal;font-weight:600;letter-spacing:-.045em;font-size:.86em}
-.lab{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:14px;font-weight:500;color:var(--mute)}
-.lab::before{content:"";flex:0 0 18px;width:18px;height:18px;background:url("data:image/webp;base64,UklGRlQLAABXRUJQVlA4TEcLAAAvP8APENUCgrZtE/OHve2nEBET0E7P6BO5iLDZEwpakehUo1cVHoIeqfhJjra7/cFXjp4l27Zt2s56tm3btm3bL7Zt20ZdP5EfyD85ufucoDx3nHNzW+zkxMaOWTGQtk3G/Vt+GbZtG4nKvWPf5Bcp2LYd//P/8Ldtb8lMtl3tpa0ura2umclWdTPTf9W299zPcylw20bpjhm23r2BnvT/69PoG9w97m4Qlx8JGtyS1N3d3d3d3d3/22vsDfYMe4fM4HCCzxou35I1LANT6i1OvZ0IWpBkm7Ytn2fbtm3btm3btm3bfu/Ltm3b73iMOZKB20aKlnnvrnB/wGlMiITIgDtn7M2830SD5rcydgSIEwIiBTR70f9ystpol6UcNxGFc0hPhBvXDWisxJvjCVGSVt3QgK/E1oIH55FDLk6AR1PbX55CFTHlL5InOEMIjOFfLRixA0Quv0ezTfxiJ30E8+WFhAiCaz5NdDfmDsR4EJnc3m8O5/cdRPjoxWT69AA3iLQKaGj+07MStgwQJZxI5PU+9HTz/Bhzvg1SxZMuQ3ZlUuKyCg6oAjw4BPreSs2WNPaZgS0iOd+GCKCp3GZhOT1prrx55WeIWpDFggjAZoPkcJjf2yefJ8pbuL0JijEfA4H0ZY+urB0BAKTrhfA/EhE+Fh0RtR887pbJKSAq87nxqAG7GcyPmiOypR8Cir4dXVVNEMj6KHBCJsSR3Cv7hMJXkkPZUQ9wZ8x7ffmiETMBc+iW+1gg5ZLiH/seKO9W8k6R9bneytvRhPC4G3VJT4FmA+svc+Whw17AHna2R0rQVfUYp1T+JWiDavkxx87PZqxZ+FlUiSnp1Lxrn5pI8tmdmx6Qk622tzPG8XhKIqHc/h03EEJ+5lpo6s3pswGcNaFyAJqAehjtVyFFY5U/czAERyhGA7af0qeHHV2lYaG4q5od+Omopmtj2f+PYWcyvYDKBUN7VycAmjLoCOY3NF/YGc7tD2m1tSwp/dmLlYqSUAupFn8uJkxvLlADXUtjYR7jf5wrZYtA4fLSB4iMA4AWZV6a9MdEIhEZUQF8YEyRmhksI+lrQF0ZJmCdh/X3C2nawLMY6CT2xUmrEOhPCnacMzHqKAUBoQNANLqwXvlM72LzKSKw/duNcTRD2cLK8GfyqmVkgAOxDOV/sVjkBRZwX2tOXc67tuoV/My63LScqwt1wP9jTsaGqUEcyuZ9Pcw1hSb8ylcPCRLGXPZIoad9cdwcUFcOOiYuzf7NHy4GggcEaVAa52Q+ySPGU2C/oz9WPycgQKTONOuz2Yb7X1qW+BGX4QJF6vFBZm726DXR/JnJtgNkTBqqoJDBvNd5+MVNPhq3NwanQ3UnthIfIyGTf4sfnbxqIbQjubEAakBQnAgvf/+GChagJTULWiYj7R+J5y6aDrjAaE83xpSezy4uTgpbfasXH8+XGgYdeIrs0zXZAjdFHSH0rOPPFhSHZEL0fuvp5dBVaiXRM32SeuTKqSogDyIFIJbhP/2sX5mvI/SSyDVDBTTAdGLDKKPQV2isqW+XkogIqt66GQZ0CspGK/6JvI1+GQPgN9QpiclBv7Xo6y/ilGkIgv/cdBXG8Dqg/ae/rvOOrVuhCr/m6e52i01pDpafSpkHSGbYQiVMpT6Gc27gg17YwZWnZhBgyIIpNaNN+TN7MVRxdiekIPf7YCQZtbCNHchcAEQuB7spQBznSyAVOYIvXPsQDm0wMybS7Q4HSInOHr4X4bxiafXnzHUm3VdZ1qYD0TC4/TyTsCK84MP9OuhC73VPQJ2CGDYngSjkOrtTwkJ8IepSII/MIUcd55aBMeYKBMFQizfgSb+NmqpvRxc4krn6QZUCJFEoAmy4CSKVCwdI5ty0AilaPiRDC1YK2SwDB1StP4N1g0OqCuIAHgTx34JhQicPDpCo6z+cDLUIb6pQPWRw9GjjUKA9Rk2eLY4iWLIDQy5DHnAkseCyrCTxF483L8/mXS31R/OS4Kgv/iNl8doPi+CPTIGYKYsTc0iJwrk83QLlJ4omVA6prIZy7E70a9uJkmGYlVzo7d88lbK6+v+1uyAWEehBHprF9KqrsxR5PO6GMc/MFJlMoV4FQ1tWwv9VaB8u5Nk8gvBrLjAEd5CuBKWERqCutI2qBYhCSWH5vNfYJ4PaFrNkC/ihax9Sl4aC5ZnSte3qgkkvL0fKGIG4LQJao+LTe8kwmSsTCcIIrpahUjCvDb+V/jby7RaAJzIGJ7DETAkDTkuGAJrqWL8DqRB1WyDrswQKhYbloAnG87EQiPAEC8IEDPlkQw2E1Hzq9jeIEvsZHVtMPQmKpuPo4vitm+ddwRk3BhNmQic1v/SOM+UTmGJJna6fV8MvDfvpy2L5fLBA5pbI4CYzA2u2S+wsQBTv/m6lQU971/2vXdPPIZ3jSzVRmv/M20cVUGU3tHeY78KNsxIDFY6M+ie1sK/sPOWnm1zd+ynUaqSDDZ/YDaYaZnV5uvDkEYhEotKWsuk6VuAQs9v7sxvAPnLNB7r03pVQRBlm/Bm5wps3RLk09xKDOHSGb7xl1gbzf5aOBxrjHph6wjak8IT+zigUPvwlb6c09tBiGg82Qy2cKjcZ/SCM62ZQiKytdgkMs8G38A1fghasUFBBdCzjTy0QcSMVW8x2CCT3MLCBcKmdyHXNxGKBzCF0rQqZj6LNY9U7R2QEvwtwB8Gy0MiwJTTT1lG+Z3rggN3xPgVQX0mSCCLVNZFxrtOp4jiHO45by8AQ3XQnqiHjHzQx9DFoFJpoy5+EZ9diiVwC/fgM6o4I17AqhatChFOEGOf8VaIR/2wUolAFWF8pXM2A9vVfvxx07/GgjWF8LnNWKB71Y2unNsyrXzZuLeGGrI1i1mYsLZw1eVwoHhPon9C83iqPtG4mkhoqYuUQzz6wMfyK9+ZCzdtUMyxrXcp+6r2C4wX7K46KvUz2mPRtyQ+ifq6PNBIqclKiYP/EeI58LmV93gyi8YlpwncKX68nQANuBW4fU/+gXFYKwWxggqsL5r2wAUpv4aaRK2gbjaPGw0XFwkT35QunqTIjl+aBPFrHHbLVHIn4w5xfpP3pAiGCcITPiQ3jO8gm8sGMcUSBjskiJz6+zx9eSGS2mGtvXcvLcSLmhTJiU9akTVA8AhJyCmb/Tq5VtTdPxeGcjC9HejoStmAKf3wMJRUlkM5nohaCCY47TvAL5BMmyzPeLCstN0YCLYn+v6JFejn8Mti3IC87ySioFVFR5SdQ78sQ9lCEGiCWezhAwmYSGVdfEB3YRxWuHW5u7uwcbg32zZc3EoxxLdmb2refvvUEcbs/Vb3p/tslGwGhHEEOORsSz7tCGriVwR0sVG/R4+Kqb4EV2IIyNMKDFYlZkAkhDlowG78E/hdpJ8O4pwSmY2PBhS1sqAPLCdcZwsPShAtjL5uGpUYsYcoE6ZwmmWq6GSbKlywOXz8v2Umvf7hacXMN9OEDIZHJaCJjA3HQZZag+/huCNPEy2u5YcskyXCKlOGUTy2P6i9SHarYUbFZ/Gb2nSccN/7mjLdUg0M8ApLwxFMX4XArp2a0Zf2/TosDJGwgdrgkM9pDZTIWK3VhYWWTK/v/3BdyzrCuJ5mpVHasmDFte+WD3P9ZvvjiflgmkTk6mu164IzPqW2t/YigNXYQOWLztWHUJ86r8jZLnrb4w9TVlSaixTMQBwbywA2S4YpZ0ttpk6AuNmba0QXz5xwzqjA41xTOIfvzzmOSFkO9AFBf91vpz1dV5wHQ5jCjniNt/DC8TExcXmPrg/mTmocMfzvfzLzWuE0c3Uftl+0BPupbk8SQYZ4+cObvkHBD0ZXjpkGdxc9lZ07BFUDg9CIAAA==") center/contain no-repeat}
-.wrap{max-width:1360px;margin:0 auto;padding:0 max(3vw,16px)}
-.grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.32;mix-blend-mode:overlay}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em .1em 0;margin:0 -.06em -.1em 0}
-.w>span{display:inline-block;transition:transform 1.05s var(--ease);transition-delay:calc(var(--i,0)*45ms)}
-html.js body.enhanced .split:not(.in):not(:focus) .w>span{transform:translateY(110%)}
-.in .w>span{transform:none}
-.rv{transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
-html.js body.enhanced .rv:not(.in):not(:focus-within){opacity:0;transform:translateY(30px);filter:blur(10px)}
-.rv.in{opacity:1;transform:none;filter:none}
-.pill{position:relative;display:inline-flex;align-items:center;gap:12px;height:50px;padding:0 8px 0 22px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:transform .25s var(--ease)}
-.pill:active{transform:scale(.95)}
-.pill .rl{display:block;height:1.3em;overflow:hidden;line-height:1.3}
-.pill .rl span{display:block;transition:transform .5s var(--ease)}
-.pill:hover .rl span{transform:translateY(-100%)}
-.pill .ic{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:16px;transition:transform .5s var(--ease)}
-.pill:hover .ic{transform:rotate(-45deg)}
-.pill.o{padding:0 22px;background:rgba(255,255,255,.5);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.pill.sm{height:44px;font-size:14px;padding-left:18px}
-.pill.sm.o{padding:0 18px}
-.pill.sm .ic{width:30px;height:30px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{padding:0 5vw}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.draft{display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;background:#ffe14d;color:var(--ink);padding:4px 8px;border-radius:99px}
+.btn{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;height:44px;min-width:44px;padding:0 18px;font:600 13px "Inter Tight",system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.primary:hover{background:var(--aqua);color:var(--ink);border-color:var(--aqua)}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px}
+.skip:focus{top:12px}
+
+/* ---------- Puces chrome ---------- */
+.list{list-style:none;display:grid;gap:14px}
+.list li{position:relative;padding-left:46px;min-height:32px;display:flex;align-items:center}
+.list li::before{content:"";position:absolute;left:0;top:calc(.75em - 16px + 2px);width:32px;height:32px;background:center/contain no-repeat;transition:rotate .35s cubic-bezier(.2,.8,.2,1)}
+.list li:hover::before{rotate:15deg}
+.list.star li::before{background-image:url(assets/puce-etoile.webp)}
+.list.gem li::before{background-image:url(assets/puce-diamant.webp);width:28px;height:28px;left:2px;top:calc(.75em - 14px + 2px)}
+.list li{align-items:flex-start;padding-top:2px}
+
+/* ---------- Nav ---------- */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:6px;background:rgba(238,237,233,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px;padding:6px 6px 6px 16px}
+.nav img{height:22px;width:auto}
+.nav a{font-size:13px;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:99px}
+.nav a:hover{background:var(--ink);color:var(--bg)}
+.nav .cta{background:var(--ink);color:var(--bg)}
+
+/* ---------- Hero ---------- */
+.hero{min-height:92vh;display:grid;align-content:end;padding:120px 5vw 40px;position:relative;overflow:hidden}
+.hero h1{font-family:var(--syne);font-weight:800;font-size:clamp(52px,9.6vw,150px);line-height:.86;letter-spacing:-.045em;text-transform:uppercase;max-width:12ch;position:relative;z-index:2}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:28px;padding-top:16px;border-top:1.5px solid var(--ink);position:relative;z-index:2}
+.hero .row p{max-width:420px;color:var(--mute)}
+.deco{position:absolute;pointer-events:none;z-index:1;height:auto}
+.deco.s1{right:6vw;top:14vh;width:min(32vw,440px);animation:float 9s ease-in-out infinite}
+@keyframes float{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -14px;rotate:3deg}}
+
+/* ---------- Kiosque ---------- */
+section{scroll-margin-top:80px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-top:110px}
+.head h2,.sec-title{font-family:var(--syne);font-weight:800;font-size:clamp(48px,9vw,140px);line-height:.84;letter-spacing:-.045em;text-transform:uppercase}
+.head p{max-width:320px;font-size:14px;color:var(--mute)}
+.rule{display:flex;justify-content:space-between;gap:12px;margin-top:18px;padding-top:10px;border-top:1.5px solid var(--ink);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+
+.stage{position:relative;height:620px;perspective:1600px;perspective-origin:50% 40%;cursor:grab;touch-action:pan-y;user-select:none}
+.stage.drag{cursor:grabbing}
+.stage::after{content:"";position:absolute;left:50%;bottom:64px;width:min(860px,92vw);height:70px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(0,0,0,.22),transparent 70%);filter:blur(6px);pointer-events:none}
+.bgword{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-family:var(--syne);font-weight:800;font-size:clamp(90px,22vw,330px);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.2px var(--line);white-space:nowrap}
+.ring{position:absolute;left:50%;top:50%;width:var(--W);height:var(--H);margin:calc(var(--H)/-2 - 30px) 0 0 calc(var(--W)/-2);transform-style:preserve-3d}
+.mag{position:absolute;inset:0;transform-style:preserve-3d;border:0;background:none;cursor:pointer;font:inherit;color:inherit}
+.mag:focus-visible{outline:none}
+.mag:focus-visible .front{outline:3px solid var(--aqua);outline-offset:6px}
+.book{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.mag.is-front:not(.open) .book{transform:translateZ(30px)}
+.mag.open .book{transform:translateZ(150px) rotateY(-180deg)}
+.face{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.front,.back{inset:0}
+.front{transform:translateZ(calc(var(--T)/2));box-shadow:inset 3px 0 6px rgba(0,0,0,.22)}
+.back{transform:rotateY(180deg) translateZ(calc(var(--T)/2))}
+.spine{width:var(--T);height:100%;left:calc(50% - var(--T)/2);transform:rotateY(-90deg) translateZ(calc(var(--W)/2));display:flex;align-items:center;justify-content:center}
+.spine span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--syne);font-weight:800;font-size:7px;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+.edge{width:var(--T);height:100%;left:calc(50% - var(--T)/2);transform:rotateY(90deg) translateZ(calc(var(--W)/2));background:repeating-linear-gradient(90deg,#f7f6f2 0 1px,#dedcd5 1px 2px)}
+.top,.bot{width:100%;height:var(--T);top:calc(50% - var(--T)/2);background:repeating-linear-gradient(0deg,#f7f6f2 0 1px,#dedcd5 1px 2px)}
+.top{transform:rotateX(90deg) translateZ(calc(var(--H)/2))}
+.bot{transform:rotateX(-90deg) translateZ(calc(var(--H)/2))}
+.front::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 72%,rgba(255,255,255,.14) 100%);pointer-events:none}
+
+/* Couverture couleur unie */
+.cv{position:absolute;inset:0;padding:12px 12px 10px;display:flex;flex-direction:column;background:var(--c);color:var(--fg)}
+.meta{display:flex;justify-content:space-between;font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.mast{font-family:var(--syne);font-weight:800;font-size:76px;line-height:.78;letter-spacing:-.06em;margin-top:4px;text-transform:uppercase}
+.issue{position:absolute;right:12px;top:84px;font-family:var(--syne);font-weight:800;font-size:11px;text-align:right;line-height:1.05}
+.issue b{display:block;font-size:30px;letter-spacing:-.04em}
+.ghost{position:absolute;right:-10px;bottom:52px;font-family:var(--syne);font-weight:800;font-size:150px;line-height:.7;letter-spacing:-.08em;opacity:.12;pointer-events:none}
+.lines{margin-top:auto;position:relative}
+.kick{display:inline-block;font-size:7.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--fg);color:var(--c);padding:3px 5px;margin-bottom:5px}
+.ttl{font-family:var(--syne);font-weight:800;font-size:36px;line-height:.86;letter-spacing:-.03em;text-transform:uppercase}
+.sub{font-size:9px;line-height:1.3;margin-top:5px;max-width:160px;font-weight:500}
+.foot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:8px;gap:8px}
+.side{font-size:7.5px;line-height:1.35;letter-spacing:.06em;text-transform:uppercase;max-width:90px;font-weight:600}
+.bc{background:#fff;color:#000;padding:3px 4px 2px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.bc svg{display:block;width:64px;height:24px}
+.bc small{font-size:6px;letter-spacing:.12em;font-family:ui-monospace,monospace}
+.bc .px{font-size:6px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.cv.soon{background:#fff;background-image:repeating-linear-gradient(135deg,transparent 0 14px,#f0efeb 14px 15px)}
+
+/* Dos */
+.back{background:var(--ink);color:var(--bg)}
+.back .q4{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px 14px;transition:opacity .3s}
+.mag.open .back .q4{opacity:0}
+.q4 .big{font-family:var(--syne);font-weight:800;font-size:64px;letter-spacing:-.06em;line-height:.8;color:#1f1f1f}
+.q4 .bc{align-self:flex-end}
+.toc{position:absolute;inset:0;padding:16px 14px;display:flex;flex-direction:column;opacity:0;transition:opacity .3s}
+.mag.open .toc{opacity:1;transition-delay:.4s}
+.toc .n{font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);margin-bottom:8px}
+.toc h4{font-family:var(--syne);font-weight:800;font-size:26px;letter-spacing:-.03em;text-transform:uppercase;line-height:.9}
+.toc ol{list-style:none;margin-top:12px;border-top:1px solid #333}
+.toc li{display:flex;justify-content:space-between;gap:8px;font-size:10px;padding:6px 0;border-bottom:1px solid #333}
+.toc li span:first-child{font-family:ui-monospace,monospace;color:#9a978f}
+
+.ctrl{display:flex;justify-content:center;gap:10px;margin-top:-40px;position:relative;z-index:5}
+.panel{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:end;margin-top:34px;padding:22px 0;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
+.panel .no{font-family:var(--syne);font-weight:800;font-size:clamp(48px,7vw,96px);line-height:.8;letter-spacing:-.05em}
+.panel h3{font-family:var(--syne);font-weight:800;font-size:clamp(26px,3.4vw,44px);text-transform:uppercase;letter-spacing:-.03em;line-height:.9}
+.panel p{font-size:14px;color:var(--mute);margin-top:6px}
+.archive{margin-top:40px}
+.archive h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;display:flex;justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.mini{border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:10px;border-radius:6px}
+.mini:hover,.mini[aria-current="true"]{background:#fff}
+.mini .th{width:44px;height:58px;box-shadow:0 6px 14px rgba(0,0,0,.16);display:grid;place-items:center;font-family:var(--syne);font-weight:800;font-size:14px}
+.mini b{font-family:var(--syne);font-weight:800;text-transform:uppercase;font-size:15px;display:block;line-height:1.1}
+.mini small{font-size:11px;color:var(--mute)}
+
+/* ---------- Numéro ouvert (étude de cas) ---------- */
+.issue-open{margin-top:90px;border-top:1.5px solid var(--ink);padding-top:28px}
+.io-top{display:grid;grid-template-columns:1.3fr 1fr;gap:5vw;align-items:start}
+.io-top .kicker{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.io-top h2{font-family:var(--syne);font-weight:800;font-size:clamp(54px,10vw,160px);line-height:.82;letter-spacing:-.05em;text-transform:uppercase}
+.io-top .lede{font-size:clamp(18px,1.8vw,24px);line-height:1.35;margin-top:18px;max-width:30ch}
+.io-cover{aspect-ratio:23/30;max-width:300px;justify-self:end;width:100%;position:relative;box-shadow:0 30px 50px -20px rgba(0,0,0,.35)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;border-top:1px solid var(--line)}
+.facts div{padding:14px 14px 14px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.facts dd{font-weight:600;margin-top:4px}
+.keys{display:grid;grid-template-columns:1fr 2fr;gap:5vw;margin-top:56px}
+.keys h3,.chap h3{font-family:var(--syne);font-weight:800;font-size:clamp(26px,3vw,40px);text-transform:uppercase;letter-spacing:-.03em;line-height:.95}
+.keys .list{font-size:18px}
+.chap{display:grid;grid-template-columns:90px 1fr 2fr;gap:3vw;padding:40px 0;border-top:1px solid var(--line)}
+.chap .num{font-family:var(--syne);font-weight:800;font-size:42px;line-height:.9;color:var(--line)}
+.chap p{font-size:17px;max-width:60ch}
+.learn{background:var(--ink);color:var(--bg);margin:40px -5vw 0;padding:60px 5vw;display:grid;grid-template-columns:1fr 2fr;gap:5vw}
+.learn h3{font-family:var(--syne);font-weight:800;font-size:clamp(30px,4vw,56px);text-transform:uppercase;letter-spacing:-.03em;line-height:.9}
+.learn .list{font-size:19px}
+.next{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:28px 0;border-bottom:1.5px solid var(--ink)}
+.next b{font-family:var(--syne);font-size:clamp(28px,4vw,56px);text-transform:uppercase;letter-spacing:-.03em}
+
+/* ---------- Méthode ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.step{background:#fff;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;min-height:340px}
+.step .n{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.step h3{font-family:var(--syne);font-weight:800;font-size:30px;text-transform:uppercase;letter-spacing:-.03em;line-height:.9}
+.step p{font-size:15px;color:#2b2a27}
+.step .list{margin-top:auto;font-size:14px;gap:8px}
+.step .list li{padding-left:34px;min-height:24px}
+.step .list li::before{width:24px;height:24px;top:calc(.75em - 12px + 1px)}
+.step:nth-child(4){background:var(--aqua)}
+
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.chips li{border:1px solid currentColor;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:600}
+/* ---------- Chiffres ---------- */
+.nums{display:grid;grid-template-columns:repeat(5,1fr);margin-top:40px;border-top:1.5px solid var(--ink)}
+.nums div{padding:22px 16px 22px 0;border-right:1px solid var(--line)}
+.nums div:last-child{border-right:0}
+.nums b{font-family:var(--syne);font-weight:800;font-size:clamp(44px,6vw,92px);line-height:.85;letter-spacing:-.05em;display:block}
+.nums span{font-size:14px;color:var(--mute);display:block;margin-top:10px;max-width:22ch}
+
+/* ---------- Profil ---------- */
+.profil{display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;margin-top:40px}
+.profil .lead{font-size:clamp(20px,2vw,28px);line-height:1.3}
+.profil p{margin-top:16px;color:#2b2a27}
+.tl{list-style:none;border-top:1.5px solid var(--ink)}
+.tl li{display:grid;grid-template-columns:80px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tl b{font-family:var(--syne);font-weight:800;font-size:22px}
+.skills{margin-top:26px}
+
+/* ---------- Contact ---------- */
+.contact{background:var(--ink);color:var(--bg);margin-top:120px;padding:100px 5vw 40px;position:relative;overflow:hidden}
+.contact h2{font-family:var(--syne);font-weight:800;font-size:clamp(48px,9vw,140px);line-height:.84;letter-spacing:-.045em;text-transform:uppercase;max-width:11ch;position:relative;z-index:2}
+.contact .mail{font-family:var(--syne);font-weight:800;font-size:clamp(22px,3.4vw,48px);display:inline-block;margin-top:34px;text-decoration:none;border-bottom:3px solid var(--aqua);position:relative;z-index:2}
+.contact .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;position:relative;z-index:2}
+.contact .btn{border-color:var(--bg);color:var(--bg)}
+.contact .btn:hover{background:var(--bg);color:var(--ink)}
+.contact .deco{right:-3vw;top:50px;width:min(40vw,480px);opacity:.9;filter:invert(1) brightness(1.4) contrast(.9)}
+.contact footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:90px;padding-top:16px;border-top:1px solid #333;font-size:12px;color:#9a978f;position:relative;z-index:2}
+
+@media (max-width:900px){
+  .io-top,.keys,.learn,.profil{grid-template-columns:1fr}
+  .io-cover{justify-self:start;max-width:220px}
+  .facts{grid-template-columns:1fr 1fr}
+  .chap{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .nums{grid-template-columns:1fr 1fr}
+  .nums div{border-right:0;border-bottom:1px solid var(--line)}
+  .grid{grid-template-columns:1fr 1fr}
+  .panel{grid-template-columns:1fr;gap:10px}
+}
+@media (max-width:760px){
+  :root{--W:170px;--H:222px;--T:9px;--R:190px}
+  .mast{font-size:52px}.ttl{font-size:25px}.issue{top:58px}.issue b{font-size:22px}.sub{font-size:7.5px}
+  .side{display:none}.ghost{font-size:100px}  .stage{height:440px}
+  .nav a:not(.cta){display:none}
+  .steps{grid-template-columns:1fr}
+  .step{min-height:0}
+  .deco.s1{width:40vw;top:70px;right:-4vw}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .book,.list li::before{transition:none}
+  .deco{animation:none}
+}
+/* Technical safeguards; static HTML remains readable without JavaScript. */
+*,*::before,*::after{min-width:0}
+html{overflow-x:clip;scroll-behavior:auto}
+body{overflow-x:clip}
+.grid{list-style:none}.mini{text-decoration:none;width:100%}
+.issue-open{scroll-margin-top:80px}
+html.enhanced .issue-open:not(.is-active){display:none}
+html:not(.enhanced) .stage,html:not(.enhanced) .ctrl,html:not(.enhanced) .panel,html:not(.enhanced) #copy{display:none}
+html:not(.enhanced) .archive{margin-top:24px}
+html:not(.enhanced) .deco{animation:none}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.contact :focus-visible,.learn :focus-visible{outline-color:var(--bg)}
+.mag:focus-visible .front,.mag.open:focus-visible .back{outline:3px solid var(--ink);outline-offset:6px;box-shadow:0 0 0 3px var(--bg)}
+.mag.open:focus-visible .front{outline:none}
+.stage{margin-inline:-5vw;overflow:clip;contain:layout paint}
+.hero h1,.sec-title,.head h2,.io-top h2,.contact h2,.step h3{overflow-wrap:anywhere}
+.contact .mail{max-width:100%;overflow-wrap:anywhere}
+.nums b{overflow-wrap:anywhere}
+.ctrl{min-height:44px}
+.pause-docked{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right));z-index:45;background:var(--bg);box-shadow:0 4px 18px #0002}
+html.motion-paused .deco.s1{animation-play-state:paused}
+html.motion-paused .list li::before{transition:none}
+@media(max-width:760px){.pause-docked{width:44px;padding:0}.pause-docked .pause-text{font-size:0}.pause-docked .pause-text::after{content:'❚❚';font-size:13px}.pause-docked[aria-pressed=true] .pause-text::after{content:'▶'}.contact{padding-bottom:72px}.hero{padding-bottom:68px}.nums b{font-size:clamp(35px,10vw,44px)}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}.ctrl{gap:6px}.ctrl .btn{padding:0 12px}.hero h1,.head h2,.sec-title,.contact h2{font-size:clamp(40px,12vw,52px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
-<a class="skip-link" href="#home" data-skip>Aller au contenu</a>
+<a class="skip" href="#projets">Aller aux projets</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
-</svg>
+<nav class="nav" aria-label="Navigation principale">
+  <img src="assets/logo-black.png" alt="José Wattelle" width="360" height="127">
+  <a href="#projets">Projets</a>
+  <a href="#methode">Méthode</a>
+  <a href="#profil">Profil</a>
+  <a class="cta" href="#contact">Contact</a>
+</nav>
 
-<style>
-.ld{position:fixed;inset:0;z-index:400;background:var(--bg);display:none;flex-direction:column;justify-content:space-between;padding:22px max(3vw,16px);clip-path:inset(0 0 0 0);transition:clip-path .4s cubic-bezier(.76,0,.24,1)}
-html.js.intro-first .ld{display:flex;animation:loader-limit 2s linear forwards;pointer-events:none}
-@keyframes loader-limit{0%,79%{visibility:visible;clip-path:inset(0 0 0 0)}100%{visibility:hidden;clip-path:inset(0 0 100% 0)}}
-html.js.intro-first .ld.out{animation:loader-exit .4s cubic-bezier(.76,0,.24,1) forwards}
-@keyframes loader-exit{from{clip-path:inset(0 0 0 0);visibility:visible}to{clip-path:inset(0 0 100% 0);visibility:hidden}}
-@media(prefers-reduced-motion:reduce){html.js.intro-first .ld{display:none}}
-.ld.out{clip-path:inset(0 0 100% 0)}
-.ld .top{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--mute);margin:0}
-.ld img{width:clamp(120px,13vw,180px);height:auto;align-self:center;animation:bob 2.6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-10px) rotate(1deg)}}
-.ld .n{margin:0;align-self:flex-end;font-family:"Syne","Inter Tight",system-ui,sans-serif;font-style:normal;font-weight:600;font-size:clamp(90px,16vw,240px);line-height:.86;font-variant-numeric:tabular-nums}
-.ld .bar{position:absolute;left:0;bottom:0;height:3px;width:var(--p,0%);background:var(--ink);transition:width .2s}
-</style>
-<div class="ld" id="ld" aria-hidden="true">
-<p class="top"><span>JW. — Portfolio N°001</span><span>Chargement</span></p>
-<img src="logo-black.webp" alt="" fetchpriority="high" width="900" height="318" decoding="async">
-<p class="n" id="ldn">0</p>
-<span class="bar" id="ldb"></span>
-</div>
-
-<style>
-.nav{position:fixed;z-index:60;top:12px;left:max(2vw,10px);right:max(2vw,10px);height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 8px 0 18px;border-radius:999px;background:rgba(255,255,255,.56);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 10px 30px rgba(0,0,0,.06),inset 0 0 0 1px rgba(255,255,255,.6);transition:background .4s,color .4s,transform .6s var(--ease)}
-.nav.hide{transform:translateY(-130%)}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:15px}
-.brand img{height:22px;width:auto;display:block}
-.brand .lc{display:none}
-.links{display:flex;gap:2px}
-.links a{text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:500;font-size:15px;transition:background .3s}
-.links a:hover{background:rgba(0,0,0,.06)}
-.nav.dk{background:rgba(25,25,25,.45);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-.nav.dk .lb{display:none}.nav.dk .lc{display:block}
-.nav.dk .links a:hover{background:rgba(255,255,255,.1)}
-.nav.dk .pill{background:#fff;color:var(--ink)}.nav.dk .pill .ic{background:var(--ink);color:#fff}
-@media(max-width:720px){.links{display:none}.brand span{display:none}}
-</style>
-<header class="nav" id="nav">
-<a class="brand" href="#" data-home="top" aria-label="José Wattelle, retour en haut"><img class="lb" src="logo-black.webp" alt="" width="900" height="318" decoding="async"><img class="lc" src="logo-chrome.webp" alt="" width="900" height="318" decoding="async"><span>José Wattelle</span></a>
-<nav class="links" aria-label="Navigation principale"><a href="#projets" data-go="projets">Projets</a><a href="#methode" data-go="methode">Méthode</a><a href="#profil" data-go="profil">Profil</a></nav>
-<a class="pill sm" href="#contact" data-go="contact">Écris-moi</a>
+<header class="hero" id="top">
+  <img class="deco s1" src="assets/deco-trio.webp" alt="" width="900" height="869">
+  <p class="eyebrow">José Wattelle · Product designer UX/UI</p>
+  <h1>Des produits qui ont du sens, <em>et du style.</em></h1>
+  <div class="row">
+    <p>Je conçois des interfaces exigeantes pour l'industrie au quotidien, et je nourris mon regard avec des projets plus créatifs à côté.</p>
+    <a class="btn primary" href="#projets">Voir les projets ↓</a>
+  </div>
 </header>
 
-<main id="home">
+<main>
+<!-- ======================= KIOSQUE ======================= -->
+<section class="wrap" id="projets" aria-labelledby="kt">
+  <div class="head">
+    <h2 id="kt">Le kiosque</h2>
+    <p>Une app mobile, un site vitrine, des visuels pour l'événementiel et un logiciel industriel : quatre terrains, la même envie de bien faire.</p>
+  </div>
+  <div class="rule"><span>Projets sélectionnés</span><span>Édition FR · N°01 → N°05</span></div>
 
-<style>
-.scene{position:relative;height:430vh}
-.scene .st{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden}
-.c3d{position:absolute;inset:0;z-index:1;perspective:1400px;perspective-origin:50% 50%}
-.cw{position:absolute;left:50%;top:53%;width:0;height:0;transform-style:preserve-3d}
-.cd{position:absolute;left:0;top:0;display:block;width:var(--cw,180px);height:calc(var(--cw,180px)*1.3);margin:calc(var(--cw,180px)*-.65) 0 0 calc(var(--cw,180px)*-.5);border-radius:12px;overflow:hidden;background:#dcdad4;box-shadow:0 22px 50px rgba(0,0,0,.16);will-change:transform,filter,opacity}
-html.js body.enhanced .cd{opacity:0}
-.cd img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;pointer-events:none;-webkit-user-drag:none}
-.cd.ctr img{object-position:center}
-.cd.lg img{object-fit:contain;object-position:center;background:#fff;padding:14%}
-.orbit{position:absolute;left:0;top:0;pointer-events:none;opacity:0}
-.orbit svg{display:block;width:100%;height:100%;overflow:visible}
-.orbit text{font:600 30px "Inter Tight",sans-serif;letter-spacing:.1em;fill:var(--ink)}
-.hx{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:space-between;padding:108px max(3vw,16px) 30px;pointer-events:none;will-change:transform,opacity,filter}
-.ht{margin:0;font-size:clamp(50px,8.4vw,150px);line-height:.92;letter-spacing:-.048em;font-weight:400;text-shadow:0 0 34px rgba(238,237,233,.95),0 0 10px rgba(238,237,233,.8)}
-.ht .l{display:block;transition:opacity 1.2s var(--ease),transform 1.2s var(--ease),filter 1.2s var(--ease)}
-html.js body.enhanced:not(.ready) .ht .l{opacity:0;transform:translateY(40px);filter:blur(14px)}
-.ready .ht .l{opacity:1;transform:none;filter:none}
-.ready .ht .l2{transition-delay:.12s}.ready .ht .l3{transition-delay:.24s}
-.ht .l2{padding-left:clamp(0px,7vw,130px)}
-.ht .l3{text-align:right;margin-top:.1em}
-.ht .rot{font-weight:400}
-.rot{display:inline-block;font-size:.82em;line-height:1;padding:0 .04em .06em 0;background:linear-gradient(var(--aqua),var(--aqua)) no-repeat 0 86%/100% .1em}
-.hlow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;transition:opacity 1s var(--ease) .45s,transform 1s var(--ease) .45s}
-html.js body.enhanced:not(.ready) .hlow{opacity:0;transform:translateY(20px)}
-.ready .hlow{opacity:1;transform:none}
-.intro{max-width:430px;margin:0;font-size:17px;line-height:1.5;pointer-events:auto;text-shadow:0 0 18px rgba(238,237,233,.95)}
-.cta{display:flex;flex-wrap:wrap;gap:10px;pointer-events:auto}
-.hint{position:absolute;right:max(3vw,16px);top:96px;margin:0;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
-.hint i{display:block;width:1.5px;height:28px;background:var(--ink);transform-origin:top;animation:drip 1.8s var(--ease) infinite}
-@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.rt{position:absolute;left:0;right:0;top:11vh;z-index:3;text-align:center;padding:0 16px;pointer-events:none;opacity:0}
-.rt h2{margin:12px 0 0;font-size:clamp(36px,5.2vw,86px);line-height:.95;letter-spacing:-.045em;font-weight:700}
-.rb{position:absolute;left:0;right:0;bottom:4vh;z-index:3;display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;pointer-events:none}
-.rb p{margin:0;color:var(--mute);font-size:15px}
-.rb.live{pointer-events:auto}
-@media(max-width:720px){.ht .l2{padding-left:0}.hint{display:none}.hx{padding-top:96px}.ht .rot{font-size:.72em}.ht .l3{line-height:1.05}}
-</style>
-<section class="scene" id="scene" aria-label="Couverture et galerie des projets">
-<div class="st">
-<div class="c3d"><div class="cw" id="cw"><div class="orbit" id="orbit" aria-hidden="true"><svg viewBox="0 0 1000 1000"><defs><path id="orbp" d="M500,500 m-470,0 a470,470 0 1,1 940,0 a470,470 0 1,1 -940,0"/></defs><text><textPath href="#orbp" textLength="2950" lengthAdjust="spacing">CLOSYZ — SOLANTE — EGOTRIP — ALTAÏR — CLOSYZ — SOLANTE — EGOTRIP — ALTAÏR — CLOSYZ — SOLANTE — EGOTRIP — ALTAÏR —</textPath></text></svg></div></div></div>
-<div class="hx" id="hx">
-<h1 class="ht" aria-label="Des produits qui ont du sens, et du style.">
-<span class="l l1" aria-hidden="true">Des produits</span>
-<span class="l l2" aria-hidden="true">qui ont du sens,</span>
-<span class="l l3" aria-hidden="true">et du <span class="rot serif" id="rot">style.</span></span>
-</h1>
-<div class="hlow">
-<p class="intro">Je suis José Wattelle, product designer UX/UI. Je conçois des interfaces pour l'industrie, de la recherche aux tests, et je garde toujours un œil sur la mode.</p>
-<div class="cta"><a class="pill" href="#projets" data-go="projets">Voir les projets</a><a class="pill o" href="#contact" data-go="contact">Me contacter</a></div>
-</div>
-<p class="hint" id="hint"><i></i>Défile, tout s'assemble</p>
-</div>
-<div class="rt" id="rt"><p class="lab">Le travail</p><h2>Quatre dossiers, <span class="serif">une même exigence.</span></h2></div>
-<div class="rb" id="rb"><p>Clique une image pour ouvrir son dossier.</p><a class="pill o sm" href="#projets" data-go="projets">Voir l'index</a></div>
-</div>
+  <div class="stage" id="stage" role="group" aria-roledescription="carrousel" aria-label="Projets, un magazine par projet">
+    <div class="bgword" aria-hidden="true">ISSUES</div>
+    <div class="ring" id="ring"><button type="button" class="mag" data-i="0" tabindex="0" aria-pressed="false" aria-label="Numéro 01, Closyz. App mobile."><div class="book"><div class="face front"><div class="cv" style="--c:#2ad2c9;--fg:#0d0d0d">
+     <div class="meta"><span>Portfolio · FR</span><span>Product design</span></div>
+     <div class="mast">José</div>
+     <div class="issue">N°<b>01</b></div>
+     <div class="ghost" aria-hidden="true">01</div>
+     <div class="lines"><span class="kick">App mobile</span><div class="ttl">Closyz</div><div class="sub">Projet de diplôme, 6 mois en solo, de la recherche aux tests</div></div>
+     <div class="foot"><div class="side">Recherche · Parcours · UI · Tests</div>
+       <div class="bc"><svg viewBox="0 0 78 24" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="1" height="24"/><rect x="2" y="0" width="1" height="24"/><rect x="4" y="0" width="2" height="21"/><rect x="9" y="0" width="3" height="21"/><rect x="13" y="0" width="3" height="21"/><rect x="17" y="0" width="2" height="21"/><rect x="20" y="0" width="2" height="21"/><rect x="24" y="0" width="1" height="21"/><rect x="26" y="0" width="3" height="21"/><rect x="32" y="0" width="3" height="21"/><rect x="35" y="0" width="1" height="24"/><rect x="37" y="0" width="1" height="24"/><rect x="42" y="0" width="2" height="21"/><rect x="47" y="0" width="3" height="21"/><rect x="53" y="0" width="2" height="21"/><rect x="57" y="0" width="1" height="21"/><rect x="59" y="0" width="3" height="21"/><rect x="65" y="0" width="2" height="21"/><rect x="69" y="0" width="2" height="21"/><rect x="74" y="0" width="1" height="24"/><rect x="76" y="0" width="1" height="24"/></svg><small>977000 01</small><span class="px">N°01 · 0,00 €</span></div></div>
+   </div></div><div class="face back"><div class="q4"><div class="big">JW</div><div class="bc"><svg viewBox="0 0 76 24" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="1" height="24"/><rect x="2" y="0" width="1" height="24"/><rect x="4" y="0" width="3" height="21"/><rect x="10" y="0" width="3" height="21"/><rect x="15" y="0" width="1" height="21"/><rect x="19" y="0" width="2" height="21"/><rect x="24" y="0" width="3" height="21"/><rect x="28" y="0" width="1" height="21"/><rect x="30" y="0" width="3" height="21"/><rect x="36" y="0" width="2" height="21"/><rect x="38" y="0" width="1" height="24"/><rect x="40" y="0" width="1" height="24"/><rect x="43" y="0" width="3" height="21"/><rect x="49" y="0" width="3" height="21"/><rect x="53" y="0" width="2" height="21"/><rect x="57" y="0" width="1" height="21"/><rect x="60" y="0" width="1" height="21"/><rect x="64" y="0" width="3" height="21"/><rect x="68" y="0" width="3" height="21"/><rect x="72" y="0" width="1" height="24"/><rect x="74" y="0" width="1" height="24"/></svg><small>977000 01</small></div></div><div class="toc" id="toc-closyz"><div class="n">N°01 — Sommaire</div><h4>Closyz</h4><ol><li><span>01</span><span>Le problème</span></li><li><span>02</span><span>La recherche</span></li><li><span>03</span><span>La conception</span></li><li><span>04</span><span>L'itération</span></li><li><span>05</span><span>Ce que j’en retiens</span></li></ol></div></div><div class="face spine" style="background:#2ad2c9;color:#0d0d0d"><span>José · N°01 · Closyz</span></div><div class="face edge"></div><div class="face top"></div><div class="face bot"></div></div></button>
+<button type="button" class="mag" data-i="1" tabindex="-1" aria-pressed="false" aria-label="Numéro 02, Solante. Site vitrine."><div class="book"><div class="face front"><div class="cv" style="--c:#2f4bff;--fg:#ffffff">
+     <div class="meta"><span>Portfolio · FR</span><span>Product design</span></div>
+     <div class="mast">José</div>
+     <div class="issue">N°<b>02</b></div>
+     <div class="ghost" aria-hidden="true">02</div>
+     <div class="lines"><span class="kick">Site vitrine</span><div class="ttl">Solante</div><div class="sub">Personal shopper colorimétrie, 4 mois en duo avec un développeur</div></div>
+     <div class="foot"><div class="side">UX · Structure · UI Figma · Ateliers</div>
+       <div class="bc"><svg viewBox="0 0 71 24" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="1" height="24"/><rect x="2" y="0" width="1" height="24"/><rect x="4" y="0" width="2" height="21"/><rect x="9" y="0" width="2" height="21"/><rect x="13" y="0" width="2" height="21"/><rect x="16" y="0" width="3" height="21"/><rect x="20" y="0" width="1" height="21"/><rect x="23" y="0" width="3" height="21"/><rect x="27" y="0" width="2" height="21"/><rect x="32" y="0" width="2" height="21"/><rect x="34" y="0" width="1" height="24"/><rect x="36" y="0" width="1" height="24"/><rect x="39" y="0" width="1" height="21"/><rect x="43" y="0" width="1" height="21"/><rect x="46" y="0" width="3" height="21"/><rect x="51" y="0" width="3" height="21"/><rect x="57" y="0" width="1" height="21"/><rect x="59" y="0" width="3" height="21"/><rect x="63" y="0" width="1" height="21"/><rect x="67" y="0" width="1" height="24"/><rect x="69" y="0" width="1" height="24"/></svg><small>977000 02</small><span class="px">N°02 · 0,00 €</span></div></div>
+   </div></div><div class="face back"><div class="q4"><div class="big">JW</div><div class="bc"><svg viewBox="0 0 80 24" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="1" height="24"/><rect x="2" y="0" width="1" height="24"/><rect x="4" y="0" width="3" height="21"/><rect x="10" y="0" width="2" height="21"/><rect x="15" y="0" width="3" height="21"/><rect x="21" y="0" width="3" height="21"/><rect x="27" y="0" width="3" height="21"/><rect x="31" y="0" width="3" height="21"/><rect x="35" y="0" width="2" height="21"/><rect x="40" y="0" width="1" height="21"/><rect x="41" y="0" width="1" height="24"/><rect x="43" y="0" width="1" height="24"/><rect x="47" y="0" width="1" height="21"/><rect x="50" y="0" width="3" height="21"/><rect x="55" y="0" width="1" height="21"/><rect x="59" y="0" width="3" height="21"/><rect x="63" y="0" width="2" height="21"/><rect x="68" y="0" width="1" height="21"/><rect x="71" y="0" width="3" height="21"/><rect x="76" y="0" width="1" height="24"/><rect x="78" y="0" width="1" height="24"/></svg><small>977000 02</small></div></div><div class="toc" id="toc-solante"><div class="n">N°02 — Sommaire</div><h4>Solante</h4><ol><li><span>01</span><span>Le contexte</span></li><li><span>02</span><span>Les ateliers</span></li><li><span>03</span><span>Design & dev</span></li><li><span>04</span><span>Ce que j’en retiens</span></li></ol></div></div><div class="face spine" style="background:#2f4bff;color:#ffffff"><span>José · N°02 · Solante</span></div><div class="face edge"></div><div class="face top"></div><div class="face bot"></div></div></button>
+<button type="button" class="mag" data-i="2" tabindex="-1" aria-pressed="false" aria-label="Numéro 03, Egotrip. Direction visuelle."><div class="book"><div class="face front"><div class="cv" style="--c:#0d0d0d;--fg:#ffffff">
+     <div class="meta"><span>Portfolio · FR</span><span>Product design</span></div>
+     <div class="mast">José</div>
+     <div class="issue">N°<b>03</b></div>
+     <div class="ghost" aria-hidden="true">03</div>
+     <div class="lines"><span class="kick">Direction visuelle</span><div class="ttl">Egotrip</div><div class="sub">Stories Instagram pour l'événement d'un collectif lillois</div></div>
+     <div class="foot"><div class="side">Stories · Typo · Image</div>
+       <div class="bc"><svg viewBox="0 0 64 24" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="1" height="24"/><rect x="2" y="0" width="1" height="24"/><rect x="4" y="0" width="2" height="21"/><rect x="8" y="0" width="1" height="21"/><rect x="11" y="0" width="2" height="21"/><rect x="14" y="0" width="2" height="21"/><rect x="17" y="0" width="1" height="21"/><rect x="20" y="0" width="2" height="21"/><rect x="23" y="0" width="3" height="21"/><rect x="27" y="0" width="1" height="21"/><rect x="28" y="0" width="1" height="24"/><rect x="30" y="0" width="1" height="24"/><rect x="34" y="0" width="2" height="21"/><rect x="38" y="0" width="1" height="21"/><rect x="40" y="0" width="2" height="21"/><rect x="45" y="0" width="1" height="21"/><rect x="48" y="0" width="2" height="21"/><rect x="52" y="0" width="3" height="21"/><rect x="58" y="0" width="1" height="21"/><rect x="60" y="0" width="1" height="24"/><rect x="62" y="0" width="1" height="24"/></svg><small>977000 03</small><span class="px">N°03 · 0,00 €</span></div></div>
+   </div></div><div class="face back"><div class="q4"><div class="big">JW</div><div class="bc"><svg viewBox="0 0 68 24" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="1" height="24"/><rect x="2" y="0" width="1" height="24"/><rect x="4" y="0" width="3" height="21"/><rect x="9" y="0" width="2" height="21"/><rect x="14" y="0" width="3" height="21"/><rect x="18" y="0" width="2" height="21"/><rect x="22" y="0" width="2" height="21"/><rect x="25" y="0" width="1" height="21"/><rect x="27" y="0" width="1" height="21"/><rect x="29" y="0" width="3" height="21"/><rect x="32" y="0" width="1" height="24"/><rect x="34" y="0" width="1" height="24"/><rect x="39" y="0" width="2" height="21"/><rect x="43" y="0" width="1" height="21"/><rect x="45" y="0" width="2" height="21"/><rect x="50" y="0" width="1" height="21"/><rect x="54" y="0" width="3" height="21"/><rect x="58" y="0" width="1" height="21"/><rect x="60" y="0" width="2" height="21"/><rect x="64" y="0" width="1" height="24"/><rect x="66" y="0" width="1" height="24"/></svg><small>977000 03</small></div></div><div class="toc" id="toc-egotrip"><div class="n">N°03 — Sommaire</div><h4>Egotrip</h4><ol><li><span>01</span><span>Le brief</span></li><li><span>02</span><span>La hiérarchie</span></li><li><span>03</span><span>Ce que j’en retiens</span></li></ol></div></div><div class="face spine" style="background:#0d0d0d;color:#ffffff"><span>José · N°03 · Egotrip</span></div><div class="face edge"></div><div class="face top"></div><div class="face bot"></div></div></button>
+<button type="button" class="mag" data-i="3" tabindex="-1" aria-pressed="false" aria-label="Numéro 04, Altaïr. GMAO · Web & mobile."><div class="book"><div class="face front"><div class="cv" style="--c:#c9c8c2;--fg:#0d0d0d">
+     <div class="meta"><span>Portfolio · FR</span><span>Product design</span></div>
+     <div class="mast">José</div>
+     <div class="issue">N°<b>04</b></div>
+     <div class="ghost" aria-hidden="true">04</div>
+     <div class="lines"><span class="kick">GMAO · Web & mobile</span><div class="ttl">Altaïr</div><div class="sub">Product design B2B pour un logiciel de maintenance industrielle</div></div>
+     <div class="foot"><div class="side">Product design · Tests · Clients pilotes</div>
+       <div class="bc"><svg viewBox="0 0 77 24" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="1" height="24"/><rect x="2" y="0" width="1" height="24"/><rect x="4" y="0" width="2" height="21"/><rect x="8" y="0" width="1" height="21"/><rect x="12" y="0" width="2" height="21"/><rect x="15" y="0" width="1" height="21"/><rect x="19" y="0" width="3" height="21"/><rect x="24" y="0" width="3" height="21"/><rect x="28" y="0" width="2" height="21"/><rect x="31" y="0" width="1" height="21"/><rect x="32" y="0" width="1" height="24"/><rect x="34" y="0" width="1" height="24"/><rect x="39" y="0" width="3" height="21"/><rect x="44" y="0" width="2" height="21"/><rect x="49" y="0" width="3" height="21"/><rect x="55" y="0" width="3" height="21"/><rect x="59" y="0" width="3" height="21"/><rect x="65" y="0" width="1" height="21"/><rect x="68" y="0" width="3" height="21"/><rect x="73" y="0" width="1" height="24"/><rect x="75" y="0" width="1" height="24"/></svg><small>977000 04</small><span class="px">N°04 · 0,00 €</span></div></div>
+   </div></div><div class="face back"><div class="q4"><div class="big">JW</div><div class="bc"><svg viewBox="0 0 65 24" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="1" height="24"/><rect x="2" y="0" width="1" height="24"/><rect x="4" y="0" width="1" height="21"/><rect x="7" y="0" width="1" height="21"/><rect x="9" y="0" width="3" height="21"/><rect x="13" y="0" width="3" height="21"/><rect x="18" y="0" width="1" height="21"/><rect x="22" y="0" width="3" height="21"/><rect x="26" y="0" width="2" height="21"/><rect x="29" y="0" width="2" height="21"/><rect x="31" y="0" width="1" height="24"/><rect x="33" y="0" width="1" height="24"/><rect x="36" y="0" width="1" height="21"/><rect x="38" y="0" width="1" height="21"/><rect x="42" y="0" width="1" height="21"/><rect x="44" y="0" width="3" height="21"/><rect x="48" y="0" width="1" height="21"/><rect x="51" y="0" width="2" height="21"/><rect x="56" y="0" width="2" height="21"/><rect x="61" y="0" width="1" height="24"/><rect x="63" y="0" width="1" height="24"/></svg><small>977000 04</small></div></div><div class="toc" id="toc-altair"><div class="n">N°04 — Sommaire</div><h4>Altaïr</h4><ol><li><span>01</span><span>Altair Web</span></li><li><span>02</span><span>Mobilité</span></li><li><span>03</span><span>Avec les clients</span></li><li><span>04</span><span>Ce que j’en retiens</span></li></ol></div></div><div class="face spine" style="background:#c9c8c2;color:#0d0d0d"><span>José · N°04 · Altaïr</span></div><div class="face edge"></div><div class="face top"></div><div class="face bot"></div></div></button>
+<button type="button" class="mag" data-i="4" tabindex="-1" aria-pressed="false" aria-label="Numéro 05, À paraître. Prochain numéro."><div class="book"><div class="face front"><div class="cv soon" style="--c:#ffffff;--fg:#0d0d0d">
+     <div class="meta"><span>Portfolio · FR</span><span>Product design</span></div>
+     <div class="mast">José</div>
+     <div class="issue">N°<b>05</b></div>
+     <div class="ghost" aria-hidden="true">05</div>
+     <div class="lines"><span class="kick">Prochain numéro</span><div class="ttl">À paraître</div><div class="sub">Le prochain projet arrive bientôt</div></div>
+     <div class="foot"><div class="side">Édition en préparation</div>
+       <div class="bc"><svg viewBox="0 0 61 24" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="1" height="24"/><rect x="2" y="0" width="1" height="24"/><rect x="4" y="0" width="2" height="21"/><rect x="7" y="0" width="3" height="21"/><rect x="11" y="0" width="2" height="21"/><rect x="14" y="0" width="2" height="21"/><rect x="19" y="0" width="2" height="21"/><rect x="23" y="0" width="2" height="21"/><rect x="26" y="0" width="1" height="21"/><rect x="28" y="0" width="3" height="21"/><rect x="31" y="0" width="1" height="24"/><rect x="33" y="0" width="1" height="24"/><rect x="36" y="0" width="2" height="21"/><rect x="39" y="0" width="2" height="21"/><rect x="42" y="0" width="2" height="21"/><rect x="45" y="0" width="1" height="21"/><rect x="48" y="0" width="1" height="21"/><rect x="50" y="0" width="1" height="21"/><rect x="52" y="0" width="3" height="21"/><rect x="57" y="0" width="1" height="24"/><rect x="59" y="0" width="1" height="24"/></svg><small>977000 05</small><span class="px">N°05 · 0,00 €</span></div></div>
+   </div></div><div class="face back"><div class="q4"><div class="big">JW</div><div class="bc"><svg viewBox="0 0 62 24" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="1" height="24"/><rect x="2" y="0" width="1" height="24"/><rect x="4" y="0" width="1" height="21"/><rect x="6" y="0" width="1" height="21"/><rect x="9" y="0" width="3" height="21"/><rect x="13" y="0" width="2" height="21"/><rect x="17" y="0" width="1" height="21"/><rect x="21" y="0" width="2" height="21"/><rect x="24" y="0" width="1" height="21"/><rect x="26" y="0" width="1" height="21"/><rect x="27" y="0" width="1" height="24"/><rect x="29" y="0" width="1" height="24"/><rect x="33" y="0" width="2" height="21"/><rect x="36" y="0" width="2" height="21"/><rect x="40" y="0" width="2" height="21"/><rect x="43" y="0" width="1" height="21"/><rect x="47" y="0" width="2" height="21"/><rect x="52" y="0" width="2" height="21"/><rect x="56" y="0" width="1" height="21"/><rect x="58" y="0" width="1" height="24"/><rect x="60" y="0" width="1" height="24"/></svg><small>977000 05</small></div></div><div class="toc" id="toc-a-paraitre"><div class="n">N°05 — Sommaire</div><h4>À paraître</h4><ol><li><span>01</span><span>En cours de rédaction</span></li></ol></div></div><div class="face spine" style="background:#ffffff;color:#0d0d0d"><span>José · N°05 · À paraître</span></div><div class="face edge"></div><div class="face top"></div><div class="face bot"></div></div></button></div>
+  </div>
+  <div class="ctrl">
+    <button class="btn" id="prev" aria-label="Numéro précédent">←</button>
+    <button class="btn" id="pause" aria-pressed="false" aria-label="Pause des animations"><span class="pause-text">❚❚ Pause</span></button>
+    <button class="btn" id="next" aria-label="Numéro suivant">→</button>
+  </div>
+
+  <div class="panel" aria-live="polite">
+    <div class="no" id="pNo">01</div>
+    <div><div class="eyebrow" id="pTag">App mobile</div><h3 id="pTtl">Closyz</h3><p id="pSub">Projet de diplôme, 6 mois en solo, de la recherche aux tests</p></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="flip" aria-pressed="false">Retourner</button>
+      <a class="btn primary" id="read" href="#closyz">Lire le numéro →</a>
+    </div>
+  </div>
+
+  <div class="archive">
+    <h3><span>Déjà parus</span><span>Accès direct</span></h3>
+    <ul class="grid" id="grid"><li><a class="mini" href="#closyz" data-i="0" aria-current="true"><span class="th" style="background:#2ad2c9;color:#0d0d0d;">01</span><span><small>N°01</small><b>Closyz</b><small>App mobile</small></span></a></li>
+<li><a class="mini" href="#solante" data-i="1"><span class="th" style="background:#2f4bff;color:#ffffff;">02</span><span><small>N°02</small><b>Solante</b><small>Site vitrine</small></span></a></li>
+<li><a class="mini" href="#egotrip" data-i="2"><span class="th" style="background:#0d0d0d;color:#ffffff;">03</span><span><small>N°03</small><b>Egotrip</b><small>Direction visuelle</small></span></a></li>
+<li><a class="mini" href="#altair" data-i="3"><span class="th" style="background:#c9c8c2;color:#0d0d0d;">04</span><span><small>N°04</small><b>Altaïr</b><small>GMAO · Web & mobile</small></span></a></li>
+<li><a class="mini" href="#a-paraitre" data-i="4"><span class="th" style="background:#ffffff;color:#0d0d0d;border:1px solid #d3d1cb">05</span><span><small>N°05</small><b>À paraître</b><small>Prochain numéro</small></span></a></li></ul>
+  </div>
+
+  <!-- Numéro ouvert : l'étude de cas du projet choisi -->
+  <div id="numero"><article class="issue-open is-active" id="closyz" tabindex="-1" aria-labelledby="title-closyz"><div class="io-top"><div><div class="kicker"><span class="eyebrow">N°01 · App mobile</span></div><h2 id="title-closyz">Closyz.</h2><p class="lede">L'app de style anti-regret, pour mieux porter ce que l'on possède déjà, et décider avant d'acheter.</p></div><div class="io-cover" aria-hidden="true"><div class="cv" style="--c:#2ad2c9;--fg:#0d0d0d">
+     <div class="meta"><span>Portfolio · FR</span><span>Product design</span></div>
+     <div class="mast">José</div>
+     <div class="issue">N°<b>01</b></div>
+     <div class="ghost" aria-hidden="true">01</div>
+     <div class="lines"><span class="kick">App mobile</span><div class="ttl">Closyz</div><div class="sub">Projet de diplôme, 6 mois en solo, de la recherche aux tests</div></div>
+     <div class="foot"><div class="side">Recherche · Parcours · UI · Tests</div>
+       <div class="bc"><svg viewBox="0 0 78 24" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="1" height="24"/><rect x="2" y="0" width="1" height="24"/><rect x="4" y="0" width="2" height="21"/><rect x="9" y="0" width="3" height="21"/><rect x="13" y="0" width="3" height="21"/><rect x="17" y="0" width="2" height="21"/><rect x="20" y="0" width="2" height="21"/><rect x="24" y="0" width="1" height="21"/><rect x="26" y="0" width="3" height="21"/><rect x="32" y="0" width="3" height="21"/><rect x="35" y="0" width="1" height="24"/><rect x="37" y="0" width="1" height="24"/><rect x="42" y="0" width="2" height="21"/><rect x="47" y="0" width="3" height="21"/><rect x="53" y="0" width="2" height="21"/><rect x="57" y="0" width="1" height="21"/><rect x="59" y="0" width="3" height="21"/><rect x="65" y="0" width="2" height="21"/><rect x="69" y="0" width="2" height="21"/><rect x="74" y="0" width="1" height="24"/><rect x="76" y="0" width="1" height="24"/></svg><small>977000 01</small><span class="px">N°01 · 0,00 €</span></div></div>
+   </div></div></div>
+<dl class="facts"><div><dt>Rôle</dt><dd>Seul, de la recherche aux tests</dd></div><div><dt>Cadre</dt><dd>Mastère UX/UI, ECV Lille</dd></div><div><dt>Durée</dt><dd>6 mois</dd></div><div><dt>Méthodes</dt><dd>Questionnaire, persona, flows, design system, tests + SUS</dd></div></dl>
+<div class="keys"><h3>À retenir</h3><ul class="list star"><li>221 réponses au questionnaire pour confronter six hypothèses</li><li>Un MVP en cinq moments : onboarding, ajout du dressing, dressing numérique, création de tenue, décision d'achat</li><li>5 testeuses aux profils variés, 20 parcours observés</li><li>Score SUS moyen de 80/100 : une tendance très positive, pas une preuve statistique</li></ul></div>
+<div class="chap"><span class="num">01</span><div><p class="eyebrow">Le problème</p><h3 style="margin-top:8px">Voir un look ne suffit pas à savoir le porter.</h3></div><p>Passer d'un look vu sur les réseaux à une tenue faite avec son propre dressing reste difficile. Et une pièce achetée sans s'être projeté finit souvent au fond du placard.</p></div>
+<div class="chap"><span class="num">02</span><div><p class="eyebrow">La recherche</p><h3 style="margin-top:8px">Une hypothèse invalidée a tout changé.</h3></div><p>Le regret d'achat, le dressing mal exploité et un style perfectible ont été validés. La durabilité comme premier moteur ne l'a pas été : Closyz ne fait donc pas la morale, il aide à réduire le regret et à valoriser l'existant.</p></div>
+<div class="chap"><span class="num">03</span><div><p class="eyebrow">La conception</p><h3 style="margin-top:8px">Le verdict conseille, il ne décide pas.</h3></div><p>L'app explique son score (style, doublons, looks possibles) et laisse toujours le dernier mot à l'utilisatrice.</p></div>
+<div class="chap"><span class="num">04</span><div><p class="eyebrow">L'itération</p><h3 style="margin-top:8px">Un score de 0 %, c'est trop dur.</h3></div><p>Une testeuse a trouvé « 0 % compatible » punitif. En V2, le verdict nuance, propose une piste et rend la décision à l'utilisatrice.</p></div>
+<div class="learn"><h3>Ce que j'en retiens</h3><ul class="list gem"><li>Une hypothèse invalidée vaut autant qu'une validée : elle a évité une app moralisatrice</li><li>Un chiffre sec se lit comme un jugement : un score doit toujours s'expliquer</li><li>Cinq testeuses, c'est précieux en qualitatif, mais pas généralisable</li></ul></div>
+<div class="next"><span class="eyebrow">Numéro suivant</span><a class="btn primary" href="#solante" data-go="1"><b style="font-size:inherit">Solante →</b></a></div></article>
+<article class="issue-open" id="solante" tabindex="-1" aria-labelledby="title-solante"><div class="io-top"><div><div class="kicker"><span class="eyebrow">N°02 · Site vitrine</span><span class="draft">Textes provisoires</span></div><h2 id="title-solante">Solante.</h2><p class="lede">Le site d'une personal shopper et styliste spécialisée en colorimétrie : présenter son univers et mener jusqu'au rendez-vous.</p></div><div class="io-cover" aria-hidden="true"><div class="cv" style="--c:#2f4bff;--fg:#ffffff">
+     <div class="meta"><span>Portfolio · FR</span><span>Product design</span></div>
+     <div class="mast">José</div>
+     <div class="issue">N°<b>02</b></div>
+     <div class="ghost" aria-hidden="true">02</div>
+     <div class="lines"><span class="kick">Site vitrine</span><div class="ttl">Solante</div><div class="sub">Personal shopper colorimétrie, 4 mois en duo avec un développeur</div></div>
+     <div class="foot"><div class="side">UX · Structure · UI Figma · Ateliers</div>
+       <div class="bc"><svg viewBox="0 0 71 24" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="1" height="24"/><rect x="2" y="0" width="1" height="24"/><rect x="4" y="0" width="2" height="21"/><rect x="9" y="0" width="2" height="21"/><rect x="13" y="0" width="2" height="21"/><rect x="16" y="0" width="3" height="21"/><rect x="20" y="0" width="1" height="21"/><rect x="23" y="0" width="3" height="21"/><rect x="27" y="0" width="2" height="21"/><rect x="32" y="0" width="2" height="21"/><rect x="34" y="0" width="1" height="24"/><rect x="36" y="0" width="1" height="24"/><rect x="39" y="0" width="1" height="21"/><rect x="43" y="0" width="1" height="21"/><rect x="46" y="0" width="3" height="21"/><rect x="51" y="0" width="3" height="21"/><rect x="57" y="0" width="1" height="21"/><rect x="59" y="0" width="3" height="21"/><rect x="63" y="0" width="1" height="21"/><rect x="67" y="0" width="1" height="24"/><rect x="69" y="0" width="1" height="24"/></svg><small>977000 02</small><span class="px">N°02 · 0,00 €</span></div></div>
+   </div></div></div>
+<dl class="facts"><div><dt>Rôle</dt><dd>UX, UI, ateliers et pilotage</dd></div><div><dt>Équipe</dt><dd>En duo avec un développeur</dd></div><div><dt>Durée</dt><dd>4 mois</dd></div><div><dt>Outils</dt><dd>Figma ; IA pour le wording et l'accessibilité</dd></div></dl>
+<div class="keys"><h3>À retenir</h3><ul class="list star"><li>Deux ateliers pour poser le ton de la marque et prioriser les services</li><li>Un logo décliné en trois couleurs : bleu, bordeaux, olive</li><li>Quatre forfaits progressifs qui mènent jusqu'à la réservation</li><li>Des maquettes Figma section par section, avec leurs états et leurs versions mobiles</li></ul></div>
+<div class="chap"><span class="num">01</span><div><p class="eyebrow">Le contexte</p><h3 style="margin-top:8px">Une expertise pointue, une vitrine à inventer.</h3></div><p>L'enjeu : un site qui inspire confiance en quelques secondes, rend chaque accompagnement compréhensible et donne envie de réserver.</p></div>
+<div class="chap"><span class="num">02</span><div><p class="eyebrow">Les ateliers</p><h3 style="margin-top:8px">Trouver le ton avant la forme.</h3></div><p>Un tri de mots-clés pour le ton de la marque, puis un classement des services pour décider de ce que le site devait montrer en premier.</p></div>
+<div class="chap"><span class="num">03</span><div><p class="eyebrow">Design & dev</p><h3 style="margin-top:8px">Des maquettes pensées pour être intégrées.</h3></div><p>Je concevais les maquettes dans Figma ; un ami développeur prenait le relais sur le front et le back, avec des points réguliers.</p></div>
+<div class="learn"><h3>Ce que j'en retiens</h3><ul class="list gem"><li>Travailler pour une vraie cliente, c'est apprendre à trancher</li><li>Anticiper les contraintes d'intégration dès la maquette</li></ul></div>
+<div class="next"><span class="eyebrow">Numéro suivant</span><a class="btn primary" href="#egotrip" data-go="2"><b style="font-size:inherit">Egotrip →</b></a></div></article>
+<article class="issue-open" id="egotrip" tabindex="-1" aria-labelledby="title-egotrip"><div class="io-top"><div><div class="kicker"><span class="eyebrow">N°03 · Direction visuelle</span><span class="draft">Textes provisoires</span></div><h2 id="title-egotrip">Egotrip.</h2><p class="lede">Des stories Instagram pour annoncer « Saturday with Egotrip », l'événement d'un collectif lillois.</p></div><div class="io-cover" aria-hidden="true"><div class="cv" style="--c:#0d0d0d;--fg:#ffffff">
+     <div class="meta"><span>Portfolio · FR</span><span>Product design</span></div>
+     <div class="mast">José</div>
+     <div class="issue">N°<b>03</b></div>
+     <div class="ghost" aria-hidden="true">03</div>
+     <div class="lines"><span class="kick">Direction visuelle</span><div class="ttl">Egotrip</div><div class="sub">Stories Instagram pour l'événement d'un collectif lillois</div></div>
+     <div class="foot"><div class="side">Stories · Typo · Image</div>
+       <div class="bc"><svg viewBox="0 0 64 24" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="1" height="24"/><rect x="2" y="0" width="1" height="24"/><rect x="4" y="0" width="2" height="21"/><rect x="8" y="0" width="1" height="21"/><rect x="11" y="0" width="2" height="21"/><rect x="14" y="0" width="2" height="21"/><rect x="17" y="0" width="1" height="21"/><rect x="20" y="0" width="2" height="21"/><rect x="23" y="0" width="3" height="21"/><rect x="27" y="0" width="1" height="21"/><rect x="28" y="0" width="1" height="24"/><rect x="30" y="0" width="1" height="24"/><rect x="34" y="0" width="2" height="21"/><rect x="38" y="0" width="1" height="21"/><rect x="40" y="0" width="2" height="21"/><rect x="45" y="0" width="1" height="21"/><rect x="48" y="0" width="2" height="21"/><rect x="52" y="0" width="3" height="21"/><rect x="58" y="0" width="1" height="21"/><rect x="60" y="0" width="1" height="24"/><rect x="62" y="0" width="1" height="24"/></svg><small>977000 03</small><span class="px">N°03 · 0,00 €</span></div></div>
+   </div></div></div>
+<dl class="facts"><div><dt>Client</dt><dd>Egotrip Studio, collectif à Lille</dd></div><div><dt>Rôle</dt><dd>Création des visuels</dd></div><div><dt>Format</dt><dd>Stories Instagram, 9:16</dd></div><div><dt>Livrable</dt><dd>Trois propositions</dd></div></dl>
+<div class="keys"><h3>À retenir</h3><ul class="list star"><li>Trois directions graphiques : glitch écran, flou de mouvement, pixel et jaune</li><li>Le même message dans les trois pistes, seule l'atmosphère change</li><li>Une hiérarchie fixe : l'heure de la projection devient le titre</li></ul></div>
+<div class="chap"><span class="num">01</span><div><p class="eyebrow">Le brief</p><h3 style="margin-top:8px">Un samedi, une projection.</h3></div><p>Annoncer un après-midi au 39 rue d'Arras, à Lille, avec une projection en point d'orgue. Une story se lit en deux secondes.</p></div>
+<div class="chap"><span class="num">02</span><div><p class="eyebrow">La hiérarchie</p><h3 style="margin-top:8px">L'heure devient le titre.</h3></div><p>Le nom du collectif, l'événement, l'heure de la projection, puis la date et le lieu : l'information la plus utile est aussi la plus grande.</p></div>
+<div class="learn"><h3>Ce que j'en retiens</h3><ul class="list gem"><li>Proposer plusieurs pistes, c'est ouvrir la discussion</li><li>L'information la plus utile mérite la plus grande place</li></ul></div>
+<div class="next"><span class="eyebrow">Numéro suivant</span><a class="btn primary" href="#altair" data-go="3"><b style="font-size:inherit">Altaïr →</b></a></div></article>
+<article class="issue-open" id="altair" tabindex="-1" aria-labelledby="title-altair"><div class="io-top"><div><div class="kicker"><span class="eyebrow">N°04 · GMAO · Web & mobile</span><span class="draft">Textes provisoires</span></div><h2 id="title-altair">Altaïr.</h2><p class="lede">Un logiciel de maintenance industrielle, utilisé au bureau comme sur le terrain. Trois chantiers, trois échelles.</p></div><div class="io-cover" aria-hidden="true"><div class="cv" style="--c:#c9c8c2;--fg:#0d0d0d">
+     <div class="meta"><span>Portfolio · FR</span><span>Product design</span></div>
+     <div class="mast">José</div>
+     <div class="issue">N°<b>04</b></div>
+     <div class="ghost" aria-hidden="true">04</div>
+     <div class="lines"><span class="kick">GMAO · Web & mobile</span><div class="ttl">Altaïr</div><div class="sub">Product design B2B pour un logiciel de maintenance industrielle</div></div>
+     <div class="foot"><div class="side">Product design · Tests · Clients pilotes</div>
+       <div class="bc"><svg viewBox="0 0 77 24" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="1" height="24"/><rect x="2" y="0" width="1" height="24"/><rect x="4" y="0" width="2" height="21"/><rect x="8" y="0" width="1" height="21"/><rect x="12" y="0" width="2" height="21"/><rect x="15" y="0" width="1" height="21"/><rect x="19" y="0" width="3" height="21"/><rect x="24" y="0" width="3" height="21"/><rect x="28" y="0" width="2" height="21"/><rect x="31" y="0" width="1" height="21"/><rect x="32" y="0" width="1" height="24"/><rect x="34" y="0" width="1" height="24"/><rect x="39" y="0" width="3" height="21"/><rect x="44" y="0" width="2" height="21"/><rect x="49" y="0" width="3" height="21"/><rect x="55" y="0" width="3" height="21"/><rect x="59" y="0" width="3" height="21"/><rect x="65" y="0" width="1" height="21"/><rect x="68" y="0" width="3" height="21"/><rect x="73" y="0" width="1" height="24"/><rect x="75" y="0" width="1" height="24"/></svg><small>977000 04</small><span class="px">N°04 · 0,00 €</span></div></div>
+   </div></div></div>
+<dl class="facts"><div><dt>Rôle</dt><dd>Product designer UX/UI</dd></div><div><dt>Cadre</dt><dd>Alternance puis CDI, Altair DSD System</dd></div><div><dt>Depuis</dt><dd>2024</dd></div><div><dt>Terrains</dt><dd>Web, mobile, site marketing</dd></div></dl>
+<div class="keys"><h3>À retenir</h3><ul class="list star"><li>Altair Web : des écrans denses à clarifier sans bousculer les habitudes</li><li>Mobilité : planning des interventions, bon de travail, pointage du temps</li><li>Landing page : une refonte avant / après</li><li>Un groupe de clients pilotes et un repository UX pour capitaliser</li></ul></div>
+<div class="chap"><span class="num">01</span><div><p class="eyebrow">Altair Web</p><h3 style="margin-top:8px">Des écrans denses, des experts pressés.</h3></div><p>Travailler la hiérarchie, les états et la cohérence des composants pour des équipes qui passent leurs journées dans des tableaux.</p></div>
+<div class="chap"><span class="num">02</span><div><p class="eyebrow">Mobilité</p><h3 style="margin-top:8px">Concevoir pour des techniciens debout, parfois gantés.</h3></div><p>Le planning en vue calendrier ou en liste, le bon de travail avec le diagnostic symptômes, causes et remèdes, et le pointage.</p></div>
+<div class="chap"><span class="num">03</span><div><p class="eyebrow">Avec les clients</p><h3 style="margin-top:8px">Des décisions confrontées au terrain.</h3></div><p>Entretiens exploratoires et tests de prototypes avec un groupe de clients pilotes.</p></div>
+<div class="learn"><h3>Ce que j'en retiens</h3><ul class="list gem"><li>Le B2B n'est pas l'ennemi du beau</li></ul></div>
+<div class="next"><span class="eyebrow">Numéro suivant</span><a class="btn primary" href="#closyz" data-go="0"><b style="font-size:inherit">Closyz →</b></a></div></article>
+<article class="issue-open" id="a-paraitre" tabindex="-1" aria-labelledby="title-a-paraitre"><div class="io-top"><div><div class="kicker"><span class="eyebrow">N°05 · Prochain numéro</span></div><h2 id="title-a-paraitre">À paraître.</h2><p class="lede">Le prochain dossier est en préparation. Revenez bientôt, ou écrivez-moi pour en parler.</p></div></div></article></div>
 </section>
 
-<style>
-.idx{padding:clamp(90px,12vw,170px) 0 clamp(60px,8vw,120px);position:relative;z-index:2;background:var(--bg)}
-.idh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
-.sh{margin:14px 0 0;font-size:clamp(46px,7vw,112px);line-height:.92;letter-spacing:-.048em;font-weight:700}
-.sh .serif{font-weight:600}
-.idh p.rv{max-width:360px;color:var(--mute);margin:0}
-.rows{border-bottom:1px solid var(--line)}
-.row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding:14px 0;border-top:1px solid var(--line);text-decoration:none}
-.row::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
-.row:hover::before,.row:focus-visible::before{transform:scaleX(1)}
-.row .nm{font-size:clamp(54px,9.4vw,156px);line-height:.98;letter-spacing:-.055em;font-weight:250;transition:font-weight .7s var(--ease),transform .7s var(--ease)}
-.row:hover .nm,.row:focus-visible .nm{font-weight:850;transform:translateX(14px)}
-.row .mt{text-align:right;font-size:15px;line-height:1.45}
-.row .mt b{display:block;font-weight:600}
-.row .mt span{color:var(--mute)}
-@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.row .mt{text-align:left}}
-#pv{position:fixed;left:0;top:0;z-index:50;width:clamp(200px,20vw,290px);aspect-ratio:4/5;border-radius:18px;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .35s;box-shadow:0 30px 60px rgba(0,0,0,.22);background:#ddd}
-#pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .4s}
-#pv img.ctr{object-position:center}
-#pv img.lg{object-fit:contain;object-position:center;background:#fff;padding:12%}
-@media(hover:none){#pv{display:none}}
-</style>
-<section class="idx" id="projets" aria-labelledby="idt">
-<div class="wrap">
-<div class="idh"><div><p class="lab">Index</p><h2 class="sh split" id="idt">Les projets, <span class="serif">un par un.</span></h2></div><p class="rv">Une app mobile, un site vitrine, des visuels pour l'événementiel et un logiciel industriel : quatre terrains, la même envie de bien faire.</p></div>
-<div class="rows">
-<a class="row" href="#closyz" data-open="closyz" data-img="closyz-cover.jpg" data-ctr="1" data-cur="Ouvrir"><span class="nm">Closyz</span><span class="mt"><b>App mobile anti-regret</b><span>Projet de diplôme · 6 mois</span></span></a>
-<a class="row" href="#solante" data-open="solante" data-img="solante-bordeaux.webp" data-cur="Ouvrir"><span class="nm">Solante</span><span class="mt"><b>Site vitrine · colorimétrie</b><span>Projet client · 4 mois</span></span></a>
-<a class="row" href="#egotrip" data-open="egotrip" data-img="egotrip-logo.webp" data-lg="1" data-cur="Ouvrir"><span class="nm">Egotrip</span><span class="mt"><b>Stories Instagram</b><span>Événementiel · Lille</span></span></a>
-<a class="row" href="#altair" data-open="altair" data-img="altair-logo.png" data-lg="1" data-cur="Ouvrir"><span class="nm">Altaïr</span><span class="mt"><b>GMAO · web &amp; mobile</b><span>Product design B2B · depuis 2024</span></span></a>
-</div>
-</div>
+<!-- ======================= MÉTHODE ======================= -->
+<section class="wrap" id="methode" aria-labelledby="mt" style="padding-top:120px">
+  <p class="eyebrow">Méthode</p>
+  <h2 class="sec-title" id="mt">Ma façon de faire.</h2>
+  <div class="steps">
+    <div class="step"><span class="n">Étape 1 sur 4</span><h3>Comprendre</h3>
+      <p>Avant de dessiner, j'écoute. Entretiens, questionnaires, observation : je cherche la vraie douleur, pas celle qu'on imagine.</p>
+      <ul class="chips"><li>Entretiens</li><li>Questionnaires</li><li>Recherche secondaire</li></ul></div>
+    <div class="step"><span class="n">Étape 2 sur 4</span><h3>Structurer</h3>
+      <p>Je transforme ce que j'ai appris en décisions : persona, parcours, arborescence, et un MVP qui prouve une chose à la fois.</p>
+      <ul class="chips"><li>Parcours</li><li>Arborescence</li><li>MVP</li></ul></div>
+    <div class="step"><span class="n">Étape 3 sur 4</span><h3>Dessiner</h3>
+      <p>Une interface claire, une direction artistique qui a du caractère, et un design system pour que tout tienne ensemble.</p>
+      <ul class="chips"><li>UI mobile &amp; desktop</li><li>Direction artistique</li><li>Design system</li></ul></div>
+    <div class="step"><span class="n">Étape 4 sur 4</span><h3>Tester</h3>
+      <p>Je mets le prototype entre de vraies mains. Ce qui bloque devient la version suivante.</p>
+      <ul class="chips"><li>Tests utilisateurs</li><li>Ateliers</li><li>Itération</li></ul></div>
+  </div>
 </section>
 
-<style>
-.mth{padding:clamp(40px,6vw,90px) 0 clamp(40px,6vw,80px);position:relative;z-index:2}
-.stks{margin-top:48px}
-.stk{position:sticky;top:calc(96px + var(--i)*24px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:min(70vh,600px);margin-bottom:8vh;padding:clamp(28px,4vw,60px);border-radius:30px;background:#fff;transform-origin:50% 0;box-shadow:0 30px 70px rgba(0,0,0,.07);will-change:transform}
-.stk.c2{background:#d9f3f1}.stk.c3{background:var(--ink);color:#f2f1ee}.stk.c4{background:var(--aqua)}
-.stk .sn{margin:0;font-size:14px;font-weight:600;opacity:.7}
-.stk h3{margin:10px 0 18px;font-family:"Syne","Inter Tight",system-ui,sans-serif;font-style:normal;font-weight:700;font-size:clamp(32px,4.7vw,74px);line-height:1;letter-spacing:-.045em}
-.stk .d{font-size:clamp(18px,1.6vw,22px);line-height:1.4;max-width:520px;margin:0}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.tags span{border:1.5px solid currentColor;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
-.vis{position:relative;min-height:280px;height:100%}
-.bb{position:absolute;max-width:84%;padding:14px 20px;border-radius:22px 22px 22px 6px;background:var(--bg);font-size:clamp(15px,1.3vw,19px);font-weight:500;line-height:1.3;box-shadow:0 10px 24px rgba(0,0,0,.06);animation:bob 5s ease-in-out infinite}
-.bb.b1{left:0;top:8%}.bb.b2{right:0;top:40%;background:var(--ink);color:#fff;border-radius:22px 22px 6px 22px;animation-delay:-1.6s}.bb.b3{left:8%;bottom:6%;animation-delay:-3.1s}
-.tree{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px}
-.nd{position:relative;background:#fff;border-radius:12px;padding:10px 16px;font-weight:600;font-size:15px;box-shadow:0 8px 20px rgba(0,0,0,.06)}
-.nd.rt0::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:28px;background:var(--ink)}
-.brs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.brs.lo .nd{background:transparent;box-shadow:none;border:1.5px dashed var(--ink);font-weight:500}
-.ph1,.ph2{position:absolute;width:44%;border-radius:18px;box-shadow:0 24px 50px rgba(0,0,0,.4)}
-.ph1{left:6%;top:4%;rotate:-6deg}.ph2{right:6%;top:14%;rotate:5deg}
-.v4{display:flex;flex-direction:column;justify-content:center}
-.v4 .big{margin:0;font-size:clamp(110px,14vw,220px);line-height:.85;font-weight:200;letter-spacing:-.06em}
-.v4 .big small{font-size:.28em;font-weight:500;letter-spacing:-.02em}
-.v4 p{margin:12px 0 0;font-weight:500;max-width:340px}
-@media(max-width:760px){.stk{grid-template-columns:minmax(0,1fr);min-height:0;top:calc(84px + var(--i)*14px)}.vis{min-height:240px}}
-</style>
-<section class="mth" id="methode" aria-labelledby="mtt">
-<div class="wrap">
-<p class="lab">Méthode</p>
-<h2 class="sh split" id="mtt">Ma façon <span class="serif">de faire.</span></h2>
-<div class="stks">
-<div class="stk" style="--i:0"><div><p class="sn">Étape 1 sur 4</p><h3>Comprendre</h3><p class="d">Avant de dessiner, j'écoute. Entretiens, questionnaires, observation : je cherche la vraie douleur, pas celle qu'on imagine.</p><div class="tags"><span>Entretiens</span><span>Questionnaires</span><span>Recherche secondaire</span></div></div><div class="vis" aria-hidden="true"><span class="bb b1">« Raconte-moi la dernière fois que… »</span><span class="bb b2">« Qu'est-ce qui t'a fait hésiter ? »</span><span class="bb b3">« Si tu pouvais changer une seule chose ? »</span></div></div>
-<div class="stk c2" style="--i:1"><div><p class="sn">Étape 2 sur 4</p><h3>Structurer</h3><p class="d">Je transforme ce que j'ai appris en décisions : persona, parcours, arborescence, et un MVP qui prouve une chose à la fois.</p><div class="tags"><span>Parcours</span><span>Arborescence</span><span>MVP</span></div></div><div class="vis" aria-hidden="true"><div class="tree"><span class="nd rt0">Accueil</span><div class="brs"><span class="nd">Dressing</span><span class="nd">Création</span><span class="nd">Décision</span></div><div class="brs lo"><span class="nd">Pièce</span><span class="nd">Look</span><span class="nd">Verdict</span></div></div></div></div>
-<div class="stk c3" style="--i:2"><div><p class="sn">Étape 3 sur 4</p><h3>Dessiner</h3><p class="d">Une interface claire, une direction artistique qui a du caractère, et un design system pour que tout tienne ensemble.</p><div class="tags"><span>UI mobile &amp; desktop</span><span>Direction artistique</span><span>Design system</span></div></div><div class="vis" aria-hidden="true"><img class="ph1" src="closyz-look-1.jpg" alt="" loading="lazy" width="610" height="1380" decoding="async"><img class="ph2" src="closyz-verdict.jpg" alt="" loading="lazy" width="612" height="1328" decoding="async"></div></div>
-<div class="stk c4" style="--i:3"><div><p class="sn">Étape 4 sur 4</p><h3>Tester</h3><p class="d">Je mets le prototype entre de vraies mains. Ce qui bloque devient la version suivante.</p><div class="tags"><span>Tests utilisateurs</span><span>Ateliers</span><span>Itération</span></div></div><div class="vis v4"><p class="big"><span class="odo" data-v="89"></span><small>/100</small></p><p>Score SUS moyen de Closyz, mesuré avec 5 testeuses sur 20 parcours.</p></div></div>
-</div>
-</div>
+<!-- ======================= CHIFFRES ======================= -->
+<section class="wrap" id="chiffres" aria-labelledby="nt" style="padding-top:120px">
+  <p class="eyebrow">En chiffres</p>
+  <h2 class="sec-title" id="nt">Sans enjoliver.</h2>
+  <div class="nums">
+    <div><b>221</b><span>réponses au questionnaire de Closyz</span></div>
+    <div><b>20</b><span>parcours observés pendant les tests utilisateurs</span></div>
+    <div><b>80<small style="font-size:.4em">/100</small></b><span>score SUS moyen de Closyz, avec 5 testeuses</span></div>
+    <div><b>4</b><span>dossiers dans ce portfolio, et d'autres en préparation</span></div>
+    <div><b>2023</b><span>l'année où j'ai commencé l'UX/UI, à La Passerelle</span></div>
+  </div>
 </section>
 
-<style>
-.nums{padding:clamp(40px,6vw,90px) 0 clamp(60px,8vw,120px)}
-.ng{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px;margin-top:44px}
-.ng>div{border-top:1.5px solid var(--ink);padding-top:16px}
-.ng .odo{font-size:clamp(76px,9vw,150px);font-weight:200;letter-spacing:-.055em;line-height:1}
-.ng p{margin:10px 0 0;color:var(--mute);max-width:260px}
-.odo{display:inline-flex;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.odo .dg{display:inline-block;height:1em;overflow:hidden}
-.odo .col{display:block;transition:transform 2s cubic-bezier(.16,1,.3,1)}
-.odo .col span{display:block;height:1em}
-</style>
-<section class="nums" id="chiffres" aria-labelledby="nmt">
-<div class="wrap">
-<p class="lab">En chiffres</p>
-<h2 class="sh split" id="nmt">Quelques repères, <span class="serif">sans enjoliver.</span></h2>
-<div class="ng">
-<div><span class="odo" data-v="221"></span><p>réponses au questionnaire de Closyz</p></div>
-<div><span class="odo" data-v="20"></span><p>parcours observés pendant les tests utilisateurs</p></div>
-<div><span class="odo" data-v="4"></span><p>dossiers dans ce portfolio, et d'autres en préparation</p></div>
-<div><span class="odo" data-v="2023"></span><p>l'année où j'ai commencé l'UX/UI, à La Passerelle</p></div>
-</div>
-</div>
-</section>
-
-<style>
-.pf{padding:clamp(60px,8vw,130px) 0;border-top:1px solid var(--line)}
-.pfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(40px,6vw,100px);align-items:start}
-.pf h2{margin:14px 0 0;font-size:clamp(50px,7.2vw,122px);line-height:.9;letter-spacing:-.05em;font-weight:700}
-.pf h2 .serif{font-weight:600}
-.badge{position:relative;width:clamp(130px,13vw,180px);aspect-ratio:1;margin-top:44px}
-.badge svg{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
-.badge text{font:600 15px "Inter Tight",sans-serif;letter-spacing:.2em;fill:var(--ink)}
-.badge img{position:absolute;left:50%;top:50%;width:48%;transform:translate(-50%,-50%)}
-.bio p{font-size:19px;line-height:1.5;margin:0 0 18px;max-width:600px}
-.tl{list-style:none;margin:28px 0 0;padding:0;border-top:1.5px solid var(--ink)}
-.tl li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
-.tl b{font-weight:700}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 28px}
-.chips span{background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
-</style>
-<section class="pf" id="profil" aria-labelledby="pft">
-<div class="wrap pfg">
-<div>
-<p class="lab">Profil</p>
-<h2 class="split" id="pft">L'œil de la <span class="serif">mode,</span> la rigueur du <span class="serif">produit.</span></h2>
-<div class="badge" aria-hidden="true"><svg id="badge" viewBox="0 0 200 200"><defs><path id="bdp" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#bdp" textLength="500" lengthAdjust="spacing">PRODUCT DESIGNER · UX/UI · MODE · MUSIQUE ·</textPath></text></svg><img src="logo-black.webp" alt="" width="900" height="318" decoding="async"></div>
-</div>
-<div class="bio rv">
-<p>Je conçois des interfaces exigeantes pour l'industrie au quotidien, et je nourris mon regard avec des projets plus créatifs à côté. Les deux font de moi un meilleur designer.</p>
-<p>Hors écran : les magazines de mode (Views, Mosaïque, Vogue), les marques émergentes et beaucoup de musique. Les pochettes d'album sont l'une de mes premières sources d'inspiration.</p>
-<ol class="tl">
-<li><b>2023</b><span>Bootcamp UX/UI, La Passerelle, Paris (4 mois)</span></li>
-<li><b>2024</b><span>Mastère UX/UI, ECV Lille, en alternance chez Altair DSD System</span></li>
-<li><b>2026</b><span>Product designer en CDI chez Altair DSD System</span></li>
-</ol>
-<div class="chips"><span>UI mobile &amp; desktop</span><span>Tests utilisateurs</span><span>Ateliers</span><span>Création visuelle</span></div>
-<button class="pill" data-toast="Le CV arrive bientôt ici.">Télécharger mon CV</button>
-</div>
-</div>
-</section>
-
-<style>
-.ct{position:relative;overflow:hidden;background:#0d0d0d;color:#f2f1ee;padding:clamp(100px,12vw,180px) 0 0}
-.ct .bgph{position:absolute;inset:-6%;background:#222 url(hero-street.webp) center/cover no-repeat;filter:blur(5px) brightness(.4) grayscale(1);will-change:transform}
-.ct .lab{color:#c4c2bc}
-.ct h2{position:relative;margin:16px 0 0;font-size:clamp(56px,10vw,170px);line-height:.88;letter-spacing:-.052em;font-weight:700}
-.ct h2 .serif{font-weight:600}
-.mailb{position:relative;display:block;margin-top:46px;padding-bottom:12px;font-size:clamp(26px,4.4vw,66px);font-weight:300;letter-spacing:-.035em;text-align:left;border-bottom:1.5px solid rgba(255,255,255,.35)}
-.mailb .rl{display:block;height:1.2em;overflow:hidden;line-height:1.2}
-.mailb .rl span{display:block;transition:transform .55s var(--ease)}
-.mailb:hover .rl span,.mailb:focus-visible .rl span{transform:translateY(-100%)}
-.mailb .rl span:last-child{color:var(--aqua)}
-.ct .cta2{position:relative;display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.ct .pill{background:#fff;color:var(--ink)}.ct .pill .ic{background:var(--ink);color:#fff}
-.ct .pill.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
-.ct :focus-visible{outline-color:#fff}
-.fbig{position:relative;display:flex;justify-content:center;height:clamp(110px,20vw,320px);margin-top:clamp(60px,9vw,130px);overflow:hidden}
-.fbig img{width:min(94vw,1300px);height:auto;align-self:flex-start;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
-.fnote{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:18px max(3vw,16px);border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:#c4c2bc}
-</style>
-<section class="ct" id="contact" aria-labelledby="ctt">
-<div class="bgph" id="bgph" aria-hidden="true"></div>
-<svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
-<div class="wrap" style="position:relative">
-<p class="lab">Contact</p>
-<h2 class="split" id="ctt">Un projet, <span class="serif">une idée,</span> on en parle ?</h2>
-<div class="mail-line"><a class="mailb" href="mailto:josewattelle@hotmail.fr">josewattelle@hotmail.fr</a><button type="button" class="pill o sm mail-copy" id="mail" aria-label="Copier l’adresse e-mail">Copier</button></div>
-<div class="cta2"><a class="pill" href="https://www.linkedin.com/in/jos%C3%A9-wattelle-501363164" target="_blank" rel="noopener">LinkedIn</a><button class="pill o" data-toast="Le CV arrive bientôt ici.">Télécharger mon CV</button></div>
-</div>
-<div class="fbig" aria-hidden="true"><img src="logo-chrome.webp" alt="" decoding="async" loading="lazy" width="900" height="318"></div>
-<div class="fnote"><span>© 2026 José Wattelle</span><span>Product designer UX/UI</span><span>Photo de fond : Unsplash</span></div>
+<!-- ======================= PROFIL ======================= -->
+<section class="wrap" id="profil" aria-labelledby="pt" style="padding-top:120px">
+  <p class="eyebrow">Profil</p>
+  <h2 class="sec-title" id="pt">L'œil de la mode, la rigueur du produit.</h2>
+  <div class="profil">
+    <div>
+      <p class="lead">Je conçois des interfaces exigeantes pour l'industrie au quotidien, et je nourris mon regard avec des projets plus créatifs à côté. Les deux font de moi un meilleur designer.</p>
+      <p>Hors écran : les magazines de mode (Views, Mosaïque, Vogue), les marques émergentes et beaucoup de musique. Les pochettes d'album sont l'une de mes premières sources d'inspiration.</p>
+      <ul class="chips skills"><li>UI mobile &amp; desktop</li><li>Tests utilisateurs</li><li>Ateliers</li><li>Création visuelle</li></ul>
+    </div>
+    <ol class="tl">
+      <li><b>2023</b><span>Bootcamp UX/UI, La Passerelle, Paris (4 mois)</span></li>
+      <li><b>2024</b><span>Mastère UX/UI, ECV Lille, en alternance chez Altair DSD System</span></li>
+      <li><b>2026</b><span>Product designer en CDI chez Altair DSD System</span></li>
+    </ol>
+  </div>
 </section>
 </main>
 
-<style>
-.case{display:none}.case.on{display:block}
-.cx{max-width:1360px;margin:0 auto;padding:110px max(3vw,16px) 60px}
-.ctitle{margin:16px 0 0;font-size:clamp(76px,15vw,240px);line-height:.82;letter-spacing:-.062em;font-weight:800}
-.csub{font-size:clamp(28px,3.6vw,52px);line-height:1.05;max-width:960px;margin:22px 0 0}
-.draft{display:inline-flex;align-items:center;gap:8px;margin:20px 0 0;padding:7px 14px;border-radius:999px;background:#fff;font-size:13px;font-weight:600}
-.draft::before{content:"";width:8px;height:8px;border-radius:50%;background:#e09a00}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:44px 0 0;border-top:1px solid var(--line)}
-.facts div{padding:16px 16px 16px 0;border-bottom:1px solid var(--line)}
-.facts dt{font-size:13px;color:var(--mute);margin-bottom:4px}
-.facts dd{margin:0;font-weight:500}
-.cover{position:relative;height:clamp(420px,76vh,820px);margin-top:48px;border-radius:30px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#f7f6f3,#d6d4ce)}
-.cover .px{position:absolute;display:block;border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.18);will-change:transform}
-.cz .f1{left:10%;top:16%;width:24%;rotate:-7deg}.cz .f2{left:38%;top:9%;width:24%}.cz .f3{left:66%;top:18%;width:24%;rotate:7deg}
-.cs{background:#e3e1dc}.cs .f1{left:7%;top:24%;width:40%;rotate:-8deg;border-radius:10px}.cs .f2{left:30%;top:12%;width:40%;border-radius:10px}.cs .f3{left:53%;top:26%;width:40%;rotate:7deg;border-radius:10px}
-.ce{background:#fff}.ce .lgx{left:27%;top:6%;width:46%;box-shadow:none;border-radius:0}.ce .f1{left:15%;top:28%;width:21%;rotate:-9deg;border-radius:14px}.ce .f2{left:39.5%;top:22%;width:21%;border-radius:14px}.ce .f3{left:64%;top:28%;width:21%;rotate:9deg;border-radius:14px}
-.ca{background:#f3f3f6}.ca .lgx{left:31%;top:36%;width:38%;box-shadow:none;border-radius:0}
-.skw{position:absolute;background:#fff;border-radius:16px;box-shadow:0 24px 50px rgba(0,0,0,.1);padding:16px;display:flex;flex-direction:column;gap:9px}
-.skw i{display:block;height:10px;border-radius:6px;background:#e6e6ec}
-.skw i.a{background:var(--aqua);width:40%}.skw i.s{width:60%}.skw i.t{height:28px;background:#ececf1}
-.skw em{font-style:normal;font-size:12px;color:var(--mute);margin-top:auto}
-.sec{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,2.2fr);gap:clamp(24px,4vw,72px);padding:clamp(56px,7vw,110px) 0;border-top:1px solid var(--line)}
-.sec .sl{position:sticky;top:100px;align-self:start;margin:0;font-size:14px;font-weight:600;color:var(--mute)}
-.sec h3{margin:0 0 20px;font-size:clamp(34px,4.4vw,68px);line-height:.96;letter-spacing:-.045em;font-weight:700}
-.sec h3 .serif{font-weight:600}
-.sec p{margin:0 0 16px;max-width:680px;font-size:18px}
-.sec ul{margin:0 0 16px;padding-left:20px;max-width:680px;font-size:18px}
-.quote{font-family:"Syne","Inter Tight",system-ui,sans-serif;font-style:normal;font-weight:500;font-size:clamp(24px,3vw,42px)!important;line-height:1.1;border-left:3px solid var(--aqua);padding-left:22px}
-.n2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:24px;margin:28px 0}
-.n2>div{border-top:1.5px solid var(--ink);padding-top:12px}
-.n2 .odo{font-size:clamp(58px,6.2vw,100px);font-weight:200;letter-spacing:-.055em}
-.n2 .suf{font-size:.45em;font-weight:500;letter-spacing:-.02em;align-self:flex-end;margin:0 0 .12em .06em}
-.n2 p{margin:8px 0 0;font-size:15px;color:var(--mute)}
-.hyp{list-style:none;padding:0!important;margin:24px 0!important;display:grid;gap:10px}
-.hyp li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:14px 18px;border-radius:14px;background:#fff}
-.hyp li em{font-style:normal;font-size:13px;font-weight:700;white-space:nowrap}
-.hyp li.no{background:var(--ink);color:#fff}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px;margin-top:28px}
-.shots figure{margin:0}
-.shots img{width:100%;display:block;border-radius:16px;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.08)}
-.shots.story img{aspect-ratio:9/16;object-fit:cover}
-.shots.sol img{border-radius:10px}
-.shots figcaption{font-size:14px;color:var(--mute);margin-top:10px}
-.shots figcaption b{display:block;color:var(--ink);font-weight:600}
-.sw{display:inline-flex;border-radius:999px;padding:4px;background:#fff;margin:8px 0 20px}
-.sw button{padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;transition:background .3s,color .3s}
-.sw button[aria-pressed=true]{background:var(--ink);color:#fff}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
-.ba .scr{position:relative;aspect-ratio:610/940;max-width:340px;width:100%;justify-self:center}
-.ba .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.12);transition:opacity .6s,filter .6s}
-.ba .scr img.after{opacity:0;filter:blur(10px)}
-.ba.on .scr img.after{opacity:1;filter:none}.ba.on .scr img.before{opacity:0;filter:blur(10px)}
-.prices{list-style:none;margin:28px 0 0;padding:0;border-top:1.5px solid var(--ink);max-width:680px}
-.prices li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
-.prices .serif{font-size:clamp(24px,2.5vw,36px)}
-.prices .odo{font-size:clamp(30px,3vw,44px);font-weight:300;letter-spacing:-.04em}
-.prices small{display:block;font-size:13px;color:var(--mute)}
-.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px;max-width:640px}
-.phd{position:relative;aspect-ratio:9/19;border-radius:24px;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.08);padding:18% 12% 10%;display:flex;flex-direction:column;gap:8px}
-.phd i{display:block;height:9px;border-radius:6px;background:#e7e6e1}.phd i.t{height:40px}.phd i.a{background:var(--aqua);width:50%}.phd i.s{width:70%}
-.phd em{font-style:normal;font-size:12px;color:var(--mute);margin-top:auto;text-align:center}
-.bas{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;margin-top:28px;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.08);--x:50%}
-.bas:focus-within{outline:2.5px solid var(--ink);outline-offset:3px}
-.bas .pa,.bas .pz{position:absolute;inset:0;padding:5% 6%;display:flex;flex-direction:column;gap:10px}
-.bas .pa{background:#f4f4f6}.bas .pa i{display:block;height:10px;border-radius:3px;background:#d9d9e0}.bas .pa i.t{height:16px;width:55%}.bas .pa .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}.bas .pa .grid4 i{height:60px}
-.bas .pz{background:#0f1b3d;color:#fff;clip-path:inset(0 0 0 var(--x));align-items:flex-end;text-align:right;justify-content:center}
-.bas .pz b{font-size:clamp(20px,3vw,40px);line-height:1;letter-spacing:-.03em;max-width:60%}
-.bas .pz i{display:block;width:30%;height:34px;border-radius:999px;background:#ff8a5c}
-.bas .pz i.l{width:46%;height:9px;border-radius:6px;background:rgba(255,255,255,.3)}
-.bas .tg{position:absolute;top:14px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;background:#fff;color:var(--ink);z-index:2}
-.bas .tg.l{left:14px}.bas .tg.r{right:14px}
-.bas .hdl{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.2);z-index:3;pointer-events:none}
-.bas .hdl::after{content:"↔";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.2)}
-.bas input{position:absolute;inset:0;z-index:4;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
-.nextc{margin-top:70px;border-top:1px solid var(--line);padding-top:26px}
-.nextc a{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;text-decoration:none}
-.nextc .nl{font-size:14px;font-weight:600;color:var(--mute);display:block;margin-bottom:10px}
-.nextc .nn{display:block;font-size:clamp(64px,11vw,180px);line-height:.9;letter-spacing:-.055em;font-weight:250;transition:font-weight .7s var(--ease)}
-.nextc a:hover .nn,.nextc a:focus-visible .nn{font-weight:850}
-.nextc .ar{font-size:clamp(40px,5vw,80px);font-weight:200;transition:transform .6s var(--ease)}
-.nextc a:hover .ar{transform:translateX(10px) rotate(-45deg)}
-.prog{position:fixed;left:0;top:0;height:3px;width:var(--p,0%);background:var(--ink);z-index:70}
-@media(max-width:760px){.sec{grid-template-columns:minmax(0,1fr)}.sec .sl{position:static}.ba{grid-template-columns:minmax(0,1fr)}.cover{height:clamp(320px,60vh,560px)}}
-</style>
-<div class="prog" id="prog" aria-hidden="true"></div>
+<!-- ======================= CONTACT ======================= -->
+<section class="contact" id="contact" aria-labelledby="ct">
+  <img class="deco" src="assets/deco-etoile-gonflee.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+  <p class="eyebrow" style="position:relative;z-index:2">Contact</p>
+  <h2 id="ct">Un projet, une idée, on en parle ?</h2>
+  <a class="mail" href="mailto:josewattelle@hotmail.fr">josewattelle@hotmail.fr</a>
+  <div class="acts">
+    <button class="btn" id="copy" type="button">Copier l'adresse</button>
+    <a class="btn" href="https://www.linkedin.com/in/jos%C3%A9-wattelle-501363164" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <span class="btn" aria-disabled="true" style="opacity:.5;cursor:default">CV — bientôt</span>
+  </div>
+  <footer><span>© 2026 José Wattelle · Product designer UX/UI</span><span>Icônes et illustrations d'après Lucide (licence ISC) · Proposition « Kiosque », version de travail</span></footer>
+</section>
 
-<span class="fallback-anchor" id="closyz" aria-hidden="true"></span>
-<article class="case" id="case-closyz" aria-labelledby="c1t">
-<div class="cx">
-<a class="pill o sm" href="#" data-home="projets">← Index</a>
-<p class="lab" style="display:flex;margin-top:36px">Dossier 01 · App mobile · Projet de diplôme</p>
-<h1 class="ctitle split" id="c1t">Closyz.</h1>
-<p class="csub serif rv">L'app de style anti-regret, pour mieux porter ce que l'on possède déjà, et décider avant d'acheter.</p>
-<dl class="facts rv">
-<div><dt>Rôle</dt><dd>Seul, de la recherche aux tests</dd></div>
-<div><dt>Cadre</dt><dd>Mastère UX/UI, ECV Lille</dd></div>
-<div><dt>Durée</dt><dd>6 mois</dd></div>
-<div><dt>Méthodes</dt><dd>Questionnaire, persona, flows, design system, tests + SUS</dd></div>
-</dl>
-<div class="cover cz">
-<img class="px f1" data-sp=".1" src="closyz-look-1.jpg" alt="Écran Closyz : créer une tenue par catégorie" width="610" height="1380" decoding="async" loading="lazy">
-<img class="px f2" data-sp="-.06" src="closyz-scan.jpg" alt="Écran Closyz : entrée de la décision d'achat" width="612" height="1358" decoding="async" loading="lazy">
-<img class="px f3" data-sp=".16" src="closyz-verdict.jpg" alt="Écran Closyz : verdict de compatibilité" width="612" height="1328" decoding="async" loading="lazy">
-</div>
-
-<section class="sec"><p class="sl">Le problème</p><div class="rv">
-<h3>Voir un look ne suffit pas <span class="serif">à savoir le porter.</span></h3>
-<p>On est exposé à des inspirations partout, mais passer d'un look vu sur les réseaux à une tenue faite avec son propre dressing reste difficile. Et une pièce achetée sans s'être projeté finit souvent au fond du placard.</p>
-<p class="quote">Comment aider à mieux porter, mieux associer et mieux décider ?</p>
-</div></section>
-
-<section class="sec"><p class="sl">La recherche</p><div class="rv">
-<h3>Une hypothèse invalidée <span class="serif">a tout changé.</span></h3>
-<p>Après une recherche secondaire, j'ai formulé six hypothèses, puis je les ai confrontées à un questionnaire.</p>
-<div class="n2">
-<div><span class="odo" data-v="221"></span><p>réponses au questionnaire</p></div>
-<div><span class="odo" data-v="91,4" data-s="%"></span><p>ont déjà regretté un achat mode</p></div>
-<div><span class="odo" data-v="73,1" data-s="%"></span><p>regrettent une pièce peu portée</p></div>
-</div>
-<ul class="hyp">
-<li><span>Le regret d'achat est fréquent</span><em>Validée</em></li>
-<li><span>Le dressing est mal exploité</span><em>Validée</em></li>
-<li><span>Le style est important mais perfectible</span><em>Validée</em></li>
-<li class="no"><span>La durabilité est le premier moteur</span><em>Non validée → pas d'app moralisatrice</em></li>
-</ul>
-<p>Les répondantes n'achètent pas massivement : elles regrettent certains achats. Closyz ne fait donc pas la morale. Il aide à réduire le regret et à valoriser l'existant.</p>
-</div></section>
-
-<section class="sec"><p class="sl">Le MVP</p><div class="rv">
-<h3>Prouver une valeur, <span class="serif">pas toute la mode.</span></h3>
-<p>Le persona Clara, 21 ans, budget limité, style clair mais perfectible, m'a servi à prioriser. Le MVP tient en cinq moments : un onboarding léger, l'ajout progressif du dressing, le dressing numérique, la création de tenue et la décision d'achat.</p>
-<p>Le benchmark (Whering, Alta, Fits, Acloset) montrait que le marché sait déjà organiser un dressing. L'espace libre, c'était la décision avant l'achat.</p>
-</div></section>
-
-<section class="sec"><p class="sl">La conception</p><div class="rv">
-<h3>Le verdict conseille, <span class="serif">il ne décide pas.</span></h3>
-<p>Une règle a guidé tout le parcours de décision d'achat : l'app explique son score (style, doublons, looks possibles) et laisse toujours le dernier mot à l'utilisatrice.</p>
-<div class="shots">
-<figure><img src="closyz-look-2.jpg" alt="Écran : résultat d'une tenue composée" loading="lazy" width="610" height="1380" decoding="async"><figcaption><b>Créer une tenue</b>Composer par catégorie</figcaption></figure>
-<figure><img src="closyz-scan.jpg" alt="Écran : photo ou scan d'étiquette" loading="lazy" width="612" height="1358" decoding="async"><figcaption><b>Scanner</b>Vérifier une pièce avant de l'acheter</figcaption></figure>
-<figure><img src="closyz-verdict.jpg" alt="Écran : verdict compatible avec le dressing" loading="lazy" width="612" height="1328" decoding="async"><figcaption><b>Le verdict</b>Expliqué et actionnable</figcaption></figure>
-</div>
-</div></section>
-
-<section class="sec"><p class="sl">Les tests</p><div class="rv">
-<h3>Cinq utilisatrices, <span class="serif">cinq façons de s'habiller.</span></h3>
-<div class="n2">
-<div><span class="odo" data-v="5"></span><p>testeuses aux profils variés</p></div>
-<div><span class="odo" data-v="20"></span><p>parcours observés</p></div>
-<div><span class="odo" data-v="89" data-s="/100"></span><p>score SUS moyen</p></div>
-</div>
-<p>Le panel allait de profils très mode à une personne en uniforme la semaine. Le score SUS est très positif, mais sur cinq personnes il reste une tendance, pas une preuve statistique.</p>
-<p class="quote">Ma plus grande satisfaction : voir l'app comprise et aimée par des femmes qui consomment et s'habillent très différemment.</p>
-</div></section>
-
-<section class="sec"><p class="sl">L'itération</p><div class="rv">
-<h3>Un score de 0 %, <span class="serif">c'est trop dur.</span></h3>
-<p>Une testeuse l'a dit simplement : annoncer « 0 % compatible » paraît punitif. En V2, le verdict nuance, propose une piste et rend la décision à l'utilisatrice.</p>
-<div class="sw" role="group" aria-label="Comparer la V1 et la V2"><button aria-pressed="true" data-ba="0">V1</button><button aria-pressed="false" data-ba="1">V2</button></div>
-<div class="ba" id="ba">
-<div class="scr"><img class="before" src="closyz-score-avant.jpg" alt="V1 : compatibilité du dressing 0 %, aucune pièce compatible" width="610" height="940" decoding="async" loading="lazy"><img class="after" src="closyz-score-apres.jpg" alt="V2 : compatibilité très faible 3 %, avec un conseil nuancé" width="614" height="940" decoding="async" loading="lazy"></div>
-<p id="bat"><b>V1.</b> Un chiffre sec, sans explication : l'utilisatrice se sent jugée.</p>
-</div>
-</div></section>
-
-<section class="sec"><p class="sl">La suite</p><div class="rv">
-<h3>Assumer les limites <span class="serif">pour cadrer la suite.</span></h3>
-<ul><li>Cinq testeuses : très utile en qualitatif, pas généralisable.</li><li>Une reconnaissance par IA à fiabiliser, avec correction manuelle.</li><li>Prochaine étape : une bêta sur plusieurs jours, pour mesurer si l'app évite vraiment des achats regrettés.</li></ul>
-</div></section>
-
-<div class="nextc"><a href="#solante" data-open="solante"><span><span class="nl">Dossier suivant</span><span class="nn">Solante</span></span><span class="ar" aria-hidden="true">→</span></a></div>
-</div>
-</article>
-
-<span class="fallback-anchor" id="solante" aria-hidden="true"></span>
-<article class="case" id="case-solante" aria-labelledby="c2t">
-<div class="cx">
-<a class="pill o sm" href="#" data-home="projets">← Index</a>
-<p class="lab" style="display:flex;margin-top:36px">Dossier 02 · Site vitrine · Projet client</p>
-<h1 class="ctitle split" id="c2t">Solante.</h1>
-<p class="csub serif rv">Le site d'une personal shopper et styliste spécialisée en colorimétrie : présenter son univers et mener jusqu'au rendez-vous.</p>
-<p class="draft">Textes provisoires, à remplacer par ton récit</p>
-<dl class="facts rv">
-<div><dt>Rôle</dt><dd>UX, UI, ateliers et pilotage</dd></div>
-<div><dt>Équipe</dt><dd>En duo avec un développeur</dd></div>
-<div><dt>Durée</dt><dd>4 mois</dd></div>
-<div><dt>Outils</dt><dd>Figma ; IA pour le wording et l'accessibilité</dd></div>
-</dl>
-<div class="cover cs">
-<img class="px f1" data-sp=".08" src="solante-bleu.webp" alt="Logo Solante sur fond bleu" loading="lazy" decoding="async" width="1200" height="968">
-<img class="px f2" data-sp="-.05" src="solante-bordeaux.webp" alt="Logo Solante sur fond bordeaux" loading="lazy" decoding="async" width="1200" height="968">
-<img class="px f3" data-sp=".14" src="solante-olive.webp" alt="Logo Solante sur fond olive" loading="lazy" decoding="async" width="1200" height="968">
-</div>
-
-<section class="sec"><p class="sl">Le contexte</p><div class="rv">
-<h3>Une expertise pointue, <span class="serif">une vitrine à inventer.</span></h3>
-<p>Ma cliente accompagne des femmes et des hommes qui veulent mieux comprendre leurs couleurs, leur silhouette et leur style. Son offre existait déjà, mais elle vivait surtout dans ses échanges et sur les réseaux sociaux.</p>
-<p>L'enjeu : un site qui inspire confiance en quelques secondes, rend chaque accompagnement compréhensible et donne envie de réserver.</p>
-</div></section>
-
-<section class="sec"><p class="sl">Les ateliers</p><div class="rv">
-<h3>Trouver le ton <span class="serif">avant la forme.</span></h3>
-<p>Nous avons commencé par deux ateliers. Le premier, un tri de mots-clés, a posé le ton de la marque : chaleureux, précis, jamais injonctif. Le second a classé ses services pour décider de ce que le site devait montrer en premier.</p>
-<p>Ces deux séances ont servi de boussole pour chaque décision de structure et de wording.</p>
-</div></section>
-
-<section class="sec"><p class="sl">L'univers</p><div class="rv">
-<h3>Un nom, <span class="serif">trois ambiances.</span></h3>
-<p>Le logo « solante. » se décline sur trois couleurs franches : un bleu, un bordeaux et un vert olive. Les supports peuvent varier sans perdre la signature.</p>
-<div class="shots sol">
-<figure><img src="solante-bleu.webp" alt="Logo Solante bordeaux sur fond bleu" loading="lazy" decoding="async" width="1200" height="968"><figcaption><b>Bleu</b></figcaption></figure>
-<figure><img src="solante-bordeaux.webp" alt="Logo Solante rose pâle sur fond bordeaux" loading="lazy" decoding="async" width="1200" height="968"><figcaption><b>Bordeaux</b></figcaption></figure>
-<figure><img src="solante-olive.webp" alt="Logo Solante rose pâle sur fond olive" loading="lazy" decoding="async" width="1200" height="968"><figcaption><b>Olive</b></figcaption></figure>
-</div>
-</div></section>
-
-<section class="sec"><p class="sl">La structure</p><div class="rv">
-<h3>Des services aux forfaits, <span class="serif">puis au rendez-vous.</span></h3>
-<p>Cinq services, quatre forfaits progressifs, des options et une FAQ : le parcours mène sans détour jusqu'à la réservation en ligne.</p>
-<ul class="prices">
-<li><span class="serif">L'essentiel<small>1 séance · colorimétrie et morphologie</small></span><span class="odo" data-v="200" data-s=" €"></span></li>
-<li><span class="serif">L'identité<small>2 séances · avec l'étude de style</small></span><span class="odo" data-v="400" data-s=" €"></span></li>
-<li><span class="serif">La signature<small>3 séances · avec le tri du dressing</small></span><span class="odo" data-v="600" data-s=" €"></span></li>
-<li><span class="serif">La révélation<small>4 séances · avec le shopping privé</small></span><span class="odo" data-v="800" data-s=" €"></span></li>
-</ul>
-</div></section>
-
-<section class="sec"><p class="sl">Design &amp; dev</p><div class="rv">
-<h3>Des maquettes pensées <span class="serif">pour être intégrées.</span></h3>
-<p>Je concevais les maquettes dans Figma, section par section, avec leurs états et leurs versions mobiles. Un ami développeur prenait le relais sur le front et le back.</p>
-<p>Des points réguliers nous ont évité les allers-retours inutiles et m'ont appris à anticiper les contraintes d'intégration dès la maquette.</p>
-</div></section>
-
-<section class="sec"><p class="sl">Ce que j'en retiens</p><div class="rv">
-<h3>Travailler pour une vraie cliente, <span class="serif">c'est apprendre à trancher.</span></h3>
-<p>Entre ses envies, les contraintes techniques et ce que ses visiteuses comprennent vraiment, il a fallu choisir. Ce projet m'a appris à défendre une décision avec des arguments simples.</p>
-<a class="pill" href="https://solanteparis.com/" target="_blank" rel="noopener">Voir le site en ligne</a>
-</div></section>
-
-<div class="nextc"><a href="#egotrip" data-open="egotrip"><span><span class="nl">Dossier suivant</span><span class="nn">Egotrip</span></span><span class="ar" aria-hidden="true">→</span></a></div>
-</div>
-</article>
-
-<span class="fallback-anchor" id="egotrip" aria-hidden="true"></span>
-<article class="case" id="case-egotrip" aria-labelledby="c3t">
-<div class="cx">
-<a class="pill o sm" href="#" data-home="projets">← Index</a>
-<p class="lab" style="display:flex;margin-top:36px">Dossier 03 · Direction artistique · Événementiel</p>
-<h1 class="ctitle split" id="c3t">Egotrip.</h1>
-<p class="csub serif rv">Des stories Instagram pour annoncer « Saturday with Egotrip », l'événement d'un collectif lillois.</p>
-<p class="draft">Textes provisoires, à remplacer par ton récit</p>
-<dl class="facts rv">
-<div><dt>Client</dt><dd>Egotrip Studio, collectif à Lille</dd></div>
-<div><dt>Rôle</dt><dd>Création des visuels</dd></div>
-<div><dt>Format</dt><dd>Stories Instagram, 9:16</dd></div>
-<div><dt>Livrable</dt><dd>Trois propositions</dd></div>
-</dl>
-<div class="cover ce">
-<img class="px lgx" data-sp=".04" src="egotrip-logo.webp" alt="Logo Egotrip Studio" loading="lazy" decoding="async" width="1280" height="400">
-<img class="px f1" data-sp=".12" src="egotrip-1.webp" alt="Story 1 : effet écran et glitch" loading="lazy" decoding="async" width="720" height="1280">
-<img class="px f2" data-sp="-.04" src="egotrip-2.webp" alt="Story 2 : flou de mouvement" loading="lazy" decoding="async" width="720" height="1280">
-<img class="px f3" data-sp=".18" src="egotrip-3.webp" alt="Story 3 : pixel et jaune" loading="lazy" decoding="async" width="720" height="1280">
-</div>
-
-<section class="sec"><p class="sl">Le collectif</p><div class="rv">
-<h3>Né dans la rue, <span class="serif">tourné vers l'image.</span></h3>
-<p>Egotrip Studio organise des rendez-vous qui mêlent musique, image et mode. Sa devise, « Started from the street », donne le ton : brut, nocturne, sans filtre.</p>
-</div></section>
-
-<section class="sec"><p class="sl">Le brief</p><div class="rv">
-<h3>Un samedi, <span class="serif">une projection.</span></h3>
-<p>Annoncer un après-midi au 39 rue d'Arras, à Lille, avec une projection en point d'orgue. Le format impose sa règle : une story se lit en deux secondes, le pouce déjà prêt à passer à la suivante.</p>
-<div class="n2">
-<div><span class="odo" data-v="3"></span><p>propositions graphiques</p></div>
-<div><span class="odo" data-v="6" data-s=" h"></span><p>d'événement, de 15 h à 21 h</p></div>
-<div><span class="odo" data-v="18" data-s=" h"></span><p>l'heure de la projection</p></div>
-</div>
-</div></section>
-
-<section class="sec"><p class="sl">Les directions</p><div class="rv">
-<h3>Même message, <span class="serif">trois ambiances.</span></h3>
-<p>Le contenu reste identique d'une proposition à l'autre : seule l'atmosphère change.</p>
-<div class="shots story">
-<figure><img src="egotrip-1.webp" alt="Proposition 1 : effet écran et glitch couleur" loading="lazy" decoding="async" width="720" height="1280"><figcaption><b>Glitch écran</b>L'énergie d'un écran saturé, comme une vieille VHS.</figcaption></figure>
-<figure><img src="egotrip-2.webp" alt="Proposition 2 : flou de mouvement en noir et blanc" loading="lazy" decoding="async" width="720" height="1280"><figcaption><b>Flou de mouvement</b>La vitesse de la rue, une silhouette qui passe.</figcaption></figure>
-<figure><img src="egotrip-3.webp" alt="Proposition 3 : silhouette pixelisée et titres jaunes" loading="lazy" decoding="async" width="720" height="1280"><figcaption><b>Pixel et jaune</b>Un mystère à révéler, comme la projection.</figcaption></figure>
-</div>
-</div></section>
-
-<section class="sec"><p class="sl">La hiérarchie</p><div class="rv">
-<h3>L'heure devient <span class="serif">le titre.</span></h3>
-<p>Dans les trois pistes, l'ordre de lecture ne bouge pas : le nom du collectif, l'événement, l'heure de la projection, puis la date et le lieu. L'information la plus utile est aussi la plus grande.</p>
-</div></section>
-
-<section class="sec"><p class="sl">Ce que j'en retiens</p><div class="rv">
-<h3>Proposer plusieurs pistes, <span class="serif">c'est ouvrir la discussion.</span></h3>
-<p>Trois directions bien distinctes ont permis au collectif de réagir vite et de dire ce qui lui ressemblait. Une méthode que je réutilise dès qu'un brief laisse de la place à l'interprétation.</p>
-</div></section>
-
-<div class="nextc"><a href="#altair" data-open="altair"><span><span class="nl">Dossier suivant</span><span class="nn">Altaïr</span></span><span class="ar" aria-hidden="true">→</span></a></div>
-</div>
-</article>
-
-<span class="fallback-anchor" id="altair" aria-hidden="true"></span>
-<article class="case" id="case-altair" aria-labelledby="c4t">
-<div class="cx">
-<a class="pill o sm" href="#" data-home="projets">← Index</a>
-<p class="lab" style="display:flex;margin-top:36px">Dossier 04 · Product design B2B · GMAO</p>
-<h1 class="ctitle split" id="c4t">Altaïr.</h1>
-<p class="csub serif rv">Un logiciel de maintenance industrielle, utilisé au bureau comme sur le terrain. Trois chantiers, trois échelles.</p>
-<p class="draft">Textes provisoires, à remplacer par ton récit</p>
-<dl class="facts rv">
-<div><dt>Rôle</dt><dd>Product designer UX/UI</dd></div>
-<div><dt>Cadre</dt><dd>Alternance puis CDI, Altair DSD System</dd></div>
-<div><dt>Depuis</dt><dd>2024</dd></div>
-<div><dt>Terrains</dt><dd>Web, mobile, site marketing</dd></div>
-</dl>
-<div class="cover ca">
-<img class="px lgx" data-sp=".03" src="altair-logo.png" alt="Logo Altaïr" loading="lazy" decoding="async" width="564" height="272">
-<div class="skw px" data-sp=".14" style="left:6%;top:12%;width:24%;height:40%;rotate:-5deg" aria-hidden="true"><i class="a"></i><i></i><i class="s"></i><i class="t"></i><i></i><i class="s"></i><em>Écran à venir</em></div>
-<div class="skw px" data-sp="-.06" style="left:70%;top:10%;width:23%;height:46%;rotate:6deg" aria-hidden="true"><i class="t"></i><i></i><i class="s"></i><i class="a"></i><i></i><em>Écran à venir</em></div>
-<div class="skw px" data-sp=".2" style="left:40%;top:68%;width:22%;height:40%;rotate:2deg" aria-hidden="true"><i class="a"></i><i class="s"></i><i></i><i class="t"></i><em>Écran à venir</em></div>
-</div>
-
-<section class="sec"><p class="sl">Altair Web</p><div class="rv">
-<h3>Des écrans denses, <span class="serif">des experts pressés.</span></h3>
-<p>Sur le web, les équipes de maintenance passent leurs journées dans des tableaux et des formulaires. Mon rôle : clarifier sans bousculer leurs habitudes, en travaillant la hiérarchie, les états et la cohérence des composants.</p>
-<div class="phones" style="grid-template-columns:minmax(0,1fr);max-width:680px"><div class="phd" style="aspect-ratio:16/9;padding:5% 6%"><i class="a"></i><i class="t"></i><i></i><i class="s"></i><i></i><em>Capture Altair Web à venir</em></div></div>
-</div></section>
-
-<section class="sec"><p class="sl">Mobilité</p><div class="rv">
-<h3>Concevoir pour des techniciens <span class="serif">debout, parfois gantés.</span></h3>
-<p>Sur le terrain, l'app accompagne toute la journée : le planning des interventions, en vue calendrier ou en liste, sur téléphone comme sur tablette ; le bon de travail, avec le diagnostic symptômes, causes et remèdes et les pictogrammes de risques et de précautions ; le pointage du temps passé.</p>
-<div class="phones">
-<div class="phd"><i class="a"></i><i class="t"></i><i></i><i class="s"></i><i></i><em>Planning</em></div>
-<div class="phd"><i class="t"></i><i></i><i class="s"></i><i class="a"></i><i></i><em>Bon de travail</em></div>
-<div class="phd"><i class="s"></i><i class="t"></i><i class="a"></i><i></i><em>Pointage</em></div>
-</div>
-</div></section>
-
-<section class="sec"><p class="sl">Landing page</p><div class="rv">
-<h3>Avant, après : <span class="serif">donner envie dès la première ligne.</span></h3>
-<p>La page d'accueil du produit devait parler aux décideurs autant qu'aux équipes terrain. La refonte resserre le message, clarifie les bénéfices et met l'action principale en évidence.</p>
-<div class="bas"><div class="pa"><i class="t"></i><i></i><i></i><i style="width:70%"></i><div class="grid4"><i></i><i></i><i></i><i></i></div></div><div class="pz"><b>Une maintenance qui tient la route.</b><i class="l"></i><i class="l" style="width:34%"></i><i></i></div><span class="tg l">Avant</span><span class="tg r">Après</span><span class="hdl" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="Comparer la version avant et la version après de la landing page"></div>
-<p style="margin-top:12px;font-size:14px;color:var(--mute)">Maquette indicative : les vraies captures arrivent bientôt. Fais glisser pour comparer.</p>
-</div></section>
-
-<section class="sec"><p class="sl">Avec les clients</p><div class="rv">
-<h3>Des décisions <span class="serif">confrontées au terrain.</span></h3>
-<p>Entretiens exploratoires, tests de prototypes avec un groupe de clients pilotes, et un repository UX pour capitaliser chaque apprentissage : chaque fonctionnalité est confrontée à de vrais utilisateurs avant d'être figée.</p>
-</div></section>
-
-<section class="sec"><p class="sl">Ce que j'en retiens</p><div class="rv">
-<h3>Le B2B n'est pas l'ennemi <span class="serif">du beau.</span></h3>
-<p>Un outil métier peut être rigoureux et agréable à la fois. C'est ce que j'essaie de prouver, écran après écran.</p>
-</div></section>
-
-<div class="nextc"><a href="#closyz" data-open="closyz"><span><span class="nl">Dossier suivant</span><span class="nn">Closyz</span></span><span class="ar" aria-hidden="true">→</span></a></div>
-</div>
-</article>
-
-<style>
-.wipe{position:fixed;inset:0;z-index:350;background:#0d0d0d;display:grid;place-items:center;transform:translateY(100%);pointer-events:none}
-.wipe img{width:clamp(120px,14vw,190px)}
-.wipe.go{animation:wp 1s cubic-bezier(.76,0,.24,1)}
-@keyframes wp{0%{transform:translateY(100%)}42%,58%{transform:translateY(0)}100%{transform:translateY(-100%)}}
-.toast{position:fixed;left:50%;bottom:28px;z-index:360;transform:translate(-50%,20px);padding:12px 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.wip{position:fixed;right:max(2vw,10px);bottom:12px;z-index:55;display:flex;align-items:center;gap:8px;margin:0;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:12px;font-weight:600;color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.08)}
-@media(max-width:720px){.wip{display:none}}
-.wip::before{content:"";width:7px;height:7px;border-radius:50%;background:#e09a00}
-.cur{position:fixed;left:0;top:0;z-index:380;display:none;align-items:center;justify-content:center;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;color:#fff;font-size:13px;font-weight:600;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .3s}
-.cur span{opacity:0;transition:opacity .2s}
-.cur.lk{width:40px;height:40px;margin:-20px 0 0 -20px}
-.cur.on{width:88px;height:88px;margin:-44px 0 0 -44px;background:var(--ink);mix-blend-mode:normal}
-.cur.on span{opacity:1}
-@media(pointer:fine){.cur{display:flex}}
-</style>
-<div class="wipe" id="wipe" aria-hidden="true"><img src="logo-chrome.webp" alt="" width="900" height="318" decoding="async"></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div id="pv" aria-hidden="true"><img id="pvA" alt="" width="271" height="213" decoding="async"><img id="pvB" alt="" style="opacity:0" width="271" height="213" decoding="async"></div>
-<p class="wip">Version de travail · certains textes sont provisoires</p>
-<button class="pill sm motion-control" id="motion-control" type="button" aria-pressed="false" aria-label="Pause des animations"><span class="motion-label">Pause des animations</span><svg class="motion-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path class="motion-pause" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="motion-play" d="M9 5l11 7-11 7z"/></svg></button>
-<div class="cur" id="cur" aria-hidden="true"><span id="curl"></span></div>
-
-<style>
-/* Technical polish: progressive enhancement, keyboard navigation and reduced motion. */
-.skip-link{position:fixed;top:12px;left:16px;z-index:410;padding:12px 20px;border-radius:999px;background:var(--ink);color:#fff;transform:translateY(-200%)}
-.skip-link:focus{transform:none}
-.skip-link:focus-visible{outline:2px solid #fff;box-shadow:0 0 0 4px var(--ink)}
-.split:focus .w>span{transform:none}
-body:not(.enhanced) .cur,body:not(.enhanced) .hint,body:not(.enhanced) .rb,body:not(.enhanced) .prog,body:not(.enhanced) .c3d,body:not(.enhanced) .rt,body:not(.enhanced) #pv{display:none}
-body:not(.enhanced) .case{display:block}
-html:not(.js) #home{display:block!important}
-html:not(.js) .case{display:block!important}
-html:not(.js) .rv,html:not(.js) .ht .l,html:not(.js) .hlow,html:not(.js) .w>span,html:not(.js) .hx{opacity:1!important;transform:none!important;filter:none!important;visibility:visible!important;transition:none!important}
-body:not(.enhanced) .rv,body:not(.enhanced) .ht .l,body:not(.enhanced) .hlow{opacity:1;transform:none;filter:none}
-body:not(.enhanced) .w>span{transform:none}
-body:not(.enhanced) .scene{height:auto}
-body:not(.enhanced) .scene .st{position:relative;height:auto;min-height:0;padding:100px 0 24px}
-body:not(.enhanced) .hx{position:relative;padding:16px;gap:40px}
-body:not(.enhanced) .stk{position:relative;top:auto}
-body:not(.enhanced) .odo:empty::before{content:attr(data-v) attr(data-s)}
-.enhanced .fallback-anchor{display:none}
-.fallback-anchor{display:block;scroll-margin-top:90px}
-.nav.hide:focus-within{transform:none}
-.nav.dk :focus-visible{outline-color:#fff}
-.rv:focus-within{opacity:1;transform:none;filter:none}
-.cd:focus-visible{opacity:1!important;filter:none!important;outline:3px solid var(--ink);outline-offset:4px}
-.rb:not(.live){visibility:hidden}
-/* Motion control: pause only repeating animations, not the scroll assembly. */
-.motion-control{display:none;position:fixed;left:max(2vw,10px);bottom:12px;z-index:61;box-shadow:0 6px 18px #0002;height:38px;padding:0 14px;font-size:12px}
-html.js body.enhanced .motion-control{display:inline-flex}
-html.motion-paused .bb,html.motion-paused .hint i,html.motion-paused .ld img{animation-play-state:paused!important}
-html:not(.js) .mail-copy,body:not(.enhanced) .mail-copy{display:none}
-.mail-line{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-top:46px}
-.mail-line .mailb{margin-top:0;text-decoration:none;overflow-wrap:anywhere;max-width:100%}
-.mail-line .mail-copy{flex-shrink:0;height:38px;padding:0 16px;margin-bottom:8px}
-.motion-icon{display:none;flex:none}
-.motion-icon .motion-play{display:none}
-.motion-control[aria-pressed="true"] .motion-play{display:block}
-.motion-control[aria-pressed="true"] .motion-pause{display:none}
-@media(max-width:720px){
-  .motion-control{left:auto;right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:44px;height:44px;padding:0;gap:0;justify-content:center;border-radius:50%;border:1px solid rgba(255,255,255,.35)}
-  .motion-control .motion-label{display:none}
-  .motion-control .motion-icon{display:block}
-  /* Keep the sticky hero actions clear of the fixed pause target. */
-  .enhanced .scene .hx{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
-  .enhanced .scene .rb{bottom:calc(68px + env(safe-area-inset-bottom))}
-  .mail-line{gap:8px}
-}
-/* V1.2: stable mobile viewport; keep the original scene and scroll ratio. */
-@supports (height:100svh){
-  @media(max-width:720px) and (prefers-reduced-motion:no-preference){
-    .enhanced .scene{height:430svh}
-    .enhanced .scene .st{height:100svh}
-  }
-}
-@media(max-width:719px){.cd:nth-of-type(n+11){display:none}}
-@media (prefers-reduced-motion:reduce){
-  .scene{height:auto}.scene .st{position:relative;height:auto;min-height:0;padding:100px 0 24px}
-  .scene .c3d,.scene .rt,.scene .rb,.scene .hint,.cur,#pv{display:none!important}
-  .scene .hx{position:relative;padding:16px;gap:40px;opacity:1!important;transform:none!important;filter:none!important;visibility:visible!important}
-  .stk{position:relative;top:auto;transform:none!important;filter:none!important}
-  .rv,.ht .l,.hlow{opacity:1!important;transform:none!important;filter:none!important}.w>span{transform:none!important}
-  .nav.hide{transform:none}
-}
-</style>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script>
-{
-if(document.documentElement.classList.contains('js')){
-// Motion preference is read at startup; CSS also follows live OS changes.
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const FINE=matchMedia('(pointer:fine)').matches;
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const home=$('#home');
-const cases={closyz:$('#case-closyz'),solante:$('#case-solante'),egotrip:$('#case-egotrip'),altair:$('#case-altair')};
-let paused=false;
-try{paused=sessionStorage.getItem('jw-motion-paused')==='1'}catch(_){}
-let motionTime=performance.now(), motionLast=motionTime;
-let rotAnimations=[];
-const motionButton=$('#motion-control');
-function setPaused(value){
-  paused=value;document.documentElement.classList.toggle('motion-paused',paused);
-  motionButton.setAttribute('aria-pressed',String(paused));
-  motionButton.querySelector('.motion-label').textContent=paused?'Relancer':'Pause des animations';
-  rotAnimations.forEach(a=>{try{paused?a.pause():a.play()}catch(_){}});
-  try{sessionStorage.setItem('jw-motion-paused',paused?'1':'0')}catch(_){}
-  invalidate();
-}
-// Initial state is applied after setup, once the animation variables exist.
-motionButton.addEventListener('click',()=>setPaused(!paused));
-const names={closyz:'Closyz',solante:'Solante',egotrip:'Egotrip',altair:'Altaïr'};
-
-$$('.pill:not(.motion-control)').forEach(el=>{
-  const t=el.textContent.trim(),o=el.classList.contains('o');
-  el.innerHTML=`<span class="rl"><span>${t}</span><span aria-hidden="true">${t}</span></span>`+(o?'':'<span class="ic" aria-hidden="true">→</span>');
-});
-
-function split(el){
-  let i=0;
-  const word=node=>{const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.style.setProperty('--i',i++);s.appendChild(node);w.appendChild(s);return w};
-  const out=document.createDocumentFragment();
-  [...el.childNodes].forEach(n=>{
-    if(n.nodeType===3){
-      n.textContent.split(/(\s+)/).forEach(tok=>{
-        if(!tok)return;
-        if(/^\s+$/.test(tok)){out.appendChild(document.createTextNode(' '));return}
-        out.appendChild(word(document.createTextNode(tok)));
-      });
-    }else if(n.nodeName==='BR'){out.appendChild(n.cloneNode())}
-    else{
-      const cls=n.className||'';
-      n.textContent.split(/(\s+)/).forEach(tok=>{
-        if(!tok)return;
-        if(/^\s+$/.test(tok)){out.appendChild(document.createTextNode(' '));return}
-        const sp=document.createElement('span');sp.className=cls;sp.textContent=tok;out.appendChild(word(sp));
-      });
-    }
-  });
-  el.textContent='';el.appendChild(out);
-}
-$$('.split').forEach(split);
-
-function buildOdo(el){
-  const v=el.dataset.v,s=el.dataset.s||'';
-  el.setAttribute('role','img');el.setAttribute('aria-label',v+s);
-  el.innerHTML=[...v].map(ch=>/\d/.test(ch)?`<span class="dg" aria-hidden="true"><span class="col">${'0123456789'.split('').map(d=>`<span>${d}</span>`).join('')}</span></span>`:`<span aria-hidden="true">${ch}</span>`).join('')+(s?`<span class="suf" aria-hidden="true">${s}</span>`:'');
-}
-function runOdo(el){
-  if(el.dataset.done)return;el.dataset.done='1';
-  const ds=el.dataset.v.replace(/\D/g,'');
-  el.querySelectorAll('.col').forEach((c,i)=>{c.style.transitionDelay=(i*110)+'ms';c.style.transform=`translateY(-${+ds[i]*10}%)`});
-}
-$$('.odo').forEach(buildOdo);
-
-const toast=$('#toast');let tt;
-function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200)}
-
-let lenis=null;
-try{if(!RM&&window.Lenis)lenis=new Lenis({duration:1.1,smoothWheel:true})}catch(err){lenis=null}
-document.addEventListener('jw-fallback',()=>{if(lenis){lenis.destroy();lenis=null}},{once:true});
-
-function toTop(){if(lenis)lenis.scrollTo(0,{immediate:true});else window.scrollTo(0,0)}
-function scrollToId(id,instant){const el=$('#'+id);if(!el)return;if(lenis)lenis.scrollTo(el,{immediate:!!instant});else el.scrollIntoView({behavior:(RM||instant)?'auto':'smooth'})}
-const wipe=$('#wipe'),prog=$('#prog');
-// Navigation: handle both case fragments and ordinary section fragments.
-let transitionTimer;
-function transition(fn){
-  clearTimeout(transitionTimer);
-  if(RM){fn();return}
-  wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go');
-  transitionTimer=setTimeout(fn,470);
-}
-const sectionIds=new Set(['scene','projets','methode','chiffres','profil','contact']);
-const isCase=id=>Object.hasOwn(cases,id);
-let activeCase=null;
-const homeTitle=document.title;
-let homeScroll=null;
-try{const saved=sessionStorage.getItem('jw-home-scroll');if(saved!==null&&Number.isFinite(+saved))homeScroll=+saved}catch(_){}
-if('scrollRestoration' in history)history.scrollRestoration='manual';
+(()=>{
+const ISSUES=[{"id":"closyz","no":"01","title":"Closyz","kick":"App mobile","sub":"Projet de diplôme, 6 mois en solo, de la recherche aux tests"},{"id":"solante","no":"02","title":"Solante","kick":"Site vitrine","sub":"Personal shopper colorimétrie, 4 mois en duo avec un développeur"},{"id":"egotrip","no":"03","title":"Egotrip","kick":"Direction visuelle","sub":"Stories Instagram pour l'événement d'un collectif lillois"},{"id":"altair","no":"04","title":"Altaïr","kick":"GMAO · Web & mobile","sub":"Product design B2B pour un logiciel de maintenance industrielle"},{"id":"a-paraitre","no":"05","title":"À paraître","kick":"Prochain numéro","sub":"Le prochain projet arrive bientôt"}];
+const root=document.documentElement,$=id=>document.getElementById(id);
+if(!root.classList.contains('js'))return;
+const stage=$('stage'),ring=$('ring'),grid=$('grid'),pause=$('pause'),prev=$('prev'),next=$('next'),flip=$('flip'),read=$('read'),copy=$('copy'),panel=read.closest('.panel'),ctrl=pause.closest('.ctrl');
+const mags=[...ring.children],minis=[...grid.querySelectorAll('.mini')],articles=ISSUES.map(it=>$(it.id)),N=ISSUES.length,STEP=360/N,baseTitle=document.title;
+const mq=matchMedia('(prefers-reduced-motion: reduce)');let reduce=mq.matches,paused=false,hover=false,focusInside=false,visible=false,ctrlVisible=false,drag=null,suppressClick=false,angle=0,target=null,current=-1,active=0,R=380,raf=0,last=0,failed=false,homeScroll=0,openFromHome=false;
+const getStored=(key)=>{try{return sessionStorage.getItem(key)}catch(_){return null}};
+const store=(key,v)=>{try{sessionStorage.setItem(key,v)}catch(_){}};
+paused=getStored('jw-motion-paused')==='1';
+const effectivePaused=()=>paused||reduce;
+function syncPause(){root.classList.toggle('motion-paused',effectivePaused());pause.setAttribute('aria-pressed',String(effectivePaused()));pause.querySelector('.pause-text').textContent=effectivePaused()?'▶ Lecture':'❚❚ Pause';pause.setAttribute('aria-label',effectivePaused()?'Relancer les animations':'Pause des animations');pause.disabled=reduce;if(effectivePaused()&&target!==null){angle=target;target=null;update()}schedule()}
+const frontIndex=()=>Math.round((((-angle%360)+360)%360)/STEP)%N;
+function update(){ring.style.transform=`translateZ(${-R}px) rotateX(-6deg) rotateY(${angle}deg)`;const f=frontIndex();if(f!==current){current=f;mags.forEach((m,i)=>{m.classList.toggle('is-front',i===f);m.tabIndex=i===f?0:-1;if(i!==f){m.classList.remove('open');m.setAttribute('aria-pressed','false');m.removeAttribute('aria-describedby')}});minis.forEach((m,i)=>{if(i===f)m.setAttribute('aria-current','true');else m.removeAttribute('aria-current')});const it=ISSUES[f];$('pNo').textContent=it.no;$('pTag').textContent=it.kick;$('pTtl').textContent=it.title;$('pSub').textContent=it.sub;read.href='#'+it.id;flip.setAttribute('aria-pressed',String(mags[f].classList.contains('open')))}}
+function place(){R=parseFloat(getComputedStyle(root).getPropertyValue('--R'))||380;mags.forEach((m,i)=>m.style.transform=`rotateY(${i*STEP}deg) translateZ(${R}px)`);update()}
+function rotating(){return visible&&!document.hidden&&!effectivePaused()&&!hover&&!focusInside&&!mags.some(m=>m.classList.contains('open'))}
+function schedule(){if(!failed&&!raf&&!document.hidden&&(target!==null||rotating()))raf=requestAnimationFrame(loop)}
+function loop(t){raf=0;if(failed||document.hidden){last=0;return}const dt=last?Math.min(50,t-last):16.67;last=t;if(!drag){if(target!==null){angle+=(target-angle)*(1-Math.pow(.91,dt/16.67));if(Math.abs(target-angle)<.05){angle=target;target=null}update()}else if(rotating()){if(panel.getAttribute('aria-live')!=='off')panel.setAttribute('aria-live','off');angle-=.12*dt/16.67;update()}}if(target===null&&!rotating())last=0;schedule()}
+function goTo(i,instant=false){panel.setAttribute('aria-live','polite');const want=-i*STEP,d=((want-angle)%360+540)%360-180;if(instant||effectivePaused()||!visible){angle+=d;target=null;update()}else{target=angle+d;schedule()}}
+function turn(i){const m=mags[i];const opened=m.classList.toggle('open');m.setAttribute('aria-pressed',String(opened));if(opened)m.setAttribute('aria-describedby','toc-'+ISSUES[i].id);else m.removeAttribute('aria-describedby');flip.setAttribute('aria-pressed',String(opened));schedule()}
+function keyboardStep(i){goTo(i,true);mags[i].focus({preventScroll:true})}
+function selectArticle(i){active=i;articles.forEach((a,j)=>a.classList.toggle('is-active',i===j));document.title=location.hash==='#'+ISSUES[i].id?`${ISSUES[i].title} — José Wattelle`:baseTitle;goTo(i,true)}
+const hashIndex=()=>ISSUES.findIndex(it=>'#'+it.id===location.hash);
+function scrollArticle(i,instant=false,focus=true){const el=articles[i];el.scrollIntoView({behavior:instant||effectivePaused()?'instant':'smooth',block:'start'});if(focus)el.focus({preventScroll:true})}
+function remember(){const y=window.scrollY;homeScroll=y;store('jw-kiosque-scroll',String(y));history.replaceState({...history.state,kiosqueScroll:y},'',location.href)}
+function openIssue(i){if(failed)return;if(hashIndex()<0){remember();openFromHome=true}if(location.hash!=='#'+ISSUES[i].id){history.pushState({kiosqueIssue:i},'','#'+ISSUES[i].id)}selectArticle(i);scrollArticle(i)}
 let lastRoute=location.href;
-function rememberHome(){
-  homeScroll=scrollY;
-  try{sessionStorage.setItem('jw-home-scroll',String(homeScroll))}catch(_){}
-  history.replaceState({...history.state,homeScroll},'',location.href);
-}
-function focusTarget(el){
-  if(!el)return;el.setAttribute('tabindex','-1');el.focus({preventScroll:true});
-}
-function scrollToY(y){
-  if(lenis){lenis.resize();lenis.scrollTo(y,{immediate:true,force:true})}else window.scrollTo(0,y);
-}
-function show(id){
-  const c=isCase(id)?cases[id]:null;
-  activeCase=c?id:null;
-  document.title=c?`${names[id]} — José Wattelle`:homeTitle;
-  home.style.display=c?'none':'';
-  Object.values(cases).forEach(x=>{
-    x.classList.toggle('on',x===c);
-    if(x===c)x.setAttribute('role','main');else x.removeAttribute('role');
-  });
-  prog.style.display=c?'':'none';
-  $('#nav').classList.remove('hide');
-  observe();if(lenis)lenis.resize();
-}
-function route(moveFocus=false,instant=true,restore=false){
-  lastRoute=location.href;
-  const h=location.hash.slice(1),previous=activeCase;
-  if(isCase(h)){
-    if(!previous&&document.body.classList.contains('enhanced')&&homeScroll===null)rememberHome();
-    show(h);scrollToY(0);
-    if(moveFocus)focusTarget(cases[h].querySelector('h1'));
-    return;
-  }
-  if(previous||!document.body.classList.contains('enhanced'))show(null);
-  const saved=history.state?.homeScroll;
-  const y=Number.isFinite(saved)?saved:homeScroll;
-  if(previous&&restore&&Number.isFinite(y)){
-    scrollToY(y);
-    if(moveFocus)focusTarget(document.getElementById('projets').querySelector('h2'));
-  }else if(sectionIds.has(h)){
-    scrollToId(h,instant);
-    if(moveFocus)focusTarget(document.getElementById(h).querySelector('h1,h2')||document.getElementById(h));
-  }else if(!h){
-    if(instant||RM)scrollToY(0);else if(lenis)lenis.scrollTo(0);else window.scrollTo({top:0,behavior:'smooth'});
-    if(moveFocus)focusTarget(home.querySelector('h1'));
-  }
-}
-function navigate(id){
-  const returning=!!activeCase&&!isCase(id)&&(id==='projets'||id==='top');
-  if(!activeCase&&isCase(id))rememberHome();
-  const hash=id&&id!=='top'?'#'+id:'';
-  if(location.hash!==hash)history.pushState(returning?{homeScroll}:null,'',hash||location.href.split('#')[0]);
-  route(true,!!activeCase,returning);
-}
-function openCase(id){if(isCase(id))transition(()=>navigate(id))}
-function goHome(target){if(activeCase)transition(()=>navigate(target));else navigate(target)}
-function historyRoute(){if(!document.documentElement.classList.contains('js')||location.href===lastRoute)return;clearTimeout(transitionTimer);route(true,true,!!activeCase)}
-addEventListener('popstate',historyRoute);
-addEventListener('hashchange',historyRoute);
-// Do not intercept modified clicks: opening case links in new tabs still works.
-document.addEventListener('click',e=>{
-  if(!document.documentElement.classList.contains('js')||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-  if(e.target.closest('[data-skip]')){
-    e.preventDefault();
-    const heading=(activeCase?cases[activeCase]:home).querySelector('h1');
-    toTop();focusTarget(heading);return;
-  }
-  const o=e.target.closest('[data-open]');
-  if(o){e.preventDefault();openCase(o.dataset.open);return}
-  const h=e.target.closest('[data-home]');
-  if(h){e.preventDefault();goHome(h.dataset.home);return}
-  const g=e.target.closest('[data-go]');
-  if(g){e.preventDefault();goHome(g.dataset.go);return}
-  const tb=e.target.closest('[data-toast]');
-  if(tb)say(tb.dataset.toast);
-});
+function route(){if(failed||lastRoute===location.href)return;lastRoute=location.href;const i=hashIndex();if(i>=0){selectArticle(i);scrollArticle(i,true)}else{document.title=baseTitle;const y=history.state?.kiosqueScroll;if(Number.isFinite(y)){window.scrollTo({top:y,behavior:'instant'});grid.querySelector(`[data-i="${active}"]`)?.focus({preventScroll:true})}else if(location.hash){document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'})}else if(openFromHome){window.scrollTo({top:homeScroll,behavior:'instant'})}}}
+if('scrollRestoration'in history)history.scrollRestoration='manual';
+addEventListener('popstate',route);addEventListener('hashchange',route);
+function safeClick(e){return !failed&&!e.defaultPrevented&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey}
+document.addEventListener('click',e=>{if(!safeClick(e))return;const a=e.target.closest('a[href^="#"]');if(!a)return;const i=ISSUES.findIndex(it=>a.getAttribute('href')==='#'+it.id);if(i>=0){e.preventDefault();openIssue(i);lastRoute=location.href}else if(hashIndex()>=0){e.preventDefault();history.pushState({},'',a.getAttribute('href'));lastRoute=location.href;document.title=baseTitle;document.getElementById(a.hash.slice(1))?.scrollIntoView({behavior:effectivePaused()?'instant':'smooth'})}});
+mags.forEach((m,i)=>m.addEventListener('click',()=>{if(failed||suppressClick)return;if(i===current&&target===null)turn(i);else goTo(i)}));
+prev.addEventListener('click',()=>goTo((current-1+N)%N));next.addEventListener('click',()=>goTo((current+1)%N));flip.addEventListener('click',()=>turn(current));pause.addEventListener('click',()=>{paused=!paused;if(!paused)focusInside=false;store('jw-motion-paused',paused?'1':'0');syncPause()});
+function onPreference(){reduce=mq.matches;syncPause()};mq.addEventListener?.('change',onPreference);
+stage.addEventListener('pointerenter',()=>{hover=true});stage.addEventListener('pointerleave',()=>{hover=false;schedule()});
+stage.addEventListener('pointerdown',e=>{if(reduce||!e.isPrimary||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,a:angle,moved:false};target=null});
+stage.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>4&&!drag.moved){drag.moved=true;stage.classList.add('drag');stage.setPointerCapture?.(e.pointerId)}if(drag.moved){angle=drag.a+dx*.35;update()}});
+function finishDrag(e,cancel=false){if(!drag||drag.id!==e.pointerId)return;const moved=drag.moved;drag=null;stage.classList.remove('drag');if(stage.hasPointerCapture?.(e.pointerId))stage.releasePointerCapture(e.pointerId);if(moved){suppressClick=true;setTimeout(()=>suppressClick=false,0);goTo(frontIndex(),cancel)}schedule()}
+addEventListener('pointerup',e=>finishDrag(e));addEventListener('pointercancel',e=>finishDrag(e,true));stage.addEventListener('lostpointercapture',e=>finishDrag(e,true));
+stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();keyboardStep((current+(e.key==='ArrowRight'?1:-1)+N)%N)}});
+const project=$('projets');project.addEventListener('focusin',e=>{if(e.target.closest('.stage,.ctrl,.panel,.archive'))focusInside=true});project.addEventListener('focusout',()=>{queueMicrotask(()=>{focusInside=!!document.activeElement?.closest('#projets .stage,#projets .ctrl,#projets .panel,#projets .archive');schedule()})});
+copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('josewattelle@hotmail.fr');copy.textContent='Adresse copiée ✓'}catch(_){copy.textContent='josewattelle@hotmail.fr'}});
+function visibility(){const r=stage.getBoundingClientRect();visible=r.bottom>0&&r.top<innerHeight;const c=ctrl.getBoundingClientRect();ctrlVisible=c.bottom>0&&c.top<innerHeight;pause.classList.toggle('pause-docked',!ctrlVisible);schedule()}
+let observer;if('IntersectionObserver'in window){observer=new IntersectionObserver(visibility);observer.observe(stage);observer.observe(ctrl)}else addEventListener('scroll',visibility,{passive:true});addEventListener('resize',()=>{place();visibility()},{passive:true});addEventListener('visibilitychange',()=>{last=0;schedule()});
+document.addEventListener('jw-fallback',()=>{failed=true;cancelAnimationFrame(raf);observer?.disconnect();pause.classList.remove('pause-docked');root.classList.remove('enhanced');if('scrollRestoration'in history)history.scrollRestoration='auto';document.title=baseTitle},{once:true});
+if(!root.classList.contains('js'))return;place();const initial=hashIndex();selectArticle(initial>=0?initial:0);root.classList.add('enhanced');syncPause();visibility();if(initial>=0)requestAnimationFrame(()=>scrollArticle(initial,true,false));else if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}));
 
-$('#mail').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText('josewattelle@hotmail.fr');say('Adresse copiée')}
-  catch(err){say('josewattelle@hotmail.fr')}
-});
-
-$$('[data-ba]').forEach(b=>b.addEventListener('click',()=>{
-  const v=b.dataset.ba==='1';
-  $('#ba').classList.toggle('on',v);
-  $$('[data-ba]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-  $('#bat').innerHTML=v?"<b>V2.</b> Un score nuancé (3 %) et un conseil : si c'est un coup de cœur, garde-la comme pièce d'expérimentation, mais imagine d'abord une ou deux tenues avec.":"<b>V1.</b> Un chiffre sec, sans explication : l'utilisatrice se sent jugée.";
-}));
-
-$$('.bas input').forEach(inp=>{const f=()=>inp.closest('.bas').style.setProperty('--x',inp.value+'%');inp.addEventListener('input',f);f()});
-
-let io;
-function observe(){
-  if(io)io.disconnect();
-  if(RM||!('IntersectionObserver' in window)){$$('.rv,.split').forEach(el=>el.classList.add('in'));$$('.odo').forEach(runOdo);return}
-  io=new IntersectionObserver(es=>es.forEach(en=>{
-    if(!en.isIntersecting)return;
-    const t=en.target;t.classList.add('in');
-    if(t.classList.contains('odo'))runOdo(t);
-    io.unobserve(t);
-  }),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
-  $$('.rv:not(.in),.split:not(.in),.odo:not([data-done])').forEach(el=>io.observe(el));
-}
-
-const rot=$('#rot'),rwords=['style.','caractère.','panache.','rythme.'];let ri=0;
-if(!RM)setInterval(()=>{
-  if(!document.documentElement.classList.contains('js')||paused||document.hidden||activeCase||!rot.isConnected||!vis(scene)||!rot.animate)return;
-  ri=(ri+1)%rwords.length;
-  const a=rot.animate([{transform:'translateY(0)',filter:'blur(0)',opacity:1},{transform:'translateY(-55%)',filter:'blur(8px)',opacity:0}],{duration:360,easing:'cubic-bezier(.5,0,1,1)',fill:'forwards'});
-  rotAnimations=[a];
-  a.onfinish=()=>{rot.textContent=rwords[ri];const b=rot.animate([{transform:'translateY(55%)',filter:'blur(8px)',opacity:0},{transform:'translateY(0)',filter:'blur(0)',opacity:1}],{duration:560,easing:'cubic-bezier(0,0,.2,1)'});rotAnimations=[b];a.cancel()};
-},2600);
-
-const imageSizes={"closyz-look-2.jpg":[610,1380],"solante-bordeaux.webp":[1200,968],"closyz-score-apres.jpg":[614,940],"solante-olive.webp":[1200,968],"closyz-score-avant.jpg":[610,940],"logo-black.webp":[900,318],"egotrip-logo.webp":[1280,400],"egotrip-2.webp":[720,1280],"altair-logo.png":[564,272],"egotrip-3.webp":[720,1280],"solante-bleu.webp":[1200,968],"egotrip-1.webp":[720,1280],"closyz-verdict.jpg":[612,1328],"closyz-cover.jpg":[271,213],"hero-street.webp":[2000,1125],"closyz-scan.jpg":[612,1358],"logo-black.png":[900,318],"logo-chrome.png":[900,318],"logo-chrome.webp":[900,318],"favicon.png":[96,96],"closyz-look-1.jpg":[610,1380]};
-const items=[['closyz-look-2.jpg','closyz'],['solante-bleu.webp','solante'],['egotrip-1.webp','egotrip'],['closyz-scan.jpg','closyz'],['altair-logo.png','altair','lg'],['egotrip-2.webp','egotrip'],['solante-bordeaux.webp','solante'],['closyz-verdict.jpg','closyz'],['egotrip-logo.webp','egotrip','lg'],['closyz-look-1.jpg','closyz'],['solante-olive.webp','solante'],['egotrip-3.webp','egotrip'],['closyz-score-apres.jpg','closyz'],['closyz-cover.jpg','closyz','ctr']];
-const SC=[[.37,-.2,160,8,-18,5],[-.06,-.44,-650,-8,22,-6],[-.44,-.06,-850,12,28,3],[.12,.02,-520,-4,-12,-8],[.42,.32,220,-10,-26,7],[.02,.28,-760,6,18,-3],[.26,-.08,-260,4,-8,9],[-.2,-.32,-420,-6,14,-5],[.06,.4,100,10,-10,4],[.46,-.02,-900,-12,-30,-6],[-.46,.14,40,6,24,8],[.3,.46,-480,-6,-14,-4],[-.02,-.16,-1000,4,6,2],[-.34,-.42,-560,-8,20,-7]];
-const cw=$('#cw');
-cw.insertAdjacentHTML('beforeend',items.map(([src,id,cl])=>`<a class="cd ${cl||''}" href="#${id}" data-open="${id}" tabindex="-1" data-cur="Ouvrir" aria-label="Ouvrir le dossier ${names[id]}"><img data-src="${src}" width="${imageSizes[src][0]}" height="${imageSizes[src][1]}" alt="" draggable="false" decoding="async"></a>`).join(''));
-// Load the ten mobile cards or all fourteen desktop cards, not both sets.
-function syncStageImages(){
-  if(RM)return [];
-  const count=innerWidth<720?10:14;
-  const images=$$('.cd img',cw).slice(0,count);
-  images.forEach(img=>{if(!img.hasAttribute('src'))img.src=img.dataset.src});
-  return images;
-}
-const cds=$$('.cd'),scene=$('#scene'),hx=$('#hx'),rt=$('#rt'),rb=$('#rb'),orbit=$('#orbit');
-
-let introT=-1e9;
-function ready(){document.body.classList.add('ready');introT=motionTime-(paused?1500:0)}
-const ld=$('#ld'),ldn=$('#ldn'),ldb=$('#ldb');
-const stageImages=syncStageImages();
-if(RM||!document.documentElement.classList.contains('intro-first')){ld.remove();ready()}else{
-  const images=[ld.querySelector('img'),...stageImages];
-  let done=0,shown=0,closed=false;const t0=performance.now();
-  // Observe the actual gallery images rather than issuing duplicate preload requests.
-  images.forEach(img=>{
-    if(img.complete){done++;return}
-    const finished=()=>{img.removeEventListener('load',finished);img.removeEventListener('error',finished);done++};
-    img.addEventListener('load',finished);img.addEventListener('error',finished);
-  });
-  const close=()=>{if(closed)return;closed=true;ld.classList.add('out');ready();setTimeout(()=>ld.remove(),400)};
-  const tick=()=>{
-    if(closed)return;
-    const el=performance.now()-t0;
-    const target=Math.min(100,Math.round(done/images.length*75+Math.min(25,el/50)));
-    shown+=Math.max(0,Math.ceil((target-shown)*.1));
-    ldn.textContent=Math.min(100,shown);ldb.style.setProperty('--p',Math.min(100,shown)+'%');
-    if(shown>=100&&el>1100)setTimeout(close,250);else requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-  document.addEventListener('jw-intro-deadline',close,{once:true});
-  setTimeout(close,1600);
-}
-
-const smooth=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
-let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my,vel=0,lastY=scrollY,navY=scrollY;
-function drawStage(p,t){
-  const W=innerWidth,H=stage.clientHeight,mob=W<720,N=mob?10:14;
-  const cwpx=Math.max(104,Math.min(190,W*.115));
-  cw.style.setProperty('--cw',cwpx+'px');
-  const R=N*cwpx*1.1/(2*Math.PI);
-  const heroOut=smooth(.04,.26,p),e=RM?0:smooth(.08,.5,p),ringIn=RM?0:smooth(.42,.58,p);
-  const ie=RM?1:1-Math.pow(1-Math.min(1,Math.max(0,(t-introT)/1500)),3);
-  const rotd=p*400+(RM?0:t*.006);
-  const mxn=stagePointerX/W-.5,myn=stagePointerY/H-.5;
-  cw.style.transform=`rotateX(${(-9*e).toFixed(2)}deg)`;
-  const vb=RM||paused?0:Math.min(6,Math.abs(vel)*.06);
-  for(let i=0;i<cds.length;i++){
-    const el=cds[i];
-    if(i>=N){el.style.display='none';continue}
-    el.style.display='';
-    const s=SC[i],depth=(s[2]+1000)/1250;
-    const dx=RM?0:Math.sin(t*.00035+i*1.7)*14,dy=RM?0:Math.cos(t*.00042+i*1.3)*16;
-    const sx=s[0]*W*(mob?.95:1)+dx-mxn*70*depth,sy=s[1]*H+dy-myn*46*depth,sz=s[2]-(1-ie)*1800;
-    const a=(i/N)*Math.PI*2+rotd*Math.PI/180;
-    const tx=Math.sin(a)*R,tz=Math.cos(a)*R,ta=i/N*360+rotd;
-    const x=sx*(1-e)+tx*e,y=sy*(1-e),z=sz*(1-e)+tz*e;
-    const ry=s[4]*(1-e)+ta*e,rx=s[3]*(1-e)+(RM?0:Math.sin(t*.0005+i)*3)*(1-e),rz=s[5]*(1-e);
-    const back=e*Math.max(0,-Math.cos(a));
-    const db=Math.max(0,Math.min(9,-s[2]/110))*(1-e);
-    el.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
-    el.style.filter=RM?'none':`blur(${(db+back*3+vb).toFixed(1)}px)`;
-    el.style.opacity=(ie*(1-back*.45)).toFixed(3);
-  }
-  const od=R*2.35;
-  orbit.style.width=od+'px';orbit.style.height=od+'px';orbit.style.margin=`${-od/2}px 0 0 ${-od/2}px`;
-  orbit.style.transform=`rotateX(75deg) rotateZ(${(-rotd*.6).toFixed(2)}deg)`;orbit.style.opacity=ringIn.toFixed(3);
-  hx.style.opacity=(1-heroOut).toFixed(3);hx.style.transform=`translateY(${(-heroOut*70).toFixed(1)}px)`;
-  hx.style.filter=heroOut>.01?`blur(${(heroOut*12).toFixed(1)}px)`:'none';hx.style.visibility=heroOut>.995?'hidden':'visible';
-  rt.style.opacity=ringIn.toFixed(3);rt.style.transform=`translateY(${((1-ringIn)*30).toFixed(1)}px)`;
-  rb.style.opacity=ringIn.toFixed(3);rb.classList.toggle('live',ringIn>.5);
-}
-
-const pv=$('#pv'),pvA=$('#pvA'),pvB=$('#pvB');let pvOn=false,pvX=mx,pvY=my,pvS=.6,pvFlip=false,pvCur='';
-$$('.row').forEach(r=>{
-  r.addEventListener('pointerenter',()=>{
-    if(!FINE||RM)return;
-    const src=r.dataset.img;
-    if(src!==pvCur){const nx=pvFlip?pvA:pvB,cu=pvFlip?pvB:pvA;[nx.width,nx.height]=imageSizes[src];nx.src=src;nx.className=r.dataset.lg?'lg':(r.dataset.ctr?'ctr':'');nx.style.opacity=1;cu.style.opacity=0;pvFlip=!pvFlip;pvCur=src}
-    pvOn=true;previewSettling=true;pv.style.opacity=1;
-  });
-  r.addEventListener('pointerleave',()=>{pvOn=false;previewSettling=true;pv.style.opacity=0});
-});
-
-const cur=$('#cur'),curl=$('#curl');
-addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
-document.addEventListener('pointerover',e=>{
-  const l=e.target.closest('[data-cur]');
-  if(l){cur.classList.add('on');cur.classList.remove('lk');curl.textContent=l.dataset.cur;return}
-  cur.classList.remove('on');curl.textContent='';
-  cur.classList.toggle('lk',!!e.target.closest('a,button,input,.row'));
-});
-
-const stks=$$('.stk'),mth=$('#methode'),badge=$('#badge'),nav=$('#nav'),ct=$('#contact'),bgph=$('#bgph');
-const vis=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
-
-// V1.2: update scroll-driven effects only when layout or scroll changes.
-// Keep Lenis on its animation clock and the hero's floating motion uninterrupted.
-const stage=$('.st',scene);
-let dirty=true,previousY=NaN,previousHome=null,previousCase=null,sceneVisible=false;
-let previewSettling=false;
-let stagePointerX=cx,stagePointerY=cy;
-function invalidate(){dirty=true}
-addEventListener('scroll',invalidate,{passive:true});
-addEventListener('resize',()=>{syncStageImages();invalidate()},{passive:true});
-addEventListener('visibilitychange',invalidate);
-if(document.fonts)document.fonts.ready.then(invalidate);
-if('ResizeObserver' in window){
-  const layoutObserver=new ResizeObserver(invalidate);
-  [home,scene,mth,ct,...Object.values(cases)].forEach(el=>layoutObserver.observe(el));
-}
-function frame(){
-  requestAnimationFrame(frame);
-  if(document.hidden||!document.documentElement.classList.contains('js'))return;
-  const t=performance.now();
-  if(!paused)motionTime+=Math.min(50,t-motionLast);
-  motionLast=t;
-  if(!paused){stagePointerX=cx;stagePointerY=cy;}
-  if(lenis)lenis.raf(t);
-  const y=scrollY,onHome=!activeCase;
-  const layoutChanged=dirty||y!==previousY||onHome!==previousHome||activeCase!==previousCase;
-  const pointerMoving=!RM&&(Math.abs(mx-cx)>.05||Math.abs(my-cy)>.05);
-  if(!layoutChanged&&!sceneVisible&&!pointerMoving&&!previewSettling)return;
-  dirty=false;previousY=y;previousHome=onHome;previousCase=activeCase;
-  vel+=((y-lastY)-vel)*.15;lastY=y;
-  if(!RM&&pointerMoving){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;}
-  if(FINE&&!RM&&(pointerMoving||layoutChanged)){
-    cur.style.transform=`translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px)`;
-  }
-  if(layoutChanged&&Math.abs(y-navY)>6){nav.classList.toggle('hide',y>navY&&y>260);navY=y}
-  if(onHome){
-    if(layoutChanged)sceneVisible=!RM&&vis(scene);
-    if(sceneVisible){const r=scene.getBoundingClientRect();drawStage(Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-stage.clientHeight))),motionTime)}
-    if(layoutChanged){
-      if(vis(mth)&&!RM){
-        const tops=stks.map(s=>s.getBoundingClientRect().top);
-        stks.forEach((s,i)=>{if(i===stks.length-1){s.style.transform='';s.style.filter='';return}
-          const k=Math.min(1,Math.max(0,1-(tops[i+1]-tops[i])/(innerHeight*.75)));
-          s.style.transform=`scale(${(1-k*.06).toFixed(4)})`;s.style.filter=k>0.01?`brightness(${(1-k*.2).toFixed(3)})`:''});
-      }
-      if(!RM&&!paused)badge.style.transform=`rotate(${(y*.12).toFixed(1)}deg)`;
-      const cr=ct.getBoundingClientRect();
-      if(cr.bottom>0&&cr.top<innerHeight&&!RM)bgph.style.transform=`translateY(${(cr.top*-.12).toFixed(1)}px) scale(1.05)`;
-      nav.classList.toggle('dk',cr.top<40&&cr.bottom>40);
-    }
-    if(FINE&&!RM&&(pvOn||previewSettling||pointerMoving)){
-      pvX+=(cx-pvX)*.16;pvY+=(cy-pvY)*.16;pvS+=((pvOn?1:.6)-pvS)*.15;
-      const sp=Math.hypot(cx-pvX,cy-pvY);
-      pv.style.transform=`translate(${pvX.toFixed(1)}px,${pvY.toFixed(1)}px) translate(-50%,-50%) rotate(${Math.max(-12,Math.min(12,(cx-pvX)*.06)).toFixed(2)}deg) scale(${pvS.toFixed(3)})`;
-      pv.style.filter=`blur(${Math.min(8,sp*.03).toFixed(1)}px)`;
-      previewSettling=sp>.05||Math.abs((pvOn?1:.6)-pvS)>.001;
-    }
-  }else if(layoutChanged){
-    sceneVisible=false;previewSettling=false;
-    nav.classList.remove('dk');
-    const h=document.documentElement.scrollHeight-innerHeight;prog.style.setProperty('--p',(h>0?y/h*100:0)+'%');
-    if(!RM){const oc=cases[activeCase],cover=oc&&$('.cover',oc);
-      if(cover){const r=cover.getBoundingClientRect();if(r.bottom>=0&&r.top<=innerHeight){const c=r.top+r.height/2-innerHeight/2;$$('.px',cover).forEach(el=>{el.style.transform=`translateY(${(-c*(+el.dataset.sp||0)).toFixed(1)}px)`})}}}
-  }
-}
-// Only hide the fallback content after the entire setup has succeeded.
-route();
-if(document.documentElement.classList.contains('js'))document.body.classList.add('enhanced');
-setPaused(paused);
-// Reapply an initial section fragment after the enhanced layout takes effect.
-if(sectionIds.has(location.hash.slice(1)))scrollToId(location.hash.slice(1),true);
-requestAnimationFrame(frame);
-}
-}
+})();
 </script>
 </body>
 </html>

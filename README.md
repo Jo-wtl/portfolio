@@ -1,22 +1,17 @@
-# José Wattelle — Portfolio
+# José Wattelle — Portfolio V2 Kiosque
 
-Portfolio de product designer UX/UI : [jo-wtl.github.io/portfolio/](https://jo-wtl.github.io/portfolio/).
+Site statique HTML/CSS/JavaScript, sans dépendance JavaScript externe ni build.
 
-## Structure
+- `index.html` : maquette Kiosque intégrée, contenu des numéros en HTML statique, animations et navigation enrichies en JavaScript.
+- `assets/` : ressources graphiques livrées avec la maquette. Les PNG originaux des puces sont conservés ; les WebP sont utilisés.
+- `favicon.png` et `og-portfolio.jpg` : ressources SEO conservées depuis la V1.3.2, à actualiser visuellement lors de la phase UI si José le souhaite.
+- `.nojekyll` : configuration GitHub Pages.
+- Les anciennes ressources de la V1 restent conservées dans le dépôt, sans être chargées par Kiosque.
 
-- `index.html` : HTML, CSS et JavaScript du site statique, sans framework ni build.
-- Images à la racine : ressources du site, dont les WebP optimisés, les captures Closyz, la favicon et l’image Open Graph.
-- `archive/originals/` : fichiers JPG originaux remplacés par des WebP et conservés sans modification.
-- `.nojekyll` : publication statique sur GitHub Pages.
+## Prévisualisation locale
 
-## Développement
+Ouvrir `index.html` ou servir le dossier avec `python -m http.server 8000`. Les polices Syne et Inter Tight sont chargées depuis Google Fonts.
 
-Ouvrir `index.html` dans un navigateur ou servir le dossier avec `python -m http.server 8000`. Les polices Google Fonts (Inter Tight et Syne) et Lenis 1.1.20 sont actuellement chargés à distance ; le site prévoit un repli natif pour le scroll.
+## Version de travail
 
-## Publication
-
-GitHub Pages déploie la branche `main` depuis la racine. Tester les modifications sur desktop et à 375 px avant publication.
-
-## Version actuelle
-
-V1.3.1 — accessibilité, pause des animations, robustesse JavaScript, navigation, optimisation des images et contact. L’hébergement local de Lenis reste à traiter.
+Branche `v2-kiosque` : intégration technique, pas de déploiement sur `main`. Les textes provisoires et les visuels de projets restent à finaliser et les accords de publication à confirmer avant la production.
