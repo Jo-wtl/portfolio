@@ -54,7 +54,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Inter+Tight:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2.5.1">
+<style>
+/* Tag editorial : styles critiques locaux, independants du cache CSS. */
+.hero-intro{min-width:0;max-width:460px}
+.hero .row .edition-note{display:inline-flex;align-items:center;gap:8px;margin:16px 0 0;padding:8px 12px;border:1px solid #0d0d0d;border-radius:999px;font:500 12px/1.4 "Inter Tight",system-ui,sans-serif;color:#0d0d0d;max-width:100%;width:fit-content;box-sizing:border-box}
+.edition-note svg{flex:0 0 18px;display:block}
+.edition-note strong{font-weight:700}
+.edition-note>span{min-width:0}
+@media(max-width:360px){.hero .row .edition-note{border-radius:18px}}
+</style>
 <script>(()=>{const legacy=['closyz','solante','egotrip','altair','a-paraitre'];function follow(){const id=location.hash.slice(1);if(legacy.includes(id))location.replace('projet-'+id+'.html')}follow();addEventListener('hashchange',follow)})();</script>
 </head>
 <body class="home-page">
