@@ -54,299 +54,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Inter+Tight:wght@300..800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#eeede9;--ink:#0d0d0d;--mute:#64625c;--line:#d3d1cb;--aqua:#2ad2c9;
-  --W:250px;--H:326px;--T:12px;--R:380px;--syne:Syne,"Arial Black",sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:"Inter Tight",system-ui,sans-serif;overflow-x:hidden;line-height:1.5}
-img{display:block;max-width:100%}
-a{color:inherit}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wrap{padding:0 5vw}
-.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
-.draft{display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;background:#ffe14d;color:var(--ink);padding:4px 8px;border-radius:99px}
-.btn{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;height:44px;min-width:44px;padding:0 18px;font:600 13px "Inter Tight",system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
-.btn:hover{background:var(--ink);color:var(--bg)}
-.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
-.btn.primary{background:var(--ink);color:var(--bg)}
-.btn.primary:hover{background:var(--aqua);color:var(--ink);border-color:var(--aqua)}
-.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px}
-.skip:focus{top:12px}
-
-/* ---------- Puces chrome ---------- */
-.list{list-style:none;display:grid;gap:14px}
-.list li{position:relative;padding-left:46px;min-height:32px;display:flex;align-items:center}
-.list li::before{content:"";position:absolute;left:0;top:calc(.75em - 16px + 2px);width:32px;height:32px;background:center/contain no-repeat;transition:rotate .35s cubic-bezier(.2,.8,.2,1)}
-.list li:hover::before{rotate:15deg}
-.list.star li::before{background-image:url(assets/puce-etoile.webp)}
-.list.gem li::before{background-image:url(assets/puce-diamant.webp);width:28px;height:28px;left:2px;top:calc(.75em - 14px + 2px)}
-.list li{align-items:flex-start;padding-top:2px}
-
-/* ---------- Nav ---------- */
-.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:6px;background:rgba(238,237,233,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px;padding:6px 6px 6px 16px}
-.nav img{height:22px;width:auto}
-.nav a{font-size:13px;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:99px}
-.nav a:hover{background:var(--ink);color:var(--bg)}
-.nav .cta{background:var(--ink);color:var(--bg)}
-
-/* ---------- Hero ---------- */
-.hero{min-height:92vh;display:grid;align-content:end;padding:120px 5vw 40px;position:relative;overflow:hidden}
-.hero h1{font-family:var(--syne);font-weight:800;font-size:clamp(52px,9.6vw,150px);line-height:.86;letter-spacing:-.045em;text-transform:uppercase;max-width:12ch;position:relative;z-index:2}
-.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--ink)}
-.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:28px;padding-top:16px;border-top:1.5px solid var(--ink);position:relative;z-index:2}
-.hero .row p{max-width:420px;color:var(--mute)}
-.deco{position:absolute;pointer-events:none;z-index:1;height:auto}
-.deco.s1{right:6vw;top:14vh;width:min(32vw,440px);animation:float 9s ease-in-out infinite}
-@keyframes float{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -14px;rotate:3deg}}
-
-/* ---------- Kiosque ---------- */
-section{scroll-margin-top:80px}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-top:110px}
-.head h2,.sec-title{font-family:var(--syne);font-weight:800;font-size:clamp(48px,9vw,140px);line-height:.84;letter-spacing:-.045em;text-transform:uppercase}
-.head p{max-width:320px;font-size:14px;color:var(--mute)}
-.rule{display:flex;justify-content:space-between;gap:12px;margin-top:18px;padding-top:10px;border-top:1.5px solid var(--ink);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-
-.stage{position:relative;height:620px;perspective:1600px;perspective-origin:50% 40%;cursor:grab;touch-action:pan-y;user-select:none}
-.stage.drag{cursor:grabbing}
-.stage::after{content:"";position:absolute;left:50%;bottom:64px;width:min(860px,92vw);height:70px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(0,0,0,.22),transparent 70%);filter:blur(6px);pointer-events:none}
-.bgword{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-family:var(--syne);font-weight:800;font-size:clamp(90px,22vw,330px);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.2px var(--line);white-space:nowrap}
-.ring{position:absolute;left:50%;top:50%;width:var(--W);height:var(--H);margin:calc(var(--H)/-2 - 30px) 0 0 calc(var(--W)/-2);transform-style:preserve-3d}
-.mag{position:absolute;inset:0;transform-style:preserve-3d;border:0;background:none;cursor:pointer;font:inherit;color:inherit}
-.mag:focus-visible{outline:none}
-.mag:focus-visible .front{outline:3px solid var(--aqua);outline-offset:6px}
-.book{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.mag.is-front:not(.open) .book{transform:translateZ(30px)}
-.mag.open .book{transform:translateZ(150px) rotateY(-180deg)}
-.face{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
-.front,.back{inset:0}
-.front{transform:translateZ(calc(var(--T)/2));box-shadow:inset 3px 0 6px rgba(0,0,0,.22)}
-.back{transform:rotateY(180deg) translateZ(calc(var(--T)/2))}
-.spine{width:var(--T);height:100%;left:calc(50% - var(--T)/2);transform:rotateY(-90deg) translateZ(calc(var(--W)/2));display:flex;align-items:center;justify-content:center}
-.spine span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--syne);font-weight:800;font-size:7px;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
-.edge{width:var(--T);height:100%;left:calc(50% - var(--T)/2);transform:rotateY(90deg) translateZ(calc(var(--W)/2));background:repeating-linear-gradient(90deg,#f7f6f2 0 1px,#dedcd5 1px 2px)}
-.top,.bot{width:100%;height:var(--T);top:calc(50% - var(--T)/2);background:repeating-linear-gradient(0deg,#f7f6f2 0 1px,#dedcd5 1px 2px)}
-.top{transform:rotateX(90deg) translateZ(calc(var(--H)/2))}
-.bot{transform:rotateX(-90deg) translateZ(calc(var(--H)/2))}
-.front::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 72%,rgba(255,255,255,.14) 100%);pointer-events:none}
-
-/* Couverture couleur unie */
-.cv{position:absolute;inset:0;padding:12px 12px 10px;display:flex;flex-direction:column;background:var(--c);color:var(--fg)}
-.meta{display:flex;justify-content:space-between;font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
-.mast{font-family:var(--syne);font-weight:800;font-size:76px;line-height:.78;letter-spacing:-.06em;margin-top:4px;text-transform:uppercase}
-.issue{position:absolute;right:12px;top:84px;font-family:var(--syne);font-weight:800;font-size:11px;text-align:right;line-height:1.05}
-.issue b{display:block;font-size:30px;letter-spacing:-.04em}
-.ghost{position:absolute;right:-10px;bottom:52px;font-family:var(--syne);font-weight:800;font-size:150px;line-height:.7;letter-spacing:-.08em;opacity:.12;pointer-events:none}
-.lines{margin-top:auto;position:relative}
-.kick{display:inline-block;font-size:7.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--fg);color:var(--c);padding:3px 5px;margin-bottom:5px}
-.ttl{font-family:var(--syne);font-weight:800;font-size:36px;line-height:.86;letter-spacing:-.03em;text-transform:uppercase}
-.sub{font-size:9px;line-height:1.3;margin-top:5px;max-width:160px;font-weight:500}
-.foot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:8px;gap:8px}
-.side{font-size:7.5px;line-height:1.35;letter-spacing:.06em;text-transform:uppercase;max-width:90px;font-weight:600}
-.bc{background:#fff;color:#000;padding:3px 4px 2px;display:flex;flex-direction:column;align-items:center;gap:1px}
-.bc svg{display:block;width:64px;height:24px}
-.bc small{font-size:6px;letter-spacing:.12em;font-family:ui-monospace,monospace}
-.bc .px{font-size:6px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.cv.soon{background:#fff;background-image:repeating-linear-gradient(135deg,transparent 0 14px,#f0efeb 14px 15px)}
-
-/* Dos */
-.back{background:var(--ink);color:var(--bg)}
-.back .q4{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px 14px;transition:opacity .3s}
-.mag.open .back .q4{opacity:0}
-.q4 .big{font-family:var(--syne);font-weight:800;font-size:64px;letter-spacing:-.06em;line-height:.8;color:#1f1f1f}
-.q4 .bc{align-self:flex-end}
-.toc{position:absolute;inset:0;padding:16px 14px;display:flex;flex-direction:column;opacity:0;transition:opacity .3s}
-.mag.open .toc{opacity:1;transition-delay:.4s}
-.toc .n{font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);margin-bottom:8px}
-.toc h4{font-family:var(--syne);font-weight:800;font-size:26px;letter-spacing:-.03em;text-transform:uppercase;line-height:.9}
-.toc ol{list-style:none;margin-top:12px;border-top:1px solid #333}
-.toc li{display:flex;justify-content:space-between;gap:8px;font-size:10px;padding:6px 0;border-bottom:1px solid #333}
-.toc li span:first-child{font-family:ui-monospace,monospace;color:#9a978f}
-
-.ctrl{display:flex;justify-content:center;gap:10px;margin-top:-40px;position:relative;z-index:5}
-.panel{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:end;margin-top:34px;padding:22px 0;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
-.panel .no{font-family:var(--syne);font-weight:800;font-size:clamp(48px,7vw,96px);line-height:.8;letter-spacing:-.05em}
-.panel h3{font-family:var(--syne);font-weight:800;font-size:clamp(26px,3.4vw,44px);text-transform:uppercase;letter-spacing:-.03em;line-height:.9}
-.panel p{font-size:14px;color:var(--mute);margin-top:6px}
-.archive{margin-top:40px}
-.archive h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;display:flex;justify-content:space-between}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.mini{border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:10px;border-radius:6px}
-.mini:hover,.mini[aria-current="true"]{background:#fff}
-.mini .th{width:44px;height:58px;box-shadow:0 6px 14px rgba(0,0,0,.16);display:grid;place-items:center;font-family:var(--syne);font-weight:800;font-size:14px}
-.mini b{font-family:var(--syne);font-weight:800;text-transform:uppercase;font-size:15px;display:block;line-height:1.1}
-.mini small{font-size:11px;color:var(--mute)}
-
-/* ---------- Numéro ouvert (étude de cas) ---------- */
-.issue-open{margin-top:90px;border-top:1.5px solid var(--ink);padding-top:28px}
-.io-top{display:grid;grid-template-columns:1.3fr 1fr;gap:5vw;align-items:start}
-.io-top .kicker{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
-.io-top h2{font-family:var(--syne);font-weight:800;font-size:clamp(54px,10vw,160px);line-height:.82;letter-spacing:-.05em;text-transform:uppercase}
-.io-top .lede{font-size:clamp(18px,1.8vw,24px);line-height:1.35;margin-top:18px;max-width:30ch}
-.io-cover{aspect-ratio:23/30;max-width:300px;justify-self:end;width:100%;position:relative;box-shadow:0 30px 50px -20px rgba(0,0,0,.35)}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;border-top:1px solid var(--line)}
-.facts div{padding:14px 14px 14px 0;border-bottom:1px solid var(--line)}
-.facts dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.facts dd{font-weight:600;margin-top:4px}
-.keys{display:grid;grid-template-columns:1fr 2fr;gap:5vw;margin-top:56px}
-.keys h3,.chap h3{font-family:var(--syne);font-weight:800;font-size:clamp(26px,3vw,40px);text-transform:uppercase;letter-spacing:-.03em;line-height:.95}
-.keys .list{font-size:18px}
-.chap{display:grid;grid-template-columns:90px 1fr 2fr;gap:3vw;padding:40px 0;border-top:1px solid var(--line)}
-.chap .num{font-family:var(--syne);font-weight:800;font-size:42px;line-height:.9;color:var(--line)}
-.chap p{font-size:17px;max-width:60ch}
-.learn{background:var(--ink);color:var(--bg);margin:40px -5vw 0;padding:60px 5vw;display:grid;grid-template-columns:1fr 2fr;gap:5vw}
-.learn h3{font-family:var(--syne);font-weight:800;font-size:clamp(30px,4vw,56px);text-transform:uppercase;letter-spacing:-.03em;line-height:.9}
-.learn .list{font-size:19px}
-.next{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:28px 0;border-bottom:1.5px solid var(--ink)}
-.next b{font-family:var(--syne);font-size:clamp(28px,4vw,56px);text-transform:uppercase;letter-spacing:-.03em}
-
-/* ---------- Méthode ---------- */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
-.step{background:#fff;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;min-height:340px}
-.step .n{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.step h3{font-family:var(--syne);font-weight:800;font-size:30px;text-transform:uppercase;letter-spacing:-.03em;line-height:.9}
-.step p{font-size:15px;color:#2b2a27}
-.step .list{margin-top:auto;font-size:14px;gap:8px}
-.step .list li{padding-left:34px;min-height:24px}
-.step .list li::before{width:24px;height:24px;top:calc(.75em - 12px + 1px)}
-.step:nth-child(4){background:var(--aqua)}
-
-.chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-.chips li{border:1px solid currentColor;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:600}
-/* ---------- Chiffres ---------- */
-.nums{display:grid;grid-template-columns:repeat(5,1fr);margin-top:40px;border-top:1.5px solid var(--ink)}
-.nums div{padding:22px 16px 22px 0;border-right:1px solid var(--line)}
-.nums div:last-child{border-right:0}
-.nums b{font-family:var(--syne);font-weight:800;font-size:clamp(44px,6vw,92px);line-height:.85;letter-spacing:-.05em;display:block}
-.nums span{font-size:14px;color:var(--mute);display:block;margin-top:10px;max-width:22ch}
-
-/* ---------- Profil ---------- */
-.profil{display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;margin-top:40px}
-.profil .lead{font-size:clamp(20px,2vw,28px);line-height:1.3}
-.profil p{margin-top:16px;color:#2b2a27}
-.tl{list-style:none;border-top:1.5px solid var(--ink)}
-.tl li{display:grid;grid-template-columns:80px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
-.tl b{font-family:var(--syne);font-weight:800;font-size:22px}
-.skills{margin-top:26px}
-
-/* ---------- Contact ---------- */
-.contact{background:var(--ink);color:var(--bg);margin-top:120px;padding:100px 5vw 40px;position:relative;overflow:hidden}
-.contact h2{font-family:var(--syne);font-weight:800;font-size:clamp(48px,9vw,140px);line-height:.84;letter-spacing:-.045em;text-transform:uppercase;max-width:11ch;position:relative;z-index:2}
-.contact .mail{font-family:var(--syne);font-weight:800;font-size:clamp(22px,3.4vw,48px);display:inline-block;margin-top:34px;text-decoration:none;border-bottom:3px solid var(--aqua);position:relative;z-index:2}
-.contact .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;position:relative;z-index:2}
-.contact .btn{border-color:var(--bg);color:var(--bg)}
-.contact .btn:hover{background:var(--bg);color:var(--ink)}
-.contact .deco{right:-3vw;top:50px;width:min(40vw,480px);opacity:.9;filter:invert(1) brightness(1.4) contrast(.9)}
-.contact footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:90px;padding-top:16px;border-top:1px solid #333;font-size:12px;color:#9a978f;position:relative;z-index:2}
-
-@media (max-width:900px){
-  .io-top,.keys,.learn,.profil{grid-template-columns:1fr}
-  .io-cover{justify-self:start;max-width:220px}
-  .facts{grid-template-columns:1fr 1fr}
-  .chap{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr 1fr}
-  .nums{grid-template-columns:1fr 1fr}
-  .nums div{border-right:0;border-bottom:1px solid var(--line)}
-  .grid{grid-template-columns:1fr 1fr}
-  .panel{grid-template-columns:1fr;gap:10px}
-}
-@media (max-width:760px){
-  :root{--W:170px;--H:222px;--T:9px;--R:190px}
-  .mast{font-size:52px}.ttl{font-size:25px}.issue{top:58px}.issue b{font-size:22px}.sub{font-size:7.5px}
-  .side{display:none}.ghost{font-size:100px}  .stage{height:440px}
-  .nav a:not(.cta){display:none}
-  .steps{grid-template-columns:1fr}
-  .step{min-height:0}
-  .deco.s1{width:40vw;top:70px;right:-4vw}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .book,.list li::before{transition:none}
-  .deco{animation:none}
-}
-/* Technical safeguards; static HTML remains readable without JavaScript. */
-*,*::before,*::after{min-width:0}
-html{overflow-x:clip;scroll-behavior:auto}
-body{overflow-x:clip}
-.grid{list-style:none}.mini{text-decoration:none;width:100%}
-.issue-open{scroll-margin-top:80px}
-html.enhanced .issue-open:not(.is-active){display:none}
-html:not(.enhanced) .stage,html:not(.enhanced) .ctrl,html:not(.enhanced) .panel,html:not(.enhanced) #copy{display:none}
-html:not(.enhanced) .archive{margin-top:24px}
-html:not(.enhanced) .deco{animation:none}
-.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.contact :focus-visible,.learn :focus-visible{outline-color:var(--bg)}
-.mag:focus-visible .front,.mag.open:focus-visible .back{outline:3px solid var(--ink);outline-offset:6px;box-shadow:0 0 0 3px var(--bg)}
-.mag.open:focus-visible .front{outline:none}
-.stage{margin-inline:-5vw;overflow:clip;contain:layout paint}
-.hero h1,.sec-title,.head h2,.io-top h2,.contact h2,.step h3{overflow-wrap:anywhere}
-.contact .mail{max-width:100%;overflow-wrap:anywhere}
-.nums b{overflow-wrap:anywhere}
-.ctrl{min-height:44px}
-.pause-docked{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right));z-index:45;background:var(--bg);box-shadow:0 4px 18px #0002}
-html.motion-paused .deco.s1{animation-play-state:paused}
-html.motion-paused .list li::before{transition:none}
-@media(max-width:760px){.pause-docked{width:44px;padding:0}.pause-docked .pause-text{font-size:0}.pause-docked .pause-text::after{content:'❚❚';font-size:13px}.pause-docked[aria-pressed=true] .pause-text::after{content:'▶'}.contact{padding-bottom:72px}.hero{padding-bottom:68px}.nums b{font-size:clamp(35px,10vw,44px)}}
-@media(max-width:360px){.grid{grid-template-columns:1fr}.ctrl{gap:6px}.ctrl .btn{padding:0 12px}.hero h1,.head h2,.sec-title,.contact h2{font-size:clamp(40px,12vw,52px)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-
-
-/* V2.1 — rythme éditorial et lecture des dossiers */
-.hero{min-height: min(92vh,920px)}
-.head{padding-top:clamp(64px,8vw,110px)}
-#projets~.wrap{padding-top:clamp(64px,8vw,120px)!important}
-.issue-open{margin-top:clamp(48px,6vw,90px)}
-.io-top{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:center}
-.io-top .lede{max-width:45ch}
-.keys{gap:clamp(24px,4vw,60px);margin-top:clamp(32px,5vw,56px);margin-bottom:clamp(28px,4vw,48px)}
-.chap{grid-template-columns:64px minmax(0,1fr) minmax(0,1.65fr);gap:clamp(16px,3vw,48px);padding:clamp(24px,3vw,40px) 0}
-.chap .num{color:var(--mute);font-size:clamp(28px,3vw,42px)}
-.chap p{line-height:1.55}
-.chap .eyebrow{font-size:11px}
-.chap-copy{max-width:65ch;display:grid;gap:12px;align-content:start}
-.chap-copy p{max-width:none}
-.case-note{font-size:13px!important;color:var(--mute)}
-.case-visuals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 clamp(24px,4vw,48px) 0}
-.case-visual{min-width:0;min-height:132px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;border:1px dashed #9b9891;background:#e6e5e0}
-.case-visual span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:600}
-.case-visual figcaption{font-size:15px;font-weight:600}
-.case-process{list-style:none;counter-reset:process;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin:4px 0 0}
-.case-process li{counter-increment:process;padding:12px 0;border-top:1px solid var(--line);font-size:14px;display:flex;gap:10px;align-items:baseline}
-.case-process li::before{content:counter(process,decimal-leading-zero);font:600 11px/1.5 ui-monospace,monospace;color:var(--mute)}
-.case-link{justify-self:start;margin-top:4px}
-.learn{padding-block:clamp(36px,5vw,60px);margin-top:clamp(24px,4vw,40px)}
-.contact{margin-top:clamp(64px,8vw,120px)}
-@media(max-width:900px){.io-top{grid-template-columns:1fr}.chap{grid-template-columns:42px minmax(0,1fr);gap:12px 16px}.chap>p,.chap>.chap-copy{grid-column:2}.keys,.learn{gap:24px}.io-cover{max-width:220px}}
-@media(max-width:760px){.nav{width:max-content;max-width:calc(100% - 16px);gap:2px;padding:4px 5px 4px 9px}.nav img{height:16px;flex-shrink:0}.nav a:not(.cta){display:inline-flex}.nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:12px;padding:0 8px;white-space:nowrap}.hero{min-height: min(84vh,760px);padding-top:110px}.stage{height:390px}.panel{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px}.panel>div:last-child{grid-column:1/-1}.io-top h2{font-size:clamp(44px,11vw,82px);line-height:.9}.io-cover{max-width:200px}.case-visual{min-height:116px;padding:14px}.case-visual figcaption{font-size:14px}.step{padding:18px}.nums div{padding:18px 10px 18px 0}.contact{padding-top:64px}.contact footer{margin-top:56px}}
-@media(max-width:360px){.nav{gap:1px;padding-left:6px}.nav img{height:14px}.nav a{font-size:11px;padding:0 6px}.chap{grid-template-columns:1fr;gap:10px}.chap>p,.chap>.chap-copy{grid-column:1}.case-visuals,.case-process{grid-template-columns:1fr}.stage{height:360px}}
-
-/* V2.3 — Titres éditoriaux immersifs ; Syne conservée pour les couvertures et numéros. */
-:root{--heading:"Inter Tight",Inter,system-ui,sans-serif}
-.hero h1,.head h2,.sec-title,.io-top h2,.contact h2,.keys h3,.chap h3,.learn h3,.step h3,.panel h3,.mini b,.contact .mail,.next b{font-family:var(--heading);font-weight:700;letter-spacing:-.025em;line-height:1.15;text-transform:none;overflow-wrap:normal;word-break:normal;text-wrap:pretty}
-.hero h1{font-size:clamp(38px,5vw,72px);max-width:none;line-height:1.12;letter-spacing:-.035em}
-.hero h1 em{font-style:normal;color:inherit;-webkit-text-stroke:0}
-.hero{min-height:clamp(460px,74svh,740px)}
-.head h2,.sec-title,.contact h2{font-size:clamp(32px,4.2vw,60px);max-width:none}
-.io-top h2{font-size:clamp(38px,5vw,72px)}
-.keys h3,.learn h3{font-size:clamp(24px,2.4vw,34px)}
-.chap h3{font-size:clamp(23px,2.2vw,32px)}
-.step h3,.panel h3{font-size:clamp(24px,2.4vw,34px)}
-.mini b{font-size:15px;line-height:1.2}
-.contact .mail{font-weight:600;font-size:clamp(20px,2.8vw,36px);overflow-wrap:anywhere}
-.next b{font-size:inherit}
-.panel .no,.nums b{font-weight:600;line-height:1;letter-spacing:-.035em}
-.panel .no,.chap .num,.mini .th{font-family:var(--syne);font-weight:800}
-.panel .no{font-size:clamp(40px,5vw,68px)}
-.nums b{font-size:clamp(32px,4.4vw,64px)}
-.bgword{opacity:.55}
-.chap{grid-template-columns:64px minmax(0,1fr);column-gap:clamp(16px,3vw,48px);row-gap:14px}
-.chap>p,.chap>.chap-copy{grid-column:2;max-width:75ch}
-@media(max-width:900px){.chap{grid-template-columns:42px minmax(0,1fr)}.hero h1{font-size:clamp(36px,5.5vw,50px)}}
-@media(max-width:760px){.hero{min-height:clamp(430px,68svh,600px)}.hero h1{font-size:clamp(34px,8vw,46px)}.head h2,.sec-title,.contact h2{font-size:clamp(30px,7.2vw,42px)}.io-top h2{font-size:clamp(38px,9vw,52px)}.nums b{font-size:clamp(30px,8vw,42px)}}
-@media(max-width:360px){.chap{grid-template-columns:1fr}.chap>p,.chap>.chap-copy{grid-column:1}}
-</style>
+<link rel="stylesheet" href="style.css">
+<script>(()=>{const legacy=['closyz','solante','egotrip','altair','a-paraitre'];function follow(){const id=location.hash.slice(1);if(legacy.includes(id))location.replace('projet-'+id+'.html')}follow();addEventListener('hashchange',follow)})();</script>
 </head>
-<body>
+<body class="home-page">
 <a class="skip" href="#projets">Aller aux projets</a>
 
 <nav class="nav" aria-label="Navigation principale">
@@ -435,91 +146,40 @@ html.motion-paused .list li::before{transition:none}
     <div><div class="eyebrow" id="pTag">App mobile</div><h3 id="pTtl">Closyz</h3><p id="pSub">Projet de diplôme, 6 mois en solo, de la recherche aux tests</p></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <button class="btn" id="flip" aria-pressed="false">Retourner</button>
-      <a class="btn primary" id="read" href="#closyz">Lire le numéro →</a>
+      <a class="btn primary" id="read" href="projet-closyz.html">Lire le numéro →</a>
     </div>
   </div>
 
   <div class="archive">
     <h3><span>Déjà parus</span><span>Accès direct</span></h3>
-    <ul class="grid" id="grid"><li><a class="mini" href="#closyz" data-i="0" aria-current="true"><span class="th" style="background:#2ad2c9;color:#0d0d0d;">01</span><span><small>N°01</small><b>Closyz</b><small>App mobile</small></span></a></li>
-<li><a class="mini" href="#solante" data-i="1"><span class="th" style="background:#2f4bff;color:#ffffff;">02</span><span><small>N°02</small><b>Solante</b><small>Site vitrine</small></span></a></li>
-<li><a class="mini" href="#egotrip" data-i="2"><span class="th" style="background:#0d0d0d;color:#ffffff;">03</span><span><small>N°03</small><b>Egotrip</b><small>Direction visuelle</small></span></a></li>
-<li><a class="mini" href="#altair" data-i="3"><span class="th" style="background:#c9c8c2;color:#0d0d0d;">04</span><span><small>N°04</small><b>Altaïr</b><small>GMAO · Web & mobile</small></span></a></li>
-<li><a class="mini" href="#a-paraitre" data-i="4"><span class="th" style="background:#ffffff;color:#0d0d0d;border:1px solid #d3d1cb">05</span><span><small>N°05</small><b>À paraître</b><small>Prochain numéro</small></span></a></li></ul>
+    <ul class="grid" id="grid"><li><a class="mini" href="projet-closyz.html" id="closyz" data-i="0" aria-current="true"><span class="th" style="background:#2ad2c9;color:#0d0d0d;">01</span><span><small>N°01</small><b>Closyz</b><small>App mobile</small></span></a></li>
+<li><a class="mini" href="projet-solante.html" id="solante" data-i="1"><span class="th" style="background:#2f4bff;color:#ffffff;">02</span><span><small>N°02</small><b>Solante</b><small>Site vitrine</small></span></a></li>
+<li><a class="mini" href="projet-egotrip.html" id="egotrip" data-i="2"><span class="th" style="background:#0d0d0d;color:#ffffff;">03</span><span><small>N°03</small><b>Egotrip</b><small>Direction visuelle</small></span></a></li>
+<li><a class="mini" href="projet-altair.html" id="altair" data-i="3"><span class="th" style="background:#c9c8c2;color:#0d0d0d;">04</span><span><small>N°04</small><b>Altaïr</b><small>GMAO · Web & mobile</small></span></a></li>
+<li><a class="mini" href="projet-a-paraitre.html" id="a-paraitre" data-i="4"><span class="th" style="background:#ffffff;color:#0d0d0d;border:1px solid #d3d1cb">05</span><span><small>N°05</small><b>À paraître</b><small>Prochain numéro</small></span></a></li></ul>
   </div>
 
-  <!-- Numéro ouvert : l'étude de cas du projet choisi -->
-  <div id="numero"><article class="issue-open is-active" id="closyz" tabindex="-1" aria-labelledby="title-closyz"><div class="io-top"><div><div class="kicker"><span class="eyebrow">N°01 · App mobile</span></div><h2 id="title-closyz">Closyz.</h2><p class="lede">L'app de style anti-regret, pour mieux porter ce que l'on possède déjà, et décider avant d'acheter.</p></div><div class="io-cover" aria-hidden="true"><div class="cv" style="--c:#2ad2c9;--fg:#0d0d0d">
-     <div class="meta"><span>Portfolio · FR</span><span>Product design</span></div>
-     <div class="mast">José</div>
-     <div class="issue">N°<b>01</b></div>
-     <div class="ghost" aria-hidden="true">01</div>
-     <div class="lines"><span class="kick">App mobile</span><div class="ttl">Closyz</div><div class="sub">Projet de diplôme, 6 mois en solo, de la recherche aux tests</div></div>
-     <div class="foot"><div class="side">Recherche · Parcours · UI · Tests</div>
-       <div class="bc"><svg viewBox="0 0 78 24" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="1" height="24"/><rect x="2" y="0" width="1" height="24"/><rect x="4" y="0" width="2" height="21"/><rect x="9" y="0" width="3" height="21"/><rect x="13" y="0" width="3" height="21"/><rect x="17" y="0" width="2" height="21"/><rect x="20" y="0" width="2" height="21"/><rect x="24" y="0" width="1" height="21"/><rect x="26" y="0" width="3" height="21"/><rect x="32" y="0" width="3" height="21"/><rect x="35" y="0" width="1" height="24"/><rect x="37" y="0" width="1" height="24"/><rect x="42" y="0" width="2" height="21"/><rect x="47" y="0" width="3" height="21"/><rect x="53" y="0" width="2" height="21"/><rect x="57" y="0" width="1" height="21"/><rect x="59" y="0" width="3" height="21"/><rect x="65" y="0" width="2" height="21"/><rect x="69" y="0" width="2" height="21"/><rect x="74" y="0" width="1" height="24"/><rect x="76" y="0" width="1" height="24"/></svg><small>977000 01</small><span class="px">N°01 · 0,00 €</span></div></div>
-   </div></div></div>
-<dl class="facts"><div><dt>Rôle</dt><dd>Seul, de la recherche aux tests</dd></div><div><dt>Cadre</dt><dd>Mastère UX/UI, ECV Lille</dd></div><div><dt>Durée</dt><dd>6 mois</dd></div><div><dt>Méthodes</dt><dd>Questionnaire, persona, flows, design system, tests + SUS</dd></div></dl>
-<div class="keys"><h3>À retenir</h3><ul class="list star"><li>221 réponses au questionnaire pour confronter six hypothèses</li><li>Un MVP en cinq moments : onboarding, ajout du dressing, dressing numérique, création de tenue, décision d'achat</li><li>5 testeuses aux profils variés, 20 parcours observés</li><li>Score SUS moyen de 80/100 : une tendance très positive, pas une preuve statistique</li></ul></div>
-<div class="chap"><span class="num">01</span><div><p class="eyebrow">Le problème</p><h3 style="margin-top:8px">Voir un look ne suffit pas à savoir le porter.</h3></div><p>Passer d'un look vu sur les réseaux à une tenue faite avec son propre dressing reste difficile. Et une pièce achetée sans s'être projeté finit souvent au fond du placard.</p></div>
-<div class="chap"><span class="num">02</span><div><p class="eyebrow">La recherche</p><h3 style="margin-top:8px">Une hypothèse invalidée a tout changé.</h3></div><p>Le regret d'achat, le dressing mal exploité et un style perfectible ont été validés. La durabilité comme premier moteur ne l'a pas été : Closyz ne fait donc pas la morale, il aide à réduire le regret et à valoriser l'existant.</p></div>
-<div class="chap"><span class="num">03</span><div><p class="eyebrow">La conception</p><h3 style="margin-top:8px">Le verdict conseille, il ne décide pas.</h3></div><p>L'app explique son score (style, doublons, looks possibles) et laisse toujours le dernier mot à l'utilisatrice.</p></div>
-<div class="chap"><span class="num">04</span><div><p class="eyebrow">L'itération</p><h3 style="margin-top:8px">Un score de 0 %, c'est trop dur.</h3></div><p>Une testeuse a trouvé « 0 % compatible » punitif. En V2, le verdict nuance, propose une piste et rend la décision à l'utilisatrice.</p></div>
-<div class="learn"><h3>Ce que j'en retiens</h3><ul class="list gem"><li>Une hypothèse invalidée vaut autant qu'une validée : elle a évité une app moralisatrice</li><li>Un chiffre sec se lit comme un jugement : un score doit toujours s'expliquer</li><li>Cinq testeuses, c'est précieux en qualitatif, mais pas généralisable</li></ul></div>
-<div class="next"><span class="eyebrow">Numéro suivant</span><a class="btn primary" href="#solante" data-go="1"><b style="font-size:inherit">Solante →</b></a></div></article>
-<article class="issue-open" id="solante" tabindex="-1" aria-labelledby="title-solante"><div class="io-top"><div><div class="kicker"><span class="eyebrow">N°02 · Site vitrine</span><span class="eyebrow">Visuels à venir</span></div><h2 id="title-solante">Solante.</h2><p class="lede">Le site d'une personal shopper et styliste spécialisée en colorimétrie : présenter son univers et mener jusqu'au rendez-vous.</p></div><div class="io-cover" aria-hidden="true"><div class="cv" style="--c:#2f4bff;--fg:#ffffff">
-     <div class="meta"><span>Portfolio · FR</span><span>Product design</span></div>
-     <div class="mast">José</div>
-     <div class="issue">N°<b>02</b></div>
-     <div class="ghost" aria-hidden="true">02</div>
-     <div class="lines"><span class="kick">Site vitrine</span><div class="ttl">Solante</div><div class="sub">Personal shopper colorimétrie, 4 mois en duo avec un développeur</div></div>
-     <div class="foot"><div class="side">UX · Structure · UI Figma · Ateliers</div>
-       <div class="bc"><svg viewBox="0 0 71 24" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="1" height="24"/><rect x="2" y="0" width="1" height="24"/><rect x="4" y="0" width="2" height="21"/><rect x="9" y="0" width="2" height="21"/><rect x="13" y="0" width="2" height="21"/><rect x="16" y="0" width="3" height="21"/><rect x="20" y="0" width="1" height="21"/><rect x="23" y="0" width="3" height="21"/><rect x="27" y="0" width="2" height="21"/><rect x="32" y="0" width="2" height="21"/><rect x="34" y="0" width="1" height="24"/><rect x="36" y="0" width="1" height="24"/><rect x="39" y="0" width="1" height="21"/><rect x="43" y="0" width="1" height="21"/><rect x="46" y="0" width="3" height="21"/><rect x="51" y="0" width="3" height="21"/><rect x="57" y="0" width="1" height="21"/><rect x="59" y="0" width="3" height="21"/><rect x="63" y="0" width="1" height="21"/><rect x="67" y="0" width="1" height="24"/><rect x="69" y="0" width="1" height="24"/></svg><small>977000 02</small><span class="px">N°02 · 0,00 €</span></div></div>
-   </div></div></div>
-<dl class="facts"><div><dt>Rôle</dt><dd>UX/UI, direction artistique, ateliers</dd></div><div><dt>Cadre</dt><dd>Projet personnel collaboratif</dd></div><div><dt>Équipe</dt><dd>Designer et développeur</dd></div><div><dt>Statut</dt><dd>Site en ligne</dd></div></dl>
-<div class="keys"><h3>À retenir</h3><ul class="list star"><li>Un atelier créatif animé pour définir une direction artistique commune</li><li>Une évolution du logo existant, des couleurs et des typographies</li><li>Une offre de conseil en image traduite en parcours digital</li><li>Des livrables présentés et validés avec la cliente, jusqu'au site en ligne</li></ul></div>
-<div class="chap"><span class="num">01</span><div><p class="eyebrow">Le contexte</p><h3 style="margin-top:8px">Du conseil en image au digital.</h3></div><div class="chap-copy"><p>Solante Paris propose des accompagnements en colorimétrie, morphologie et personal shopping. Avec un développeur, j’ai conçu un site vitrine pour présenter cet univers, rendre les offres lisibles et guider les visiteurs vers la réservation.</p><p>Solène définissait ses services et ses forfaits ; mon rôle était de les traduire en expérience digitale.</p></div></div>
-<div class="chap"><span class="num">02</span><div><p class="eyebrow">L’atelier créatif</p><h3 style="margin-top:8px">Construire une identité à deux.</h3></div><div class="chap-copy"><p>J’ai collecté des inspirations et animé un atelier créatif. Ensemble, nous avons trié les références et validé une direction artistique. Le logo existait déjà : je l’ai ajusté, exploré ses déclinaisons colorées et choisi les typographies avec Solène.</p></div></div>
-<div class="case-visuals" aria-label="Visuels à venir"><figure class="case-visual"><span>Visuel à venir</span><figcaption>Références et atelier créatif</figcaption></figure><figure class="case-visual"><span>Visuel à venir</span><figcaption>Explorations du logo, couleurs et typographies</figcaption></figure></div><div class="chap"><span class="num">03</span><div><p class="eyebrow">UX / UI</p><h3 style="margin-top:8px">Rendre l’offre lisible.</h3></div><div class="chap-copy"><p>J’ai travaillé sur la structuration des contenus, la hiérarchie des services et les maquettes desktop et mobile dans Figma. Le parcours visait à passer de la découverte de l’offre au choix d’un forfait, puis à la réservation.</p><ol class="case-process"><li>Découvrir les services</li><li>Comprendre les offres</li><li>Choisir un forfait</li><li>Réserver un créneau</li></ol></div></div>
-<div class="case-visuals" aria-label="Visuels à venir"><figure class="case-visual"><span>Visuel à venir</span><figcaption>Architecture et maquettes Figma</figcaption></figure><figure class="case-visual"><span>Visuel à venir</span><figcaption>Parcours de réservation et responsive</figcaption></figure></div><div class="chap"><span class="num">04</span><div><p class="eyebrow">Collaboration & livraison</p><h3 style="margin-top:8px">Concevoir, présenter, valider.</h3></div><div class="chap-copy"><p>Chaque livrable faisait l’objet d’une réunion de présentation et de validation avec Solène. Je travaillais en duo avec le développeur pour assurer la cohérence entre la conception et l’intégration. Le site est désormais en ligne.</p><a class="btn primary case-link" href="https://solanteparis.com/" target="_blank" rel="noopener">Découvrir Solante Paris ↗</a></div></div>
-<div class="case-visuals" aria-label="Visuels à venir"><figure class="case-visual"><span>Visuel à venir</span><figcaption>Site final — desktop</figcaption></figure><figure class="case-visual"><span>Visuel à venir</span><figcaption>Site final — mobile</figcaption></figure></div><div class="learn"><h3>Ce que j'en retiens</h3><ul class="list gem"><li>La gestion de projet, la coordination et la cohérence des livrables sont aussi importantes que les interfaces.</li><li>Présenter mon travail, défendre mes choix et convaincre à l’oral ont été mes principaux apprentissages : une première dans ce contexte.</li><li>Voir un projet personnel aboutir à un site réel a été particulièrement formateur.</li></ul></div>
-<div class="next"><span class="eyebrow">Numéro suivant</span><a class="btn primary" href="#egotrip" data-go="2"><b style="font-size:inherit">Egotrip →</b></a></div></article>
-<article class="issue-open" id="egotrip" tabindex="-1" aria-labelledby="title-egotrip"><div class="io-top"><div><div class="kicker"><span class="eyebrow">N°03 · Direction visuelle</span><span class="draft">Textes provisoires</span></div><h2 id="title-egotrip">Egotrip.</h2><p class="lede">Des stories Instagram pour annoncer « Saturday with Egotrip », l'événement d'un collectif lillois.</p></div><div class="io-cover" aria-hidden="true"><div class="cv" style="--c:#0d0d0d;--fg:#ffffff">
-     <div class="meta"><span>Portfolio · FR</span><span>Product design</span></div>
-     <div class="mast">José</div>
-     <div class="issue">N°<b>03</b></div>
-     <div class="ghost" aria-hidden="true">03</div>
-     <div class="lines"><span class="kick">Direction visuelle</span><div class="ttl">Egotrip</div><div class="sub">Stories Instagram pour l'événement d'un collectif lillois</div></div>
-     <div class="foot"><div class="side">Stories · Typo · Image</div>
-       <div class="bc"><svg viewBox="0 0 64 24" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="1" height="24"/><rect x="2" y="0" width="1" height="24"/><rect x="4" y="0" width="2" height="21"/><rect x="8" y="0" width="1" height="21"/><rect x="11" y="0" width="2" height="21"/><rect x="14" y="0" width="2" height="21"/><rect x="17" y="0" width="1" height="21"/><rect x="20" y="0" width="2" height="21"/><rect x="23" y="0" width="3" height="21"/><rect x="27" y="0" width="1" height="21"/><rect x="28" y="0" width="1" height="24"/><rect x="30" y="0" width="1" height="24"/><rect x="34" y="0" width="2" height="21"/><rect x="38" y="0" width="1" height="21"/><rect x="40" y="0" width="2" height="21"/><rect x="45" y="0" width="1" height="21"/><rect x="48" y="0" width="2" height="21"/><rect x="52" y="0" width="3" height="21"/><rect x="58" y="0" width="1" height="21"/><rect x="60" y="0" width="1" height="24"/><rect x="62" y="0" width="1" height="24"/></svg><small>977000 03</small><span class="px">N°03 · 0,00 €</span></div></div>
-   </div></div></div>
-<dl class="facts"><div><dt>Client</dt><dd>Egotrip Studio, collectif à Lille</dd></div><div><dt>Rôle</dt><dd>Création des visuels</dd></div><div><dt>Format</dt><dd>Stories Instagram, 9:16</dd></div><div><dt>Livrable</dt><dd>Trois propositions</dd></div></dl>
-<div class="keys"><h3>À retenir</h3><ul class="list star"><li>Trois directions graphiques : glitch écran, flou de mouvement, pixel et jaune</li><li>Le même message dans les trois pistes, seule l'atmosphère change</li><li>Une hiérarchie fixe : l'heure de la projection devient le titre</li></ul></div>
-<div class="chap"><span class="num">01</span><div><p class="eyebrow">Le brief</p><h3 style="margin-top:8px">Un samedi, une projection.</h3></div><p>Annoncer un après-midi au 39 rue d'Arras, à Lille, avec une projection en point d'orgue. Une story se lit en deux secondes.</p></div>
-<div class="chap"><span class="num">02</span><div><p class="eyebrow">La hiérarchie</p><h3 style="margin-top:8px">L'heure devient le titre.</h3></div><p>Le nom du collectif, l'événement, l'heure de la projection, puis la date et le lieu : l'information la plus utile est aussi la plus grande.</p></div>
-<div class="learn"><h3>Ce que j'en retiens</h3><ul class="list gem"><li>Proposer plusieurs pistes, c'est ouvrir la discussion</li><li>L'information la plus utile mérite la plus grande place</li></ul></div>
-<div class="next"><span class="eyebrow">Numéro suivant</span><a class="btn primary" href="#altair" data-go="3"><b style="font-size:inherit">Altaïr →</b></a></div></article>
-<article class="issue-open" id="altair" tabindex="-1" aria-labelledby="title-altair"><div class="io-top"><div><div class="kicker"><span class="eyebrow">N°04 · GMAO · Web & mobile</span><span class="eyebrow">Visuels à venir</span></div><h2 id="title-altair">Altaïr.</h2><p class="lede">Un logiciel de maintenance industrielle, utilisé au bureau comme sur le terrain. Trois chantiers, trois échelles.</p></div><div class="io-cover" aria-hidden="true"><div class="cv" style="--c:#c9c8c2;--fg:#0d0d0d">
-     <div class="meta"><span>Portfolio · FR</span><span>Product design</span></div>
-     <div class="mast">José</div>
-     <div class="issue">N°<b>04</b></div>
-     <div class="ghost" aria-hidden="true">04</div>
-     <div class="lines"><span class="kick">GMAO · Web & mobile</span><div class="ttl">Altaïr</div><div class="sub">Product design B2B pour un logiciel de maintenance industrielle</div></div>
-     <div class="foot"><div class="side">Product design · Tests · Clients pilotes</div>
-       <div class="bc"><svg viewBox="0 0 77 24" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="1" height="24"/><rect x="2" y="0" width="1" height="24"/><rect x="4" y="0" width="2" height="21"/><rect x="8" y="0" width="1" height="21"/><rect x="12" y="0" width="2" height="21"/><rect x="15" y="0" width="1" height="21"/><rect x="19" y="0" width="3" height="21"/><rect x="24" y="0" width="3" height="21"/><rect x="28" y="0" width="2" height="21"/><rect x="31" y="0" width="1" height="21"/><rect x="32" y="0" width="1" height="24"/><rect x="34" y="0" width="1" height="24"/><rect x="39" y="0" width="3" height="21"/><rect x="44" y="0" width="2" height="21"/><rect x="49" y="0" width="3" height="21"/><rect x="55" y="0" width="3" height="21"/><rect x="59" y="0" width="3" height="21"/><rect x="65" y="0" width="1" height="21"/><rect x="68" y="0" width="3" height="21"/><rect x="73" y="0" width="1" height="24"/><rect x="75" y="0" width="1" height="24"/></svg><small>977000 04</small><span class="px">N°04 · 0,00 €</span></div></div>
-   </div></div></div>
-<dl class="facts"><div><dt>Rôle</dt><dd>Product designer UX/UI</dd></div><div><dt>Cadre</dt><dd>DSD System — alternance puis CDI</dd></div><div><dt>Depuis</dt><dd>Juillet 2024</dd></div><div><dt>Équipe</dt><dd>Pôle produit à deux avec ma PM, collaboration développeurs</dd></div></dl>
-<div class="keys"><h3>À retenir</h3><ul class="list star"><li>Refonte UX/UI d’Altaïr Mobilité 2.0, dans un contexte de modernisation technique</li><li>Audit de l’existant, ateliers de co-création, wireflows, variables Figma et UI Kit</li><li>Entretiens exploratoires et tests utilisateurs, puis animation autonome des tests et ateliers</li><li>Modernisation UI du web, maquettes de landing page et structuration des retours UX</li></ul></div>
-<div class="chap"><span class="num">01</span><div><p class="eyebrow">Le contexte</p><h3 style="margin-top:8px">Concevoir pour la maintenance industrielle.</h3></div><div class="chap-copy"><p>DSD System édite Altaïr Enterprise, un logiciel de gestion de maintenance assistée par ordinateur (GMAO). Le produit accompagne les équipes de maintenance, au bureau comme sur le terrain.</p><p>À mon arrivée en juillet 2024, mon principal chantier était la modernisation de l’application mobile : nouvelle direction artistique, refonte UX/UI et changement de technologie côté développement.</p><a class="btn case-link" href="https://altair-enterprise.fr/" target="_blank" rel="noopener">Découvrir Altaïr Enterprise ↗</a></div></div>
-<div class="chap"><span class="num">02</span><div><p class="eyebrow">Mobilité 2.0</p><h3 style="margin-top:8px">Poser les fondations.</h3></div><div class="chap-copy"><p>J’ai commencé par auditer l’application existante et présenter mes constats. J’ai progressivement animé des ateliers de co-création avec ma PM et les équipes techniques. Pour homogénéiser les interfaces, j’ai mis en place des variables Figma et un UI Kit.</p><p>Les ressources, le coût et mon expérience ne permettaient pas de construire un design system complet : j’ai privilégié des fondations adaptées au contexte.</p></div></div>
-<div class="case-visuals" aria-label="Visuels à venir"><figure class="case-visual"><span>Visuel à venir</span><figcaption>Audit de l’ancienne application</figcaption></figure><figure class="case-visual"><span>Visuel à venir</span><figcaption>Variables Figma et UI Kit</figcaption></figure></div><div class="chap"><span class="num">03</span><div><p class="eyebrow">Focus — Bon de travail</p><h3 style="margin-top:8px">Repenser un parcours existant.</h3></div><div class="chap-copy"><p>La création d’un bon de travail (BT) existait déjà dans l’ancienne application. Le sujet s’inscrit dans la refonte UX/UI de la mobilité, et non dans la création d’une nouvelle fonctionnalité.</p><p>Notre méthode de conception part des tickets et retours clients. Lorsque plusieurs retours convergent, nous définissons le besoin avant de concevoir et valider le parcours.</p><ol class="case-process"><li>Tickets et retours clients</li><li>Définition du besoin</li><li>Atelier de co-création</li><li>Wireflow et validation</li><li>Maquettes et validation</li><li>Tests utilisateurs</li><li>Itérations si nécessaire</li><li>Mise en production</li></ol><p class="case-note">Processus de travail du pôle produit. Les arbitrages et résultats propres au parcours BT seront documentés avec les visuels.</p></div></div>
-<div class="case-visuals" aria-label="Visuels à venir"><figure class="case-visual"><span>Visuel à venir</span><figcaption>Création de BT — ancien parcours et wireflow</figcaption></figure><figure class="case-visual"><span>Visuel à venir</span><figcaption>Création de BT — maquettes de refonte</figcaption></figure></div><div class="chap"><span class="num">04</span><div><p class="eyebrow">Web & site marketing</p><h3 style="margin-top:8px">Moderniser à plusieurs échelles.</h3></div><div class="chap-copy"><p>Sur Altaïr Web, j’ai participé à une refonte visuelle de certaines interfaces. Il s’agit d’un chantier UI, distinct de la refonte UX qui reste à l’étude pour 2027. J’ai également réalisé les maquettes de la landing page.</p></div></div>
-<div class="case-visuals" aria-label="Visuels à venir"><figure class="case-visual"><span>Visuel à venir</span><figcaption>Altaïr Web — avant / après UI</figcaption></figure><figure class="case-visual"><span>Visuel à venir</span><figcaption>Landing page — maquettes</figcaption></figure></div><div class="chap"><span class="num">05</span><div><p class="eyebrow">Recherche & autonomie</p><h3 style="margin-top:8px">Faire vivre les retours du terrain.</h3></div><div class="chap-copy"><p>J’ai d’abord accompagné ma PM lors des entretiens exploratoires et des tests utilisateurs pour gagner en assurance. Aujourd’hui, je mène seul les tests et les ateliers. Je structure les retours dans un repository UX et un backlog, en collaboration étroite avec les développeurs.</p></div></div>
-<div class="case-visuals" aria-label="Visuels à venir"><figure class="case-visual"><span>Visuel à venir</span><figcaption>Atelier et démarche de test</figcaption></figure><figure class="case-visual"><span>Visuel à venir</span><figcaption>Repository UX — exemple anonymisé</figcaption></figure></div><div class="learn"><h3>Ce que j'en retiens</h3><ul class="list gem"><li>Mon plus grand accomplissement est d’avoir gagné en autonomie dans l’animation des ateliers et des tests utilisateurs.</li><li>Adapter les ambitions de systématisation aux ressources disponibles fait partie des décisions produit.</li><li>La collaboration avec la PM et les développeurs permet de confronter la conception aux besoins métier et aux contraintes techniques.</li></ul></div>
-<div class="next"><span class="eyebrow">Numéro suivant</span><a class="btn primary" href="#closyz" data-go="0"><b style="font-size:inherit">Closyz →</b></a></div></article>
-<article class="issue-open" id="a-paraitre" tabindex="-1" aria-labelledby="title-a-paraitre"><div class="io-top"><div><div class="kicker"><span class="eyebrow">N°05 · Prochain numéro</span></div><h2 id="title-a-paraitre">À paraître.</h2><p class="lede">Le prochain dossier est en préparation. Revenez bientôt, ou écrivez-moi pour en parler.</p></div></div></article></div>
+
 </section>
 
-<!-- ======================= MÉTHODE ======================= -->
+<!-- Profil, méthode et repères regroupés -->
+<div class="about">
+<section class="wrap" id="profil" aria-labelledby="pt" style="padding-top:120px">
+  <p class="eyebrow">Profil</p>
+  <h2 class="sec-title" id="pt">L'œil de la mode, la rigueur du produit.</h2>
+  <div class="profil">
+    <div>
+      <p class="lead">Je conçois des interfaces exigeantes pour l'industrie au quotidien, et je nourris mon regard avec des projets plus créatifs à côté. Les deux font de moi un meilleur designer.</p>
+      <p>Hors écran : les magazines de mode (Views, Mosaïque, Vogue), les marques émergentes et beaucoup de musique. Les pochettes d'album sont l'une de mes premières sources d'inspiration.</p>
+      <ul class="chips skills"><li>UI mobile &amp; desktop</li><li>Tests utilisateurs</li><li>Ateliers</li><li>Création visuelle</li></ul>
+    </div>
+    <ol class="tl">
+      <li><b>2023</b><span>Bootcamp UX/UI, La Passerelle, Paris (4 mois)</span></li>
+      <li><b>2024</b><span>Mastère UX/UI, ECV Lille, en alternance chez Altair DSD System</span></li>
+      <li><b>2026</b><span>Product designer en CDI chez Altair DSD System</span></li>
+    </ol>
+  </div>
+</section>
 <section class="wrap" id="methode" aria-labelledby="mt" style="padding-top:120px">
   <p class="eyebrow">Méthode</p>
   <h2 class="sec-title" id="mt">Ma façon de faire.</h2>
@@ -538,8 +198,6 @@ html.motion-paused .list li::before{transition:none}
       <ul class="chips"><li>Tests utilisateurs</li><li>Ateliers</li><li>Itération</li></ul></div>
   </div>
 </section>
-
-<!-- ======================= CHIFFRES ======================= -->
 <section class="wrap" id="chiffres" aria-labelledby="nt" style="padding-top:120px">
   <p class="eyebrow">En chiffres</p>
   <h2 class="sec-title" id="nt">Sans enjoliver.</h2>
@@ -551,24 +209,7 @@ html.motion-paused .list li::before{transition:none}
     <div><b>2023</b><span>l'année où j'ai commencé l'UX/UI, à La Passerelle</span></div>
   </div>
 </section>
-
-<!-- ======================= PROFIL ======================= -->
-<section class="wrap" id="profil" aria-labelledby="pt" style="padding-top:120px">
-  <p class="eyebrow">Profil</p>
-  <h2 class="sec-title" id="pt">L'œil de la mode, la rigueur du produit.</h2>
-  <div class="profil">
-    <div>
-      <p class="lead">Je conçois des interfaces exigeantes pour l'industrie au quotidien, et je nourris mon regard avec des projets plus créatifs à côté. Les deux font de moi un meilleur designer.</p>
-      <p>Hors écran : les magazines de mode (Views, Mosaïque, Vogue), les marques émergentes et beaucoup de musique. Les pochettes d'album sont l'une de mes premières sources d'inspiration.</p>
-      <ul class="chips skills"><li>UI mobile &amp; desktop</li><li>Tests utilisateurs</li><li>Ateliers</li><li>Création visuelle</li></ul>
-    </div>
-    <ol class="tl">
-      <li><b>2023</b><span>Bootcamp UX/UI, La Passerelle, Paris (4 mois)</span></li>
-      <li><b>2024</b><span>Mastère UX/UI, ECV Lille, en alternance chez Altair DSD System</span></li>
-      <li><b>2026</b><span>Product designer en CDI chez Altair DSD System</span></li>
-    </ol>
-  </div>
-</section>
+</div>
 </main>
 
 <!-- ======================= CONTACT ======================= -->
@@ -591,15 +232,15 @@ const ISSUES=[{"id":"closyz","no":"01","title":"Closyz","kick":"App mobile","sub
 const root=document.documentElement,$=id=>document.getElementById(id);
 if(!root.classList.contains('js'))return;
 const stage=$('stage'),ring=$('ring'),grid=$('grid'),pause=$('pause'),prev=$('prev'),next=$('next'),flip=$('flip'),read=$('read'),copy=$('copy'),panel=read.closest('.panel'),ctrl=pause.closest('.ctrl');
-const mags=[...ring.children],minis=[...grid.querySelectorAll('.mini')],articles=ISSUES.map(it=>$(it.id)),N=ISSUES.length,STEP=360/N,baseTitle=document.title;
-const mq=matchMedia('(prefers-reduced-motion: reduce)');let reduce=mq.matches,paused=false,hover=false,focusInside=false,visible=false,ctrlVisible=false,drag=null,suppressClick=false,angle=0,target=null,current=-1,active=0,R=380,raf=0,last=0,failed=false,homeScroll=0,openFromHome=false;
+const mags=[...ring.children],minis=[...grid.querySelectorAll('.mini')],N=ISSUES.length,STEP=360/N;
+const mq=matchMedia('(prefers-reduced-motion: reduce)');let reduce=mq.matches,paused=false,hover=false,focusInside=false,visible=false,ctrlVisible=false,drag=null,suppressClick=false,angle=0,target=null,current=-1,R=380,raf=0,last=0,failed=false;
 const getStored=(key)=>{try{return sessionStorage.getItem(key)}catch(_){return null}};
 const store=(key,v)=>{try{sessionStorage.setItem(key,v)}catch(_){}};
 paused=getStored('jw-motion-paused')==='1';
 const effectivePaused=()=>paused||reduce;
 function syncPause(){root.classList.toggle('motion-paused',effectivePaused());pause.setAttribute('aria-pressed',String(effectivePaused()));pause.querySelector('.pause-text').textContent=effectivePaused()?'▶ Lecture':'❚❚ Pause';pause.setAttribute('aria-label',effectivePaused()?'Relancer les animations':'Pause des animations');pause.disabled=reduce;if(effectivePaused()&&target!==null){angle=target;target=null;update()}schedule()}
 const frontIndex=()=>Math.round((((-angle%360)+360)%360)/STEP)%N;
-function update(){ring.style.transform=`translateZ(${-R}px) rotateX(-6deg) rotateY(${angle}deg)`;const f=frontIndex();if(f!==current){current=f;mags.forEach((m,i)=>{m.classList.toggle('is-front',i===f);m.tabIndex=i===f?0:-1;if(i!==f){m.classList.remove('open');m.setAttribute('aria-pressed','false');m.removeAttribute('aria-describedby')}});minis.forEach((m,i)=>{if(i===f)m.setAttribute('aria-current','true');else m.removeAttribute('aria-current')});const it=ISSUES[f];$('pNo').textContent=it.no;$('pTag').textContent=it.kick;$('pTtl').textContent=it.title;$('pSub').textContent=it.sub;read.href='#'+it.id;flip.setAttribute('aria-pressed',String(mags[f].classList.contains('open')))}}
+function update(){ring.style.transform=`translateZ(${-R}px) rotateX(-6deg) rotateY(${angle}deg)`;const f=frontIndex();if(f!==current){current=f;mags.forEach((m,i)=>{m.classList.toggle('is-front',i===f);m.tabIndex=i===f?0:-1;if(i!==f){m.classList.remove('open');m.setAttribute('aria-pressed','false');m.removeAttribute('aria-describedby')}});minis.forEach((m,i)=>{if(i===f)m.setAttribute('aria-current','true');else m.removeAttribute('aria-current')});const it=ISSUES[f];$('pNo').textContent=it.no;$('pTag').textContent=it.kick;$('pTtl').textContent=it.title;$('pSub').textContent=it.sub;read.href='projet-'+it.id+'.html';flip.setAttribute('aria-pressed',String(mags[f].classList.contains('open')))}}
 function place(){R=parseFloat(getComputedStyle(root).getPropertyValue('--R'))||380;mags.forEach((m,i)=>m.style.transform=`rotateY(${i*STEP}deg) translateZ(${R}px)`);update()}
 function rotating(){return visible&&!document.hidden&&!effectivePaused()&&!hover&&!focusInside&&!mags.some(m=>m.classList.contains('open'))}
 function schedule(){if(!failed&&!raf&&!document.hidden&&(target!==null||rotating()))raf=requestAnimationFrame(loop)}
@@ -607,17 +248,6 @@ function loop(t){raf=0;if(failed||document.hidden){last=0;return}const dt=last?M
 function goTo(i,instant=false){panel.setAttribute('aria-live','polite');const want=-i*STEP,d=((want-angle)%360+540)%360-180;if(instant||effectivePaused()||!visible){angle+=d;target=null;update()}else{target=angle+d;schedule()}}
 function turn(i){const m=mags[i];const opened=m.classList.toggle('open');m.setAttribute('aria-pressed',String(opened));if(opened)m.setAttribute('aria-describedby','toc-'+ISSUES[i].id);else m.removeAttribute('aria-describedby');flip.setAttribute('aria-pressed',String(opened));schedule()}
 function keyboardStep(i){goTo(i,true);mags[i].focus({preventScroll:true})}
-function selectArticle(i){active=i;articles.forEach((a,j)=>a.classList.toggle('is-active',i===j));document.title=location.hash==='#'+ISSUES[i].id?`${ISSUES[i].title} — José Wattelle`:baseTitle;goTo(i,true)}
-const hashIndex=()=>ISSUES.findIndex(it=>'#'+it.id===location.hash);
-function scrollArticle(i,instant=false,focus=true){const el=articles[i];el.scrollIntoView({behavior:instant||effectivePaused()?'instant':'smooth',block:'start'});if(focus)el.focus({preventScroll:true})}
-function remember(){const y=window.scrollY;homeScroll=y;store('jw-kiosque-scroll',String(y));history.replaceState({...history.state,kiosqueScroll:y},'',location.href)}
-function openIssue(i){if(failed)return;if(hashIndex()<0){remember();openFromHome=true}if(location.hash!=='#'+ISSUES[i].id){history.pushState({kiosqueIssue:i},'','#'+ISSUES[i].id)}selectArticle(i);scrollArticle(i)}
-let lastRoute=location.href;
-function route(){if(failed||lastRoute===location.href)return;lastRoute=location.href;const i=hashIndex();if(i>=0){selectArticle(i);scrollArticle(i,true)}else{document.title=baseTitle;const y=history.state?.kiosqueScroll;if(Number.isFinite(y)){window.scrollTo({top:y,behavior:'instant'});grid.querySelector(`[data-i="${active}"]`)?.focus({preventScroll:true})}else if(location.hash){document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'})}else if(openFromHome){window.scrollTo({top:homeScroll,behavior:'instant'})}}}
-if('scrollRestoration'in history)history.scrollRestoration='manual';
-addEventListener('popstate',route);addEventListener('hashchange',route);
-function safeClick(e){return !failed&&!e.defaultPrevented&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey}
-document.addEventListener('click',e=>{if(!safeClick(e))return;const a=e.target.closest('a[href^="#"]');if(!a)return;const i=ISSUES.findIndex(it=>a.getAttribute('href')==='#'+it.id);if(i>=0){e.preventDefault();openIssue(i);lastRoute=location.href}else if(hashIndex()>=0){e.preventDefault();history.pushState({},'',a.getAttribute('href'));lastRoute=location.href;document.title=baseTitle;document.getElementById(a.hash.slice(1))?.scrollIntoView({behavior:effectivePaused()?'instant':'smooth'})}});
 mags.forEach((m,i)=>m.addEventListener('click',()=>{if(failed||suppressClick)return;if(i===current&&target===null)turn(i);else goTo(i)}));
 prev.addEventListener('click',()=>goTo((current-1+N)%N));next.addEventListener('click',()=>goTo((current+1)%N));flip.addEventListener('click',()=>turn(current));pause.addEventListener('click',()=>{paused=!paused;if(!paused)focusInside=false;store('jw-motion-paused',paused?'1':'0');syncPause()});
 function onPreference(){reduce=mq.matches;syncPause()};mq.addEventListener?.('change',onPreference);
@@ -631,8 +261,8 @@ const project=$('projets');project.addEventListener('focusin',e=>{if(e.target.cl
 copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('josewattelle@hotmail.fr');copy.textContent='Adresse copiée ✓'}catch(_){copy.textContent='josewattelle@hotmail.fr'}});
 function visibility(){const r=stage.getBoundingClientRect();visible=r.bottom>0&&r.top<innerHeight;const c=ctrl.getBoundingClientRect();ctrlVisible=c.bottom>0&&c.top<innerHeight;pause.classList.toggle('pause-docked',!ctrlVisible);schedule()}
 let observer;if('IntersectionObserver'in window){observer=new IntersectionObserver(visibility);observer.observe(stage);observer.observe(ctrl)}else addEventListener('scroll',visibility,{passive:true});addEventListener('resize',()=>{place();visibility()},{passive:true});addEventListener('visibilitychange',()=>{last=0;schedule()});
-document.addEventListener('jw-fallback',()=>{failed=true;cancelAnimationFrame(raf);observer?.disconnect();pause.classList.remove('pause-docked');root.classList.remove('enhanced');if('scrollRestoration'in history)history.scrollRestoration='auto';document.title=baseTitle},{once:true});
-if(!root.classList.contains('js'))return;place();const initial=hashIndex();selectArticle(initial>=0?initial:0);root.classList.add('enhanced');syncPause();visibility();if(initial>=0)requestAnimationFrame(()=>scrollArticle(initial,true,false));else if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}));
+document.addEventListener('jw-fallback',()=>{failed=true;cancelAnimationFrame(raf);observer?.disconnect();pause.classList.remove('pause-docked');root.classList.remove('enhanced');},{once:true});
+if(!root.classList.contains('js'))return;place();root.classList.add('enhanced');syncPause();visibility();
 
 })();
 </script>
