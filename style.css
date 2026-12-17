@@ -227,10 +227,10 @@ html:not(.enhanced) .deco{animation:none}
 .contact .mail{max-width:100%;overflow-wrap:anywhere}
 .nums b{overflow-wrap:anywhere}
 .ctrl{min-height:44px}
-.pause-docked{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right));z-index:45;background:var(--bg);box-shadow:0 4px 18px #0002}
+
 html.motion-paused .deco.s1{animation-play-state:paused}
 html.motion-paused .list li::before{transition:none}
-@media(max-width:760px){.pause-docked{width:44px;padding:0}.pause-docked .pause-text{font-size:0}.pause-docked .pause-text::after{content:'❚❚';font-size:13px}.pause-docked[aria-pressed=true] .pause-text::after{content:'▶'}.contact{padding-bottom:72px}.hero{padding-bottom:68px}.nums b{font-size:clamp(35px,10vw,44px)}}
+@media(max-width:760px){.contact{padding-bottom:72px}.hero{padding-bottom:68px}.nums b{font-size:clamp(35px,10vw,44px)}}
 @media(max-width:360px){.grid{grid-template-columns:1fr}.ctrl{gap:6px}.ctrl .btn{padding:0 12px}.hero h1,.head h2,.sec-title,.contact h2{font-size:clamp(40px,12vw,52px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
@@ -325,3 +325,27 @@ html.motion-paused .list li::before{transition:none}
 /* Réserver la colonne des ornements pour la lisibilité du hero. */
 @media(min-width:761px){.home-page .hero h1{max-width:calc(100% - min(22vw,320px) - 24px)}.home-page .hero .deco.s1{width:min(22vw,320px);right:5vw;top:100px}}
 @media(min-width:361px) and (max-width:480px){.about .steps{grid-template-columns:repeat(2,minmax(0,1fr))}.about .step{padding:14px;gap:10px}.about .step h3{font-size:20px;overflow-wrap:anywhere}.about .chips li{padding:4px 8px}}
+
+/* V2.5 — audit visuel, couvertures, mobile et contact */
+.visual-pending{display:none!important}
+.project-gallery{display:grid;gap:clamp(12px,2vw,24px);margin:0 auto clamp(28px,4vw,48px);align-items:start;max-width:900px}
+.project-gallery.gallery-pair{grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px}
+.project-gallery.gallery-trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.project-gallery img{display:block;width:100%;height:auto;max-width:100%}
+@media(max-width:600px){.project-gallery.gallery-trio{grid-template-columns:1fr;max-width:360px}.project-gallery.gallery-pair{gap:10px}}
+/* Syne reste la police de couverture ; la taille suit la largeur utile. */
+.mast{font-size:52px;line-height:1;letter-spacing:-.045em;white-space:nowrap}
+.io-cover .mast{font-size:62px}
+@media(max-width:760px){.mast{font-size:34px}.io-cover .mast{font-size:40px}}
+@supports(font-size:1cqw){.cv{container-type:inline-size}.mast,.io-cover .mast{font-size:23cqw}}
+/* Aucun mouvement continu hors du kiosque : une commande Pause suffit. */
+.hero .deco.s1{animation:none}
+@media(max-width:900px){.home-page .hero .deco.s1{position:relative;inset:auto;width:min(32vw,132px);height:auto;justify-self:end;margin:0 0 16px}.home-page .hero h1{max-width:none}.home-page .hero{padding-top:86px}}
+/* Décoration de contact dans sa propre colonne, pied de page indépendant. */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) min(26vw,360px);grid-template-areas:"label star" "title star" "mail star" "acts star" "footer footer";column-gap:clamp(16px,4vw,60px);align-items:start}
+.contact>.eyebrow{grid-area:label}.contact h2{grid-area:title}.contact .mail{grid-area:mail;justify-self:start}.contact .acts{grid-area:acts}
+.contact .deco{grid-area:star;position:relative;inset:auto;width:100%;height:auto;align-self:center;justify-self:end}
+.contact footer{grid-area:footer;z-index:3;background:var(--ink)}
+@media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr) 92px;grid-template-areas:"label star" "title title" "mail mail" "acts acts" "footer footer";column-gap:12px}.contact>.eyebrow{align-self:center}.contact .deco{width:88px;margin-bottom:12px}}
+/* Limiter également la largeur de la signature textuelle sur ordinateur. */
+@media(min-width:901px){.home-page .hero>.eyebrow{justify-self:start;max-width:calc(100% - min(22vw,320px) - 24px)}}

@@ -233,7 +233,7 @@ const root=document.documentElement,$=id=>document.getElementById(id);
 if(!root.classList.contains('js'))return;
 const stage=$('stage'),ring=$('ring'),grid=$('grid'),pause=$('pause'),prev=$('prev'),next=$('next'),flip=$('flip'),read=$('read'),copy=$('copy'),panel=read.closest('.panel'),ctrl=pause.closest('.ctrl');
 const mags=[...ring.children],minis=[...grid.querySelectorAll('.mini')],N=ISSUES.length,STEP=360/N;
-const mq=matchMedia('(prefers-reduced-motion: reduce)');let reduce=mq.matches,paused=false,hover=false,focusInside=false,visible=false,ctrlVisible=false,drag=null,suppressClick=false,angle=0,target=null,current=-1,R=380,raf=0,last=0,failed=false;
+const mq=matchMedia('(prefers-reduced-motion: reduce)');let reduce=mq.matches,paused=false,hover=false,focusInside=false,visible=false,drag=null,suppressClick=false,angle=0,target=null,current=-1,R=380,raf=0,last=0,failed=false;
 const getStored=(key)=>{try{return sessionStorage.getItem(key)}catch(_){return null}};
 const store=(key,v)=>{try{sessionStorage.setItem(key,v)}catch(_){}};
 paused=getStored('jw-motion-paused')==='1';
@@ -259,9 +259,9 @@ addEventListener('pointerup',e=>finishDrag(e));addEventListener('pointercancel',
 stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();keyboardStep((current+(e.key==='ArrowRight'?1:-1)+N)%N)}});
 const project=$('projets');project.addEventListener('focusin',e=>{if(e.target.closest('.stage,.ctrl,.panel,.archive'))focusInside=true});project.addEventListener('focusout',()=>{queueMicrotask(()=>{focusInside=!!document.activeElement?.closest('#projets .stage,#projets .ctrl,#projets .panel,#projets .archive');schedule()})});
 copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('josewattelle@hotmail.fr');copy.textContent='Adresse copiée ✓'}catch(_){copy.textContent='josewattelle@hotmail.fr'}});
-function visibility(){const r=stage.getBoundingClientRect();visible=r.bottom>0&&r.top<innerHeight;const c=ctrl.getBoundingClientRect();ctrlVisible=c.bottom>0&&c.top<innerHeight;pause.classList.toggle('pause-docked',!ctrlVisible);schedule()}
-let observer;if('IntersectionObserver'in window){observer=new IntersectionObserver(visibility);observer.observe(stage);observer.observe(ctrl)}else addEventListener('scroll',visibility,{passive:true});addEventListener('resize',()=>{place();visibility()},{passive:true});addEventListener('visibilitychange',()=>{last=0;schedule()});
-document.addEventListener('jw-fallback',()=>{failed=true;cancelAnimationFrame(raf);observer?.disconnect();pause.classList.remove('pause-docked');root.classList.remove('enhanced');},{once:true});
+function visibility(){const r=stage.getBoundingClientRect();visible=r.bottom>0&&r.top<innerHeight;schedule()}
+let observer;if('IntersectionObserver'in window){observer=new IntersectionObserver(visibility);observer.observe(stage)}else addEventListener('scroll',visibility,{passive:true});addEventListener('resize',()=>{place();visibility()},{passive:true});addEventListener('visibilitychange',()=>{last=0;schedule()});
+document.addEventListener('jw-fallback',()=>{failed=true;cancelAnimationFrame(raf);observer?.disconnect();root.classList.remove('enhanced');},{once:true});
 if(!root.classList.contains('js'))return;place();root.classList.add('enhanced');syncPause();visibility();
 
 })();
