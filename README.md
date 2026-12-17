@@ -2,16 +2,23 @@
 
 Site statique HTML/CSS/JavaScript, sans dépendance JavaScript externe ni build.
 
-- `index.html` : maquette Kiosque intégrée, contenu des numéros en HTML statique, animations et navigation enrichies en JavaScript.
-- `assets/` : ressources graphiques livrées avec la maquette. Les PNG originaux des puces sont conservés ; les WebP sont utilisés.
+## Structure
+
+- `index.html` : maquette Kiosque, contenu des numéros en HTML statique, animations et navigation enrichies en JavaScript.
+- `assets/` : ressources graphiques Kiosque, y compris les PNG originaux des puces ; les WebP sont utilisés.
 - `favicon.png` et `og-portfolio.jpg` : ressources SEO conservées depuis la V1.3.2, à actualiser visuellement lors de la phase UI si José le souhaite.
 - `.nojekyll` : configuration GitHub Pages.
-- Les anciennes ressources de la V1 restent conservées dans le dépôt, sans être chargées par Kiosque.
+- `archive/v1.3.2/` : anciennes ressources de la V1, conservées sans modification, non chargées par Kiosque.
+- `archive/originals/` : originaux JPG déjà archivés.
 
 ## Prévisualisation locale
 
 Ouvrir `index.html` ou servir le dossier avec `python -m http.server 8000`. Les polices Syne et Inter Tight sont chargées depuis Google Fonts.
 
-## Version de travail
+## Versions
 
-Branche `v2-kiosque` : intégration technique, pas de déploiement sur `main`. Les textes provisoires et les visuels de projets restent à finaliser et les accords de publication à confirmer avant la production.
+- `main` : V2 Kiosque, publiée par GitHub Pages.
+- `v2-kiosque` : intégration technique de la V2.
+- V1.3.2 : dernière version complète accessible dans l’historique Git au commit `fa8437e7b8cfa0e88292990fd4ade195acb79293`.
+
+Les textes provisoires et les visuels de projets restent à finaliser et les accords de publication à confirmer.
