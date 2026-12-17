@@ -391,3 +391,18 @@ html.motion-paused .list li::before{transition:none}
  .home-page .hero-heading{grid-area:titre;align-self:end}
 }
 @media(max-width:900px){.home-page .hero-heading{gap:12px}.home-page .hero-heading>.eyebrow{font-size:15px}}
+
+/* V2.5.6 : rotation autonome des trois astérisques, sans déplacement de leur centre. */
+.hero-chrome{aspect-ratio:900/869;isolation:isolate}
+.hero-chrome .chrome-original{display:block;width:100%;height:auto}
+.hero-chrome .chrome-star{display:none;position:absolute;width:42.6666667%;height:45.3394707%;background-image:url(assets/deco-trio.webp);background-repeat:no-repeat;background-size:234.375% 220.5583756%;transform-origin:50% 50%;animation:chrome-axis 12s linear infinite;animation-play-state:paused}
+.chrome-top{top:0;left:28.6666667%;background-position:50% 0}
+.chrome-left{bottom:0;left:0;background-position:0 100%;animation-duration:15s!important}
+.chrome-right{bottom:0;right:0;background-position:100% 100%;animation-duration:18s!important;animation-direction:reverse!important}
+@keyframes chrome-axis{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+html.enhanced .hero-chrome .chrome-original{visibility:hidden}
+html.enhanced .hero-chrome .chrome-star{display:block}
+html.enhanced.hero-in-view:not(.motion-paused) .hero-chrome .chrome-star{animation-play-state:running}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center;max-width:100%}
+html:not(.enhanced) #hero-pause{display:none}
+@media(prefers-reduced-motion:reduce){html.enhanced .hero-chrome .chrome-original{visibility:visible}html.enhanced .hero-chrome .chrome-star{display:none}}
