@@ -357,3 +357,14 @@ html.motion-paused .list li::before{transition:none}
 .edition-note strong{font-weight:700}
 .edition-note>span{min-width:0}
 @media(max-width:360px){.hero .row .edition-note{border-radius:18px}}
+
+/* V2.5.2 — hero sans filet, trio chrome plus présent. */
+.home-page .hero .row{border-top:0;padding-top:0;margin-top:24px}
+@media(min-width:901px){
+ .home-page .hero{grid-template-columns:minmax(0,1fr) min(31vw,440px);grid-template-areas:"signature chrome" "titre chrome" "intro intro";column-gap:clamp(20px,3vw,48px);align-items:end}
+ .home-page .hero>.eyebrow{grid-area:signature;max-width:none;align-self:end;margin-bottom:12px}
+ .home-page .hero h1{grid-area:titre;max-width:none;align-self:end}
+ .home-page .hero .deco.s1{grid-area:chrome;position:relative;inset:auto;width:100%;height:auto;align-self:center;justify-self:end}
+ .home-page .hero .row{grid-area:intro}
+}
+@media(max-width:900px){.home-page .hero .deco.s1{width:min(48vw,220px);margin-bottom:20px}}
